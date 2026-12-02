@@ -441,15 +441,44 @@ def _sig_words(title: str) -> set:
     return {w for w in ws if len(w) >= 2 and w not in _STOPWORDS}
 
 
-def get_cutoff_utc() -> datetime:
-    """평일: 어제 00:00 KST / 월요일: 3일 전 (주말 뉴스 포함)"""
-    kst_offset = timedelta(hours=9)
-    _now_kst   = datetime.utcnow() + kst_offset
-    back_days  = 3 if _now_kst.weekday() == 0 else 1
-    base_kst   = _now_kst.replace(hour=0, minute=0, second=0, microsecond=0) \
-                 - timedelta(days=back_days)
-    return base_kst - kst_offset
+LAST_RUN_JSON   = "docs/data/last_run.json"   # 직전 성공 실행 시각 (커밋됨)
+CUTOFF_OVERLAP  = timedelta(hours=2)          # 늦게 색인되는 기사용 겹침
+CUTOFF_MAX_BACK = timedelta(days=4)           # 오래 쉬었어도 이보다 멀리 가지 않음
+CUTOFF_DEFAULT  = timedelta(hours=30)         # 기록이 없을 때
 
+RUN_STARTED_UTC = datetime.utcnow()
+
+
+def get_cutoff_utc() -> datetime:
+    """기사 수집 시작 시각 = 직전 '성공' 실행 시각 - 2시간.
+
+    2026-12 변경: 예전에는 '어제 00:00 KST(월요일은 3일 전)'였다.
+    GitHub 예약 실행이 7~21시간씩 밀리면서 창 길이가 25~90시간으로
+    들쭉날쭉했고, 실행 간 겹침·누락이 생겼다. 이제는 실행 시각과
+    무관하게 '지난번 보낸 이후'만 모은다. 실패한 실행은 기록을 남기지
+    않으므로 다음 실행이 그 구간까지 자동으로 덮는다.
+    """
+    now = RUN_STARTED_UTC
+    try:
+        with open(LAST_RUN_JSON, encoding="utf-8") as f:
+            last = datetime.fromisoformat(json.load(f)["started_utc"])
+        cutoff = last - CUTOFF_OVERLAP
+        if now - cutoff > CUTOFF_MAX_BACK:
+            cutoff = now - CUTOFF_MAX_BACK
+        if cutoff >= now:
+            cutoff = now - CUTOFF_DEFAULT
+        return cutoff
+    except Exception:
+        return now - CUTOFF_DEFAULT
+
+
+def save_last_run():
+    os.makedirs(os.path.dirname(LAST_RUN_JSON), exist_ok=True)
+    with open(LAST_RUN_JSON, "w", encoding="utf-8") as f:
+        json.dump({"started_utc": RUN_STARTED_UTC.isoformat(timespec="seconds"),
+                   "started_kst": (RUN_STARTED_UTC + timedelta(hours=9)).strftime("%Y-%m-%d %H:%M")},
+                  f, ensure_ascii=False, indent=1)
+    print(f"  실행 기록 저장: {LAST_RUN_JSON}")
 
 def _fmt(val, prefix="") -> str:
     if val is None:
@@ -2580,8 +2609,34 @@ def _normalize_brief(data) -> dict:
     return fixed
 
 
+def _skip_backup_schedule() -> bool:
+    """GitHub 예약 실행(cron)은 백업이다.
+
+    정시 실행은 외부 크론(cron-job.org)이 '수동 실행' 신호로 건다.
+    GitHub 예약 실행은 몇 시간씩 늦게 도착하므로, 직전 성공 후
+    BACKUP_GAP 이내면 건너뛴다. 외부 크론이 멈췄을 때만 대신 돈다.
+    """
+    if os.environ.get("GITHUB_EVENT_NAME") != "schedule":
+        return False
+    try:
+        with open(LAST_RUN_JSON, encoding="utf-8") as f:
+            last = datetime.fromisoformat(json.load(f)["started_utc"])
+    except Exception:
+        return False
+    gap = RUN_STARTED_UTC - last
+    if gap < BACKUP_GAP:
+        print(f"예약 실행(백업): 직전 성공 후 {gap.total_seconds()/3600:.1f}시간 - 건너뜀")
+        return True
+    return False
+
+
+BACKUP_GAP = timedelta(hours=22)
+
+
 async def main():
     print("=== BRDB 시작 ===")
+    if _skip_backup_schedule():
+        return
 
     usd_cny    = get_usd_cny_rate()
     price_data = None
@@ -2624,6 +2679,7 @@ async def main():
     web_url = f"{WEB_BASE}/archive/{stamp}.html"
     send_email(build_email(data, price_data=price_data,
                            usd_cny=usd_cny, web_url=web_url))
+    save_last_run()     # 발송까지 성공했을 때만 기록 → 실패 구간은 다음 실행이 덮음
     print("=== 완료 ===")
 
 
