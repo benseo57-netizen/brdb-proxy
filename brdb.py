@@ -1528,69 +1528,334 @@ TAG_ORDER = ["원재료 및 시황", "공급망 및 파트너십", "투자 및 M
              "정책 및 규제", "기술 및 공정"]
 
 _WEB_CSS = """
-  body { margin:0;background:#f8fafc;font-family:'Apple SD Gothic Neo',
-         'Malgun Gothic',Arial,sans-serif;color:#0f2744;-webkit-text-size-adjust:100%; }
-  .wrap { max-width:760px;margin:0 auto;padding:0 16px 60px; }
-  details summary::-webkit-details-marker { display:none; }
-  details summary { list-style:none; }
-  details[open] summary { color:#64748b; }
-  a:hover { text-decoration:underline !important; }
-  h2.sec { font-size:16px;margin:34px 0 10px;font-weight:700; }
-  @media (max-width:600px) { .wrap { padding:0 12px 40px; } }
+  :root{
+    --font:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;
+    --ink:#0e1b2e; --ink-2:#3d4c61; --ink-3:#6b7a8f;
+    --bg:#e9eff6;
+    --glass:rgba(255,255,255,.28); --glass-strong:rgba(255,255,255,.50);
+    --edge:rgba(255,255,255,.85); --line:rgba(15,39,68,.08);
+    --shadow:0 1px 0 rgba(255,255,255,.95) inset,0 -1px 0 rgba(255,255,255,.4) inset,0 0 0 1px rgba(255,255,255,.22) inset,0 0 28px rgba(255,255,255,.28) inset,0 18px 44px -16px rgba(16,42,84,.34);
+    --sheen:rgba(255,255,255,.55);
+    --accent:#1f5fe0; --accent-ink:#fff; --accent-soft:rgba(31,95,224,.11);
+    --up:#cf322a; --up-soft:rgba(207,50,42,.11);
+    --down:#2260d8; --down-soft:rgba(34,96,216,.11);
+    --ok:#0c7a5c; --ok-soft:rgba(12,122,92,.12);
+    --warn:#9a5a00; --warn-soft:rgba(217,150,20,.17);
+    --chip-bg:rgba(110,125,150,.10); --sticky:rgba(255,255,255,.02);
+    --field-a:rgba(40,110,255,.72); --field-b:rgba(30,208,184,.62); --field-c:rgba(255,160,100,.58); --field-d:rgba(120,170,255,.55);
+    --r-lg:22px; --r-md:16px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --ink:#e8eef7; --ink-2:#b4c1d3; --ink-3:#8494a9;
+      --bg:#070d18;
+      --glass:rgba(255,255,255,.08); --glass-strong:rgba(20,30,50,.50);
+      --edge:rgba(255,255,255,.22); --line:rgba(255,255,255,.08);
+      --shadow:0 1px 0 rgba(255,255,255,.22) inset,0 0 0 1px rgba(255,255,255,.05) inset,0 0 28px rgba(255,255,255,.05) inset,0 20px 50px -18px rgba(0,0,0,.75);
+      --sheen:rgba(255,255,255,.14);
+      --accent:#6ea0ff; --accent-ink:#071226; --accent-soft:rgba(110,160,255,.17);
+      --up:#ff8279; --up-soft:rgba(255,130,121,.16);
+      --down:#80b2ff; --down-soft:rgba(128,178,255,.16);
+      --ok:#4fd1a5; --ok-soft:rgba(79,209,165,.15);
+      --warn:#f0b34a; --warn-soft:rgba(240,179,74,.16);
+      --chip-bg:rgba(255,255,255,.06); --sticky:rgba(255,255,255,.02);
+      --field-a:rgba(50,100,255,.62); --field-b:rgba(20,190,170,.46); --field-c:rgba(230,120,70,.36); --field-d:rgba(70,120,255,.40);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);
+       font-family:var(--font);font-size:15px;line-height:1.6;letter-spacing:-.01em;
+       -webkit-font-smoothing:antialiased;overflow-x:hidden;
+       word-break:keep-all;overflow-wrap:break-word;text-wrap:pretty}
+  body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+       background:radial-gradient(30vmax 30vmax at 10% 14%,var(--field-a),transparent 68%),
+                  radial-gradient(28vmax 28vmax at 90% 34%,var(--field-b),transparent 68%),
+                  radial-gradient(30vmax 30vmax at 22% 88%,var(--field-c),transparent 68%),
+                  radial-gradient(24vmax 24vmax at 74% 82%,var(--field-d),transparent 68%)}
+  a{color:inherit;text-decoration:none}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px 72px}
+  .wrap.narrow{max-width:560px}
+
+  /* ---- 유리 표면 ---- */
+  .glass{position:relative;background:var(--glass);
+         -webkit-backdrop-filter:blur(34px) saturate(220%) brightness(1.06);backdrop-filter:blur(34px) saturate(220%) brightness(1.06);
+         border:1px solid var(--edge);box-shadow:var(--shadow)}
+  .glass::before,.panel::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
+         background:linear-gradient(152deg,var(--sheen),transparent 34%,transparent 70%,var(--sheen))}
+  .panel{position:relative;background:var(--glass-strong);
+         -webkit-backdrop-filter:blur(28px) saturate(200%) brightness(1.05);backdrop-filter:blur(28px) saturate(200%) brightness(1.05);
+         border:1px solid var(--edge);box-shadow:var(--shadow);border-radius:var(--r-lg)}
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+    .glass{background:var(--glass-strong)}
+  }
+  @media (prefers-reduced-transparency:reduce){
+    .glass,.panel{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--glass-strong)}
+    .glass::before,.panel::before{display:none}
+  }
+
+  /* ---- 상단 바 ---- */
+  .top{position:sticky;top:12px;z-index:20;max-width:880px;width:calc(100% - 24px);
+       margin:12px auto 0;display:flex;align-items:center;gap:10px;
+       padding:7px 8px 7px 20px;border-radius:999px}
+  .brand{font-weight:800;font-size:15px;letter-spacing:.03em;flex:none}
+  .jump{display:flex;flex:1;min-width:0;justify-content:flex-end;gap:2px;
+        overflow-x:auto;scrollbar-width:none}
+  .jump::-webkit-scrollbar{display:none}
+  .jump a,.arch{padding:8px 14px;border-radius:999px;font-size:13px;font-weight:650;
+        color:var(--ink-2);white-space:nowrap;transition:background .2s,color .2s}
+  .jump a:hover{background:var(--accent-soft);color:var(--accent)}
+  .arch{flex:none;background:var(--accent);color:var(--accent-ink)}
+  .arch:hover{filter:brightness(1.1)}
+
+  /* ---- 머리말 ---- */
+  .hero{max-width:880px;margin:0 auto;padding:52px 20px 4px}
+  .hero h1{margin:0;font-size:clamp(34px,7.4vw,60px);line-height:1.04;
+           font-weight:800;letter-spacing:-.045em}
+  .hero .date{margin:16px 0 0;color:var(--ink-3);font-size:14px;font-weight:500}
+  .wx{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .chip{display:inline-flex;align-items:baseline;gap:8px;padding:8px 15px;
+        border-radius:999px;font-size:13px;color:var(--ink-2)}
+  .chip b{color:var(--ink);font-weight:700}
+  .chip i{font-style:normal;color:var(--ink-3)}
+  .chip .t{font-weight:650;color:var(--ink);font-variant-numeric:tabular-nums}
+
+  /* ---- 섹션 ---- */
+  .sec{margin:60px 0 0;scroll-margin-top:84px}
+  .sec-h{margin:0;font-size:24px;font-weight:750;letter-spacing:-.03em;line-height:1.25}
+  .sec-h.bare{margin-bottom:18px}
+  .sec-s{margin:6px 0 18px;color:var(--ink-3);font-size:13px;line-height:1.55}
+  .sub-h{margin:34px 0 2px;font-size:17px;font-weight:700;letter-spacing:-.02em}
+  .row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;
+       flex-wrap:wrap;margin-bottom:14px}
+  .btn{font:inherit;font-size:13px;font-weight:650;padding:9px 18px;border-radius:999px;
+       color:var(--ink);cursor:pointer;transition:transform .15s,background .2s}
+  .btn:hover{background:var(--glass-strong)}
+  .btn:active{transform:scale(.97)}
+
+  .pill{display:inline-flex;align-items:center;padding:6px 13px;border-radius:999px;
+        font-size:12.5px;font-weight:700;margin:0 6px 6px 0;line-height:1.35}
+  .pill.up{background:var(--up-soft);color:var(--up)}
+  .pill.down{background:var(--down-soft);color:var(--down)}
+  .pill.ok{background:var(--ok-soft);color:var(--ok)}
+  .pill.flat{background:var(--chip-bg);color:var(--ink-2)}
+
+  /* ---- 시세표 ---- */
+  .tbl{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table.px{width:100%;border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums}
+  table.px.wide{min-width:560px}
+  table.px th{padding:13px 18px;font-size:12px;font-weight:650;color:var(--ink-3);
+              text-align:left;white-space:nowrap;vertical-align:bottom}
+  table.px td{padding:14px 18px;border-top:1px solid var(--line);vertical-align:middle}
+  table.px .r{text-align:right}
+  table.px th.r{text-align:right}
+  table.px tr.grp td{background:var(--chip-bg);color:var(--ink-3);font-size:12px;
+                     font-weight:700;padding:9px 18px}
+  .nm{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-weight:650;font-size:14px}
+  .sub{margin-top:2px;font-size:12px;color:var(--ink-3);font-weight:400}
+  .num{font-size:15px;font-weight:700}
+  .tag{font-size:10.5px;font-weight:650;padding:2px 8px;border-radius:999px;
+       background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+  .tag.stale{background:var(--warn-soft);color:var(--warn)}
+  .tag.fail{background:var(--up-soft);color:var(--up)}
+  .chg{font-size:13.5px;font-weight:700;white-space:nowrap}
+  .chg.up{color:var(--up)} .chg.down{color:var(--down)} .chg.flat{color:var(--ink-3)}
+  .good{color:var(--ok)} .bad{color:var(--up)}
+  .note{margin:10px 4px 0;font-size:11.5px;color:var(--ink-3);line-height:1.7;max-width:78ch}
+  .note b{color:var(--ink-2)}
+  .stack{margin-top:16px}
+  .mx-title{padding:14px 18px 4px;font-size:14px;font-weight:700}
+  .mx-title span{display:block;margin-top:2px;font-size:12px;color:var(--ink-3);font-weight:400}
+  .kv td{padding:15px 18px}
+  .kv .big{font-size:22px;font-weight:750;letter-spacing:-.03em;text-align:right;white-space:nowrap}
+
+  /* ---- 접기 ---- */
+  details summary{list-style:none;cursor:pointer}
+  details summary::-webkit-details-marker{display:none}
+  .more{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;margin-top:2px;
+        border-radius:999px;font-size:13px;font-weight:650;color:var(--accent);
+        transition:background .2s}
+  .more:hover{background:var(--accent-soft)}
+  .more::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;
+        border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);
+        transition:transform .25s}
+  details[open]>.more::after{transform:rotate(-135deg) translate(-2px,0)}
+  details[open]>.more{color:var(--ink-3)}
+  .fold{margin-top:12px}
+
+  /* ---- 차트 ---- */
+  .chart{padding:20px 22px 14px;margin-bottom:14px}
+  .chart h3{margin:0;font-size:15px;font-weight:700;letter-spacing:-.02em}
+  .chart .sec-s{margin:3px 0 12px;font-size:12px}
+  .cv{position:relative;height:240px}
+
+
+  /* ---- 그래프 가로 배치: 넓은 화면은 3열(본문보다 넓게), 좁은 화면은 1열 ---- */
+  .charts{display:grid;grid-template-columns:1fr;gap:14px}
+  .charts>*{min-width:0}
+  .charts .chart{margin-bottom:0}
+  @media (min-width:900px){
+    .charts{grid-template-columns:repeat(3,minmax(0,1fr));
+            width:min(1240px,calc(100vw - 48px));
+            margin-left:calc(50% - min(620px,50vw - 24px))}
+    .charts .chart{padding:18px 18px 12px}
+    .charts .cv{height:260px}
+  }
+
+  /* ---- 기사 ---- */
+  .grp-h{display:flex;align-items:center;gap:10px;margin:36px 0 14px;
+         font-size:17px;font-weight:700;letter-spacing:-.02em}
+  .grp-h:first-of-type{margin-top:4px}
+  .grp-h em{font-style:normal;font-size:12px;font-weight:650;color:var(--ink-3);
+            background:var(--chip-bg);padding:2px 10px;border-radius:999px}
+  .card{display:block;padding:20px 22px;margin-bottom:12px;border-radius:var(--r-lg);
+        transition:transform .2s,background .2s}
+  .card:hover{transform:translateY(-2px);background:var(--glass-strong)}
+  .card.compact{padding:17px 20px}
+  .meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:9px;
+        font-size:12px;color:var(--ink-3)}
+  .region{padding:2px 10px;border-radius:999px;background:var(--accent-soft);
+          color:var(--accent);font-weight:700}
+  .ttl{font-size:16.5px;font-weight:700;line-height:1.45;letter-spacing:-.02em;color:var(--ink)}
+  .card.compact .ttl{font-size:15.5px}
+  .ttl:hover{color:var(--accent)}
+  .sum{margin:9px 0 0;font-size:14.5px;line-height:1.72;color:var(--ink-2);max-width:68ch}
+  .empty{color:var(--ink-3);font-size:14px}
+
+  /* ---- 흐름 · 시사점 ---- */
+  .trend{padding:22px 24px;margin-bottom:12px}
+  .trend h3{margin:0 0 8px;font-size:16.5px;font-weight:700;line-height:1.45;letter-spacing:-.02em}
+  .trend p{margin:0;font-size:14.5px;line-height:1.75;color:var(--ink-2);max-width:68ch}
+  .insights{padding:10px 26px;background:linear-gradient(180deg,var(--accent-soft),transparent 140%),var(--glass-strong)}
+  .insights ul{margin:0;padding:0;list-style:none}
+  .insights li{position:relative;padding:16px 0 16px 22px;font-size:15px;line-height:1.75;
+               color:var(--ink)}
+  .insights li+li{border-top:1px solid var(--line)}
+  .insights li::before{content:"";position:absolute;left:2px;top:27px;width:7px;height:7px;
+               border-radius:50%;background:var(--accent)}
+  .foot{margin-top:64px;font-size:12px;color:var(--ink-3);line-height:1.75}
+
+  @media (max-width:600px){
+    .wrap{padding:0 16px 56px}
+    .hero{padding:38px 16px 0}
+    .top{padding-left:16px}
+    .jump a{padding:8px 10px}
+    .chip{padding:7px 12px;font-size:12.5px}
+    .sec{margin-top:48px}
+    .sec-h{font-size:21px}
+    .card,.trend{padding:17px 18px}
+    .chart{padding:16px 16px 10px}
+    .cv{height:210px}
+    table.px th,table.px td{padding-left:14px;padding-right:14px}
+    .insights{padding:6px 18px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none !important}
+  }
 """
+
+_HEAD_FONTS = ('<meta name="color-scheme" content="light dark">'
+               '<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>'
+               '<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/'
+               'pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">')
+
+
+def _w_dir(pct):
+    """등락 문자열 → (방향 클래스, 기호, 절대값 문구). 한국식: 상승 빨강 / 하락 파랑."""
+    if not pct or pct == "N/A":
+        return "flat", "", "—"
+    p = str(pct).strip()
+    if p.startswith("+"):
+        return "up", "▲ ", p.lstrip("+")
+    if p.startswith("-") or p.startswith("−"):
+        return "down", "▼ ", p.lstrip("-−")
+    return "flat", "", p
+
+
+def _w_chg(pct) -> str:
+    cls, sym, txt = _w_dir(pct)
+    return f'<span class="chg {cls}">{sym}{esc(txt)}</span>'
+
+
+def _w_tag(text: str, stale: bool = False) -> str:
+    if not text:
+        return ""
+    return f'<span class="tag{" stale" if stale else ""}">{esc(text)}</span>'
+
 
 _WEATHER_JS = """
 const spots = __SPOTS__;
-const CODE = {0:"맑음",1:"대체로 맑음",2:"구름 조금",3:"흐림",
-  45:"안개",48:"안개",51:"이슬비",53:"이슬비",55:"이슬비",
-  56:"어는 이슬비",57:"어는 이슬비",61:"약한 비",63:"비",65:"강한 비",
-  66:"어는 비",67:"어는 비",71:"약한 눈",73:"눈",75:"강한 눈",77:"싸락눈",
-  80:"소나기",81:"소나기",82:"강한 소나기",85:"눈소나기",86:"눈소나기",
-  95:"뇌우",96:"뇌우",99:"뇌우"};
+// 날씨 코드 -> [심각도, 문구]. 시간 구간 안에서 가장 심한 날씨를 대표로 쓴다.
+const KIND = c => c === 0 ? [0, "맑음"]
+  : c <= 2 ? [1, "구름 조금"]
+  : c === 3 ? [2, "흐림"]
+  : (c === 45 || c === 48) ? [3, "안개"]
+  : ((c >= 71 && c <= 77) || c === 85 || c === 86) ? [6, "눈"]
+  : c >= 95 ? [7, "뇌우"]
+  : [5, "비"];
+const pick = (codes, a, b) => {
+  let best = [-1, "—"];
+  for (let h = a; h < b; h++) {
+    if (codes[h] == null) continue;
+    const k = KIND(codes[h]);
+    if (k[0] > best[0]) best = k;
+  }
+  return best[1];
+};
 
 Promise.all(spots.map(s =>
   fetch("https://api.open-meteo.com/v1/forecast?latitude=" + s.lat
       + "&longitude=" + s.lon
-      + "&current=temperature_2m,weather_code"
+      + "&hourly=weather_code"
       + "&daily=temperature_2m_max,temperature_2m_min"
       + "&timezone=Asia%2FSeoul&forecast_days=1")
     .then(r => r.json())
     .then(d => {
-      const c = d.current, dy = d.daily;
-      return '<span><b style="color:#fff;">' + s.name + '</b> '
-           + (CODE[c.weather_code] || "") + " "
-           + Math.round(c.temperature_2m) + "\\u00B0 "
-           + '<span style="color:#94a3b8;">'
-           + Math.round(dy.temperature_2m_min[0]) + "/"
-           + Math.round(dy.temperature_2m_max[0]) + "\\u00B0</span></span>";
+      const w = d.hourly.weather_code, dy = d.daily;
+      const am = pick(w, 6, 12), pm = pick(w, 12, 18);
+      const sky = am === pm ? "종일 " + am : "오전 " + am + " · 오후 " + pm;
+      return '<span class="chip glass"><b>' + s.name + '</b><span class="t">'
+           + Math.round(dy.temperature_2m_min[0]) + "\\u00B0 / "
+           + Math.round(dy.temperature_2m_max[0]) + "\\u00B0</span><i>"
+           + sky + "</i></span>";
     })
-    .catch(() => '<span>' + s.name + ' —</span>')
+    .catch(() => '<span class="chip glass"><b>' + s.name + '</b><i>—</i></span>')
 )).then(h => { document.getElementById('wx').innerHTML = h.join(''); });
 """
 
 _CHART_JS = """
 (function() {
   const D = __CD__;
+  const css = getComputedStyle(document.documentElement);
+  Chart.defaults.font.family = css.getPropertyValue('--font').trim();
+  Chart.defaults.color = css.getPropertyValue('--ink-3').trim();
   const solid = D.labels.length > 20 ? 0 : 3;
 
   const ds = (label, data, color, dash) => ({
     label, data, borderColor: color, backgroundColor: color,
     borderDash: dash ? [5, 4] : [],
-    tension: .25, borderWidth: 2, pointRadius: solid, spanGaps: false
+    tension: .3, borderWidth: 2.25, pointRadius: solid,
+    pointHoverRadius: 5, spanGaps: false
   });
 
   const opts = () => ({
     responsive: true, maintainAspectRatio: false,
     interaction: { mode: 'index', intersect: false },
     plugins: {
-      legend: { labels: { boxWidth: 12, font: { size: 11 } } },
-      tooltip: { callbacks: { label: c => c.dataset.label + ': '
+      legend: { labels: { usePointStyle: true, boxWidth: 8, boxHeight: 8,
+                          font: { size: 12 } } },
+      tooltip: { padding: 10, cornerRadius: 10,
+        callbacks: { label: c => c.dataset.label + ': '
         + (c.parsed.y == null ? '—' : '$' + c.parsed.y.toLocaleString()) } }
     },
     scales: {
-      y: { ticks: { font: { size: 10 },
-           callback: v => '$' + (v/1000).toFixed(0) + 'k' } },
-      x: { ticks: { maxRotation: 0, autoSkipPadding: 20, font: { size: 10 } } }
+      y: { grid: { color: 'rgba(128,140,160,.16)' }, border: { display: false },
+           ticks: { font: { size: 11 },
+           callback: v => '$' + (v/1000).toFixed(1).replace(/\\.0$/, '') + 'k' } },
+      x: { grid: { display: false },
+           ticks: { maxRotation: 0, autoSkipPadding: 20, font: { size: 11 } } }
     }
   });
 
@@ -1601,16 +1866,16 @@ _CHART_JS = """
   };
 
   draw('ch_ni', [
-    ds('현물 (Cash)', D.ni,    '#1d4ed8', false),
-    ds('선물 (3M)',   D.ni_3m, '#93c5fd', true)
+    ds('현물 (Cash)', D.ni,    '#2f6bff', false),
+    ds('선물 (3M)',   D.ni_3m, '#9dbcff', true)
   ]);
   draw('ch_co', [
-    ds('황산코발트',  D.co,       '#b45309', false),
-    ds('Co 금속환산', D.co_metal, '#fbbf24', true)
+    ds('황산코발트',  D.co,       '#c2610c', false),
+    ds('Co 금속환산', D.co_metal, '#f2b45b', true)
   ]);
   draw('ch_li', [
-    ds('현물 BG', D.li_bat, '#059669', false),
-    ds('현물 TG', D.li_ind, '#6ee7b7', false)
+    ds('현물 BG', D.li_bat, '#0f9d76', false),
+    ds('현물 TG', D.li_ind, '#7fdcc0', false)
   ]);
 })();
 """
@@ -1644,46 +1909,36 @@ def build_price_web(price_data: dict, usd_cny: float, hist: list,
     for k, label in [("탄산리튬", "LC"), ("니켈", "Ni")]:
         if k in spreads:
             s   = spreads[k]
-            clr = "#c0392b" if s["spread"] > 0 else "#2563eb"
-            badges += (f'<span style="background:{clr};color:#fff;font-size:11px;'
-                       f'font-weight:700;padding:4px 10px;border-radius:4px;'
-                       f'margin-right:8px;">{label} {s["structure"]} '
+            cls = "up" if s["spread"] > 0 else "down"
+            badges += (f'<span class="pill {cls}">{label} {esc(s["structure"])} '
                        f'{s["spread_pct"]:+.1f}%</span>')
 
     def row(label, sub, usd, cny, pct, tag=""):
-        color = _pct_color(pct)
         return f"""
         <tr>
-          <td style="padding:12px 14px;border-bottom:1px solid #e8edf2;">
-            <b style="font-size:13px;">{esc(label)}</b>{tag}<br>
-            <span style="font-size:11px;color:#8f9ba8;">{esc(sub)}</span></td>
-          <td style="padding:12px 14px;border-bottom:1px solid #e8edf2;text-align:right;">
-            <b style="font-size:13px;">{usd}</b><br>
-            <span style="color:#aaa;font-size:11px;">{cny}</span></td>
-          <td style="padding:12px 14px;border-bottom:1px solid #e8edf2;
-                     text-align:center;font-weight:700;font-size:13px;color:{color};">
-            {pct or '—'}</td>
+          <td><div class="nm">{esc(label)}{tag}</div>
+              <div class="sub">{esc(sub)}</div></td>
+          <td class="r"><div class="num">{usd}</div>
+              <div class="sub">{cny}</div></td>
+          <td class="r">{_w_chg(pct)}</td>
         </tr>"""
 
-    FAIL_TAG = (' <span style="background:#fee2e2;color:#b91c1c;font-size:9px;'
-                'padding:1px 5px;border-radius:3px;">수집실패</span>')
+    FAIL_TAG = '<span class="tag fail">수집실패</span>'
 
     rows = ""
     for r in price_data.get("spot", []):
         if r.get("status") != "OK":
             rows += row(r.get("name", ""), r.get("name_en", ""), "—", "", "N/A", FAIL_TAG)
             continue
-        tag   = _basis_badge(r.get("basis"), r.get("delayed"))
+        tag   = _w_tag(r.get("basis"), r.get("delayed"))
         extra = f" · {r['metal_label']} 환산 ${r['usd_metal']:,.0f}" if r.get("usd_metal") else ""
         rows += row(
             r["name"].replace("배터리용 ", "BG ").replace("공업용 ", "TG "),
             (r.get("name_en") or "") + extra,
-            _fmt(r.get("usd_excl"), "$"), _fmt(r.get("cny_excl"), "CNY"),
+            _fmt(r.get("usd_excl"), "$"), _fmt(r.get("cny_excl"), "CNY "),
             r.get("change_pct"), tag)
 
-    rows += ('<tr><td colspan="3" style="padding:8px 14px;background:#f1f5f9;'
-             'font-size:11px;font-weight:700;color:#64748b;text-align:center;">'
-             f'선물 · USD/CNY {usd_cny:.2f}</td></tr>')
+    rows += f'<tr class="grp"><td colspan="3">선물 · USD/CNY {usd_cny:.2f}</td></tr>'
 
     for r in price_data.get("futures", []):
         if r.get("status") != "OK":
@@ -1695,8 +1950,8 @@ def build_price_web(price_data: dict, usd_cny: float, hist: list,
             cny = r.get("latest_vat_excl")
             usd = round(cny / usd_cny) if cny else None
         rows += row(r["name"].replace(" 선물", ""), r.get("ticker", ""),
-                    _fmt(usd, "$"), _fmt(cny, "CNY"), r.get("change_pct"),
-                    _basis_badge(r.get("basis"), r.get("delayed")))
+                    _fmt(usd, "$"), _fmt(cny, "CNY "), r.get("change_pct"),
+                    _w_tag(r.get("basis"), r.get("delayed")))
 
     # --- 차트 ---
     recent = hist[-30:] if hist else []
@@ -1713,49 +1968,44 @@ def build_price_web(price_data: dict, usd_cny: float, hist: list,
 
     def canvas(cid, title, sub):
         return f"""
-      <div style="background:#fff;border:1px solid #e2e8f0;border-radius:8px;
-                  padding:16px 18px;margin-bottom:14px;">
-        <div style="font-size:13px;font-weight:700;">{title}</div>
-        <div style="font-size:11px;color:#94a3b8;margin-bottom:10px;">{sub}</div>
-        <div style="position:relative;height:230px;"><canvas id="{cid}"></canvas></div>
+      <div class="chart panel">
+        <h3>{title}</h3>
+        <p class="sec-s">{sub}</p>
+        <div class="cv"><canvas id="{cid}"></canvas></div>
       </div>"""
 
     note = ("데이터가 하루치입니다. 며칠 누적되면 추세가 보입니다."
             if n_days < 3 else f"최근 {n_days}일 · 현물 기준 (니켈만 3M 선물 병기)")
 
     chart_block = f"""
-      <div style="font-size:13px;font-weight:700;margin:24px 0 4px;">시세 추이</div>
-      <div style="font-size:11px;color:#94a3b8;margin-bottom:12px;">{note}</div>
+      <h3 class="sub-h">시세 추이</h3>
+      <p class="sec-s">{note}</p>
+      <div class="charts">
       {canvas("ch_ni", "니켈",   "LME Cash · 3M 선물")}
       {canvas("ch_co", "코발트", "SMM 황산코발트 · Co 금속환산")}
       {canvas("ch_li", "리튬",   "SMM 공업용(TG) · 배터리용(BG) 현물")}
+      </div>
       <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
       <script>{_CHART_JS.replace("__CD__", json.dumps(CD, ensure_ascii=False))}</script>"""
 
     return f"""
-  <h2 class="sec">SMM · LME 배터리 소재 시세</h2>
-  <div style="display:flex;justify-content:space-between;align-items:center;
-              flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-    <span style="font-size:12px;color:#64748b;">
-      {today} · SMM 증치세 제외 · 품목 옆 태그가 시세 기준 시점</span>
-    <button onclick="dlCsv()" style="font-size:11px;padding:5px 12px;
-            border:1px solid #cbd5e1;border-radius:5px;background:#fff;
-            cursor:pointer;color:#475569;">CSV 받기</button>
-  </div>
-  <div style="margin-bottom:12px;">{badges or '&nbsp;'}</div>
-  <table width="100%" cellpadding="0" cellspacing="0"
-         style="background:#fff;border:1px solid #e2e8f0;border-collapse:collapse;">
-    <thead><tr style="background:#f8fafc;">
-      <td style="padding:10px 14px;font-size:11px;font-weight:700;color:#475569;
-                 border-bottom:2px solid #e2e8f0;">품목</td>
-      <td style="padding:10px 14px;font-size:11px;font-weight:700;color:#475569;
-                 text-align:right;border-bottom:2px solid #e2e8f0;">USD/t · CNY/t</td>
-      <td style="padding:10px 14px;font-size:11px;font-weight:700;color:#475569;
-                 text-align:center;border-bottom:2px solid #e2e8f0;">등락</td>
-    </tr></thead>
-    <tbody>{rows}</tbody>
-  </table>
-  {chart_block}
+  <section class="sec" id="price">
+    <h2 class="sec-h">SMM · LME 배터리 소재 시세</h2>
+    <p class="sec-s">{today} · SMM 증치세 제외 · 품목 옆 태그가 시세 기준 시점</p>
+    <div class="row">
+      <div>{badges}</div>
+      <button class="btn glass" onclick="dlCsv()">CSV 받기</button>
+    </div>
+    <div class="tbl panel">
+      <table class="px">
+        <thead><tr>
+          <th>품목</th><th class="r">USD/t · CNY/t</th><th class="r">등락</th>
+        </tr></thead>
+        <tbody>{rows}</tbody>
+      </table>
+    </div>
+    {chart_block}
+  </section>
   <script>{_CSV_JS.replace("__DATA__", data_path)}</script>"""
 
 
@@ -1770,24 +2020,17 @@ def build_web(data, price_data=None, usd_cny=7.25, hist=None, in_archive=False):
         by_tag.setdefault(a.get("tag", "기타"), []).append(a)
 
     def card(a, compact=False):
-        url = esc(a.get("real_url") or a.get("link", ""))
-        pad = "16px 18px" if compact else "20px"
-        fs  = "15px" if compact else "16px"
-        summary = (
-            f'<p style="font-size:14px;color:#475569;line-height:1.65;margin:8px 0 0;">'
-            f'{esc(a.get("summary",""))}</p>')
+        url    = esc(a.get("real_url") or a.get("link", ""))
+        region = (f'<span class="region">{esc(a.get("region", ""))}</span>'
+                  if a.get("region") else "")
+        summ   = (f'<p class="sum">{esc(a.get("summary", ""))}</p>'
+                  if a.get("summary") else "")
         return f"""
-        <div style="border:1px solid #e2e8f0;border-radius:8px;
-                    padding:{pad};margin-bottom:10px;background:#fff;">
-          <div style="font-size:11px;color:#94a3b8;margin-bottom:6px;">
-            <span style="background:#dcfce7;color:#15803d;padding:2px 8px;
-                         border-radius:4px;font-weight:700;">{esc(a.get('region',''))}</span>
-            &nbsp;{esc(a.get('source',''))} · {esc(a.get('date',''))}</div>
-          <a href="{url}" target="_blank" rel="noopener"
-             style="font-size:{fs};font-weight:700;color:#0f2744;
-                    text-decoration:none;line-height:1.4;">{esc(a.get('title',''))}</a>
-          {summary}
-        </div>"""
+        <article class="card glass{' compact' if compact else ''}">
+          <div class="meta">{region}<span>{esc(a.get('source', ''))} · {esc(a.get('date', ''))}</span></div>
+          <a class="ttl" href="{url}" target="_blank" rel="noopener">{esc(a.get('title', ''))}</a>
+          {summ}
+        </article>"""
 
     sections = ""
     for tag in TAG_ORDER:
@@ -1798,91 +2041,77 @@ def build_web(data, price_data=None, usd_cny=7.25, hist=None, in_archive=False):
         rest_html = ""
         if rest:
             rest_html = f"""
-            <details style="margin-top:4px;">
-              <summary style="cursor:pointer;font-size:13px;color:#2563eb;
-                              font-weight:600;padding:8px 0;">
-                ▽ 나머지 {len(rest)}건 보기</summary>
-              <div style="margin-top:10px;">{''.join(card(a, True) for a in rest)}</div>
+            <details>
+              <summary class="more">나머지 {len(rest)}건 보기</summary>
+              <div class="fold">{''.join(card(a, True) for a in rest)}</div>
             </details>"""
         sections += f"""
-        <h3 style="font-size:15px;font-weight:700;color:#334155;
-                   border-left:3px solid #2563eb;padding-left:10px;margin:26px 0 12px;">
-          {esc(tag)} <span style="color:#94a3b8;font-weight:400;">({len(arts)})</span></h3>
+        <h3 class="grp-h">{esc(tag)}<em>{len(arts)}</em></h3>
         {''.join(card(a) for a in head)}{rest_html}"""
 
     trends = ""
-    for i, t in enumerate(data.get("trends", [])):
+    for t in data.get("trends", []):
         trends += f"""
-        <div style="border-left:4px solid #2563eb;background:#fff;padding:16px 18px;
-                    margin-bottom:12px;border-radius:0 6px 6px 0;">
-          <div style="font-size:11px;font-weight:800;color:#2563eb;">TREND 0{i+1}</div>
-          <div style="font-size:15px;font-weight:700;color:#0f2744;margin:6px 0 8px;">
-            {esc(t.get('title',''))}</div>
-          <div style="font-size:14px;color:#475569;line-height:1.65;">
-            {esc(t.get('body',''))}</div>
+        <div class="trend panel">
+          <h3>{esc(t.get('title', ''))}</h3>
+          <p>{esc(t.get('body', ''))}</p>
         </div>"""
 
-    insights = ""
-    for ins in data.get("insights", []):
-        insights += f"""
-        <tr>
-          <td valign="top" style="width:22px;color:#d97706;font-size:15px;
-                                  line-height:1.7;padding-top:2px;">&#9658;</td>
-          <td style="font-size:14px;color:#451a03;line-height:1.7;
-                     padding-bottom:14px;">{esc(ins)}</td>
-        </tr>"""
+    insights = "".join(f"<li>{esc(ins)}</li>" for ins in data.get("insights", []))
 
     weather_js = _WEATHER_JS.replace("__SPOTS__",
                                      json.dumps(WEATHER_SPOTS, ensure_ascii=False))
+    jump = ('<a href="#price">시세</a>' if price_web else "") + \
+           '<a href="#news">기사</a><a href="#trends">흐름</a><a href="#insights">시사점</a>'
 
     return f"""<!DOCTYPE html>
 <html lang="ko"><head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
+{_HEAD_FONTS}
 <title>Battery Recycling Daily Brief — {today}</title>
 <style>{_WEB_CSS}</style></head><body>
 
-<div style="background:#0f2744;color:#fff;padding:26px 0;">
-  <div class="wrap">
-    <div style="font-size:20px;font-weight:700;letter-spacing:.5px;">
-      BATTERY RECYCLING DAILY BRIEF</div>
-    <div style="color:#94a3b8;font-size:13px;margin-top:6px;">{today}</div>
-    <div id="wx" style="margin-top:14px;display:flex;gap:18px;flex-wrap:wrap;
-                        font-size:13px;color:#cbd5e1;">불러오는 중…</div>
-    <div style="margin-top:12px;">
-      <a href="{archive_href}" style="font-size:12px;color:#93c5fd;
-         text-decoration:none;">지난 브리핑 보기 &rarr;</a></div>
-  </div>
+<header class="top glass">
+  <a class="brand" href="#top">BRDB</a>
+  <nav class="jump" aria-label="섹션 이동">{jump}</nav>
+  <a class="arch" href="{archive_href}">아카이브</a>
+</header>
+
+<div class="hero" id="top">
+  <h1>Battery Recycling<br>Daily Brief</h1>
+  <p class="date">{today}</p>
+  <div id="wx" class="wx"><span class="chip glass">날씨 불러오는 중…</span></div>
 </div>
 
-<div class="wrap">
+<main class="wrap">
   {price_web}
 
-  <h2 class="sec">분야별 기사</h2>
-  <div style="font-size:12px;color:#94a3b8;margin-bottom:8px;">
-    분야별 상위 3건 표시 · 4번째부터는 펼쳐서 확인</div>
-  {sections or '<p style="color:#94a3b8;font-size:13px;">기사 없음</p>'}
+  <section class="sec" id="news">
+    <h2 class="sec-h">분야별 기사</h2>
+    <p class="sec-s">분야별 상위 3건 표시 · 4번째부터는 펼쳐서 확인</p>
+    {sections or '<p class="empty">기사 없음</p>'}
+  </section>
 
-  <h2 class="sec">오늘의 산업 흐름</h2>
-  {trends}
+  <section class="sec" id="trends">
+    <h2 class="sec-h bare">오늘의 산업 흐름</h2>
+    {trends}
+  </section>
 
-  <h2 class="sec">재활용 사업자 관점 시사점</h2>
-  <div style="background:#fefce8;border:1px solid #fde047;
-              border-radius:8px;padding:20px 22px;">
-    <table width="100%" cellpadding="0" cellspacing="0">{insights}</table>
-  </div>
+  <section class="sec" id="insights">
+    <h2 class="sec-h bare">재활용 사업자 관점 시사점</h2>
+    <div class="insights panel"><ul>{insights}</ul></div>
+  </section>
 
-  <div style="margin-top:44px;padding-top:18px;border-top:1px solid #e2e8f0;
-              font-size:12px;color:#94a3b8;line-height:1.6;">
+  <footer class="foot">
     Battery Recycling Daily Brief · {today}<br>
     &copy; Ben Seo · Sales &amp; Marketing Division / SungEel HiTech
-  </div>
-</div>
+  </footer>
+</main>
 
 <script>{weather_js}</script>
 </body></html>"""
-
 
 _ARCHIVE_JS = """
 const DATES = __DATES__;
@@ -1926,29 +2155,32 @@ function move(n) {
 })();
 """
 
-_ARCHIVE_CSS = """
-  body { margin:0;background:#f8fafc;font-family:'Apple SD Gothic Neo',
-         'Malgun Gothic',Arial,sans-serif;color:#0f2744; }
-  .wrap { max-width:520px;margin:0 auto;padding:10px 16px 60px; }
-  .card { background:#fff;border:1px solid #e2e8f0;border-radius:10px;
-          padding:18px 20px 22px;margin-top:18px; }
-  .nav { display:flex;align-items:center;justify-content:space-between;
-         margin-bottom:14px; }
-  .nav button { width:32px;height:32px;border:1px solid #e2e8f0;background:#fff;
-                border-radius:8px;font-size:15px;color:#334155;cursor:pointer;
-                line-height:1; }
-  .nav button:disabled { color:#e2e8f0;cursor:default; }
-  .nav b { font-size:15px; }
-  .wd, #cal { display:grid;grid-template-columns:repeat(7,1fr);gap:5px; }
-  .wd span { text-align:center;font-size:11px;color:#94a3b8;font-weight:700;
-             padding-bottom:6px; }
-  #cal a, #cal span { display:flex;align-items:center;justify-content:center;
-                      height:38px;border-radius:8px;font-size:14px; }
-  #cal a.on { background:#1d4ed8;color:#fff;font-weight:700;text-decoration:none; }
-  #cal a.on:hover { background:#1e40af; }
-  #cal span.off { color:#cbd5e1; }
-  details summary { cursor:pointer;font-size:13px;color:#2563eb;
-                    font-weight:600;padding:6px 0; }
+_ARCHIVE_CSS = _WEB_CSS + """
+  .top.slim,.hero.slim{max-width:560px}
+  .hero.slim{padding-top:40px}
+  .hero.slim h1{font-size:clamp(30px,6vw,44px)}
+  .cal-card{padding:22px;border-radius:var(--r-lg);margin-top:26px}
+  .cal-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+  .cal-nav b{font-size:17px;font-weight:700;letter-spacing:-.02em}
+  .cal-nav button{width:38px;height:38px;border-radius:50%;border:1px solid var(--edge);
+        background:var(--glass-strong);color:var(--ink);font-size:19px;line-height:1;
+        cursor:pointer;transition:transform .15s}
+  .cal-nav button:active{transform:scale(.94)}
+  .cal-nav button:disabled{opacity:.3;cursor:default}
+  .wd,#cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+  .wd span{text-align:center;font-size:12px;color:var(--ink-3);font-weight:650;padding-bottom:6px}
+  #cal a,#cal span{display:flex;align-items:center;justify-content:center;height:42px;
+        border-radius:12px;font-size:14px;font-variant-numeric:tabular-nums}
+  #cal a.on{background:var(--accent);color:var(--accent-ink);font-weight:700;
+        transition:transform .15s,filter .2s}
+  #cal a.on:hover{transform:translateY(-1px);filter:brightness(1.1)}
+  #cal span.off{color:var(--ink-3);opacity:.4}
+  .all{margin-top:22px}
+  .dates{margin-top:12px}
+  .dates a{display:inline-block;padding:7px 13px;margin:0 6px 7px 0;border-radius:999px;
+        font-size:12.5px;font-weight:600;color:var(--ink-2);font-variant-numeric:tabular-nums}
+  .dates a:hover{color:var(--accent)}
+  .back{display:inline-block;margin-top:22px;font-size:13px;font-weight:650;color:var(--accent)}
 """
 
 
@@ -1960,44 +2192,44 @@ def build_archive_index():
                    reverse=True)
 
     if dates:
-        links = "".join(
-            f'<a href="{d}.html" style="display:inline-block;padding:6px 10px;'
-            f'margin:0 5px 5px 0;background:#fff;border:1px solid #e2e8f0;'
-            f'border-radius:6px;font-size:12px;color:#0f2744;'
-            f'text-decoration:none;">{d}</a>' for d in dates)
+        links = "".join(f'<a class="glass" href="{d}.html">{d}</a>' for d in dates)
         cal_block = f"""
-  <div class="card">
-    <div class="nav">
-      <button id="prev" onclick="move(-1)">&lsaquo;</button>
+  <div class="cal-card glass">
+    <div class="cal-nav">
+      <button id="prev" onclick="move(-1)" aria-label="이전 달">&lsaquo;</button>
       <b id="label"></b>
-      <button id="next" onclick="move(1)">&rsaquo;</button>
+      <button id="next" onclick="move(1)" aria-label="다음 달">&rsaquo;</button>
     </div>
     <div class="wd"><span>일</span><span>월</span><span>화</span><span>수</span>
       <span>목</span><span>금</span><span>토</span></div>
     <div id="cal"></div>
   </div>
-  <details style="margin-top:16px;">
-    <summary>전체 목록 ({len(dates)}건)</summary>
-    <div style="margin-top:8px;">{links}</div>
+  <details class="all">
+    <summary class="more">전체 목록 {len(dates)}건</summary>
+    <div class="dates">{links}</div>
   </details>
   <script>{_ARCHIVE_JS.replace("__DATES__", json.dumps(dates))}</script>"""
     else:
-        cal_block = '<p style="color:#94a3b8;font-size:13px;">아직 없습니다.</p>'
+        cal_block = '<p class="empty">아직 없습니다.</p>'
 
     html = f"""<!DOCTYPE html><html lang="ko"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>Daily Brief 아카이브</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+{_HEAD_FONTS}
+<title>Daily Brief 아카이브</title>
 <style>{_ARCHIVE_CSS}</style></head><body>
-<div style="background:#0f2744;color:#fff;padding:24px 0;">
-  <div style="max-width:520px;margin:0 auto;padding:0 16px;">
-    <div style="font-size:18px;font-weight:700;">DAILY BRIEF 아카이브</div>
-    <div style="color:#94a3b8;font-size:12px;margin-top:5px;">총 {len(dates)}건</div>
-  </div></div>
-<div class="wrap">
-  <a href="../index.html" style="display:inline-block;margin:18px 0 2px;
-     font-size:13px;color:#2563eb;text-decoration:none;">← 오늘 브리핑</a>
+<header class="top slim glass">
+  <a class="brand" href="../index.html">BRDB</a>
+  <nav class="jump"></nav>
+  <a class="arch" href="../index.html">오늘 브리핑</a>
+</header>
+<div class="hero slim">
+  <h1>Daily Brief<br>아카이브</h1>
+  <p class="date">총 {len(dates)}건</p>
+</div>
+<main class="wrap narrow">
   {cal_block}
-</div></body></html>"""
+</main></body></html>"""
 
     with open("docs/archive/index.html", "w", encoding="utf-8") as f:
         f.write(html)
@@ -2289,6 +2521,65 @@ def send_email(html_body):
 # ============================================================
 # 메인
 # ============================================================
+def _as_text(v) -> str:
+    """Gemini가 문자열 자리에 dict·list·숫자를 넣어도 문자열로 바꾼다."""
+    if v is None:
+        return ""
+    if isinstance(v, str):
+        return v.strip()
+    if isinstance(v, dict):
+        for k in ("text", "body", "content", "insight", "summary", "title"):
+            if isinstance(v.get(k), str) and v[k].strip():
+                head = v.get("title") if k != "title" and isinstance(v.get("title"), str) else ""
+                return (f"{head.strip()}: {v[k].strip()}" if head and head.strip() else v[k].strip())
+        return " ".join(_as_text(x) for x in v.values() if x).strip()
+    if isinstance(v, (list, tuple)):
+        return " ".join(_as_text(x) for x in v if x).strip()
+    return str(v)
+
+
+def _normalize_brief(data) -> dict:
+    """Gemini JSON 응답을 렌더러가 기대하는 형태로 맞춘다.
+
+    JSON 모드는 스키마를 강제하지 않는다. 2026-12-03 실행에서 trends가
+    [{"title","body"}] 대신 ["문장", ...]으로 와서 build_web이 중단됐다.
+      articles : dict 목록. dict가 아닌 항목은 버린다.
+      trends   : {"title","body"} 목록. 문자열이면 body로 넣는다.
+      insights : 문자열 목록.
+    """
+    if isinstance(data, list):        # 최상위가 배열로 온 경우
+        data = data[0] if data and isinstance(data[0], dict) else {}
+    if not isinstance(data, dict):
+        data = {}
+
+    arts = []
+    for a in data.get("articles") or []:
+        if not isinstance(a, dict):
+            continue
+        for k in ("title", "source", "date", "link", "summary", "tag", "region"):
+            if k in a and not isinstance(a[k], str):
+                a[k] = _as_text(a[k])
+        arts.append(a)
+
+    trends = []
+    for t in data.get("trends") or []:
+        if isinstance(t, dict):
+            title, body = _as_text(t.get("title")), _as_text(t.get("body"))
+            if not body:
+                body = _as_text({k: v for k, v in t.items() if k != "title"})
+        else:
+            title, body = "", _as_text(t)
+        if title or body:
+            trends.append({"title": title, "body": body})
+
+    insights = [s for s in (_as_text(x) for x in (data.get("insights") or [])) if s]
+
+    fixed = {"articles": arts, "trends": trends, "insights": insights}
+    for k, v in data.items():          # 그 밖의 키는 그대로 둔다
+        fixed.setdefault(k, v)
+    return fixed
+
+
 async def main():
     print("=== BRDB 시작 ===")
 
@@ -2305,7 +2596,7 @@ async def main():
         return
 
     articles = await enrich_articles(articles)
-    data     = analyze(articles, price_data=price_data, usd_cny=usd_cny)
+    data     = _normalize_brief(analyze(articles, price_data=price_data, usd_cny=usd_cny))
 
     from collections import Counter
     arts = data.get("articles", [])
