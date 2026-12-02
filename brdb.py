@@ -444,32 +444,35 @@ def _sig_words(title: str) -> set:
 LAST_RUN_JSON   = "docs/data/last_run.json"   # 직전 성공 실행 시각 (커밋됨)
 CUTOFF_OVERLAP  = timedelta(hours=2)          # 늦게 색인되는 기사용 겹침
 CUTOFF_MAX_BACK = timedelta(days=4)           # 오래 쉬었어도 이보다 멀리 가지 않음
-CUTOFF_DEFAULT  = timedelta(hours=30)         # 기록이 없을 때
+CUTOFF_MIN_WINDOW = timedelta(hours=24)       # 최소 수집 범위
 
 RUN_STARTED_UTC = datetime.utcnow()
 
+# 테스트 모드 (Actions 'Run workflow'에서 test 체크)
+#   · 메일은 GMAIL_USER(발신 계정) 한 곳에만. TO_EMAIL·BCC 사용 안 함
+#   · 웹은 docs/test/index.html 에만 저장. 실제 브리핑·아카이브는 그대로
+#   · 실행 기록(last_run.json)을 남기지 않음 → 정기 실행 수집 범위에 영향 없음
+TEST_MODE = os.environ.get("BRIEF_TEST", "").lower() == "true"
+
 
 def get_cutoff_utc() -> datetime:
-    """기사 수집 시작 시각 = 직전 '성공' 실행 시각 - 2시간.
+    """기사 수집 시작 시각.
 
-    2026-12 변경: 예전에는 '어제 00:00 KST(월요일은 3일 전)'였다.
-    GitHub 예약 실행이 7~21시간씩 밀리면서 창 길이가 25~90시간으로
-    들쭉날쭉했고, 실행 간 겹침·누락이 생겼다. 이제는 실행 시각과
-    무관하게 '지난번 보낸 이후'만 모은다. 실패한 실행은 기록을 남기지
-    않으므로 다음 실행이 그 구간까지 자동으로 덮는다.
+    = min(실행 시각 - 24시간, 직전 성공 실행 - 2시간), 최대 4일 전까지.
+      · 언제 돌려도 최소 하루치는 모은다 (임시 실행·테스트 포함).
+      · 실패·누락으로 24시간 넘게 비었으면 직전 성공 시점까지 넓힌다.
+    2026-12 변경 전에는 '어제 00:00 KST(월요일은 3일 전)'였다. GitHub 예약
+    실행이 7~21시간씩 밀리면서 창 길이가 25~90시간으로 들쭉날쭉했다.
     """
     now = RUN_STARTED_UTC
+    cutoff = now - CUTOFF_MIN_WINDOW
     try:
         with open(LAST_RUN_JSON, encoding="utf-8") as f:
             last = datetime.fromisoformat(json.load(f)["started_utc"])
-        cutoff = last - CUTOFF_OVERLAP
-        if now - cutoff > CUTOFF_MAX_BACK:
-            cutoff = now - CUTOFF_MAX_BACK
-        if cutoff >= now:
-            cutoff = now - CUTOFF_DEFAULT
-        return cutoff
+        cutoff = min(cutoff, last - CUTOFF_OVERLAP)
     except Exception:
-        return now - CUTOFF_DEFAULT
+        pass
+    return max(cutoff, now - CUTOFF_MAX_BACK)
 
 
 def save_last_run():
@@ -2602,18 +2605,24 @@ def build_email(data, price_data=None, usd_cny=7.25, web_url=""):
 # ============================================================
 def send_email(html_body):
     today = now_kst().strftime("%Y년 %m월 %d일")
+    if TEST_MODE:
+        to_addr, bcc = GMAIL_USER, []          # 테스트: 본인 계정만, BCC 없음
+        subject = f"[TEST] [배터리 산업 Daily Brief] {today} {now_kst():%H:%M}"
+    else:
+        to_addr = TO_EMAIL
+        bcc = [a.strip() for a in BCC_EMAIL.split(',') if a.strip()] if BCC_EMAIL else []
+        subject = f"[배터리 산업 Daily Brief] {today}"
     msg   = MIMEMultipart("alternative")
-    msg["Subject"] = f"[배터리 산업 Daily Brief] {today}"
+    msg["Subject"] = subject
     msg["From"]    = GMAIL_USER
-    msg["To"]      = TO_EMAIL
+    msg["To"]      = to_addr
     msg.attach(MIMEText(html_body, "html", "utf-8"))
 
     with smtplib.SMTP_SSL("smtp.gmail.com", 465) as smtp:
         smtp.login(GMAIL_USER, GMAIL_APP_PASS)
-        bcc = [a.strip() for a in BCC_EMAIL.split(',') if a.strip()] if BCC_EMAIL else []
-        smtp.sendmail(GMAIL_USER, [TO_EMAIL] + bcc, msg.as_string())
+        smtp.sendmail(GMAIL_USER, [to_addr] + bcc, msg.as_string())
 
-    print(f"발송 완료 -> {TO_EMAIL} (BCC {len(bcc)}명)")
+    print(f"발송 완료 -> {'TEST(발신 계정 본인)' if TEST_MODE else TO_EMAIL} (BCC {len(bcc)}명)")
 
 
 # ============================================================
@@ -2703,7 +2712,7 @@ BACKUP_GAP = timedelta(hours=22)
 
 
 async def main():
-    print("=== BRDB 시작 ===")
+    print("=== BRDB 시작 ===" + ("  [TEST 모드: 발신 계정 본인에게만 발송, BCC 없음]" if TEST_MODE else ""))
     if _skip_backup_schedule():
         return
 
@@ -2738,17 +2747,25 @@ async def main():
     open("docs/.nojekyll", "w").close()   # Jekyll 처리 건너뛰기
 
     stamp = now_kst().strftime("%Y-%m-%d")
-    with open("docs/index.html", "w", encoding="utf-8") as f:
-        f.write(build_web(data, price_data, usd_cny, hist, in_archive=False))
-    with open(f"docs/archive/{stamp}.html", "w", encoding="utf-8") as f:
-        f.write(build_web(data, price_data, usd_cny, hist, in_archive=True))
-    build_archive_index()
-    print(f"웹 저장 완료: docs/index.html, docs/archive/{stamp}.html")
+    if TEST_MODE:
+        os.makedirs("docs/test", exist_ok=True)
+        with open("docs/test/index.html", "w", encoding="utf-8") as f:
+            f.write(build_web(data, price_data, usd_cny, hist, in_archive=True))
+        print("웹 저장(TEST): docs/test/index.html")
+        web_url = f"{WEB_BASE}/test/index.html"
+    else:
+        with open("docs/index.html", "w", encoding="utf-8") as f:
+            f.write(build_web(data, price_data, usd_cny, hist, in_archive=False))
+        with open(f"docs/archive/{stamp}.html", "w", encoding="utf-8") as f:
+            f.write(build_web(data, price_data, usd_cny, hist, in_archive=True))
+        build_archive_index()
+        print(f"웹 저장 완료: docs/index.html, docs/archive/{stamp}.html")
+        web_url = f"{WEB_BASE}/archive/{stamp}.html"
 
-    web_url = f"{WEB_BASE}/archive/{stamp}.html"
     send_email(build_email(data, price_data=price_data,
                            usd_cny=usd_cny, web_url=web_url))
-    save_last_run()     # 발송까지 성공했을 때만 기록 → 실패 구간은 다음 실행이 덮음
+    if not TEST_MODE:
+        save_last_run()     # 발송까지 성공했을 때만 기록 → 실패 구간은 다음 실행이 덮음
     print("=== 완료 ===")
 
 
