@@ -106,6 +106,34 @@ GOOGLE_FEEDS = [
     {"q": "니켈",               "lang": "ko", "gl": "KR", "ceid": "KR:ko"},
     {"q": "코발트",             "lang": "ko", "gl": "KR", "ceid": "KR:ko"},
     {"q": "성일하이텍",         "lang": "ko", "gl": "KR", "ceid": "KR:ko"},
+
+    # ── 2026-12 추가 ①: 성일 제품·원료 (판매가·매입가 직결) ──
+    {"q": "황산니켈 OR 황산코발트",               "lang": "ko", "gl": "KR", "ceid": "KR:ko"},
+    {"q": "탄산리튬 OR 수산화리튬",               "lang": "ko", "gl": "KR", "ceid": "KR:ko"},
+    {"q": "전구체 OR 양극재 공장",                 "lang": "ko", "gl": "KR", "ceid": "KR:ko"},
+    {"q": "\"nickel sulphate\" OR \"nickel sulfate\" OR \"cobalt sulphate\" OR \"cobalt sulfate\"",
+     "lang": "en", "gl": "US", "ceid": "US:en"},
+    {"q": "\"cobalt hydroxide\" OR \"mixed hydroxide precipitate\" OR MHP nickel",
+     "lang": "en", "gl": "US", "ceid": "US:en"},
+    {"q": "\"black mass\" price OR payable",       "lang": "en", "gl": "US", "ceid": "US:en"},
+    # ── ② 경쟁 리사이클러·정책 ──
+    {"q": "Brunp OR \"GEM Co\" OR Umicore OR cylib OR Fortum battery recycling",
+     "lang": "en", "gl": "US", "ceid": "US:en"},
+    {"q": "\"battery regulation\" OR \"battery passport\" EU",
+     "lang": "en", "gl": "US", "ceid": "US:en"},
+    {"q": "사용후배터리법 OR 배터리 여권 OR 순환자원",   "lang": "ko", "gl": "KR", "ceid": "KR:ko"},
+    # ── ③ 현지어: 그 나라 소식은 현지 매체가 가장 먼저 쓴다 ──
+    # 인도네시아(니켈·MHP) / 중국(리튬·코발트·폐배터리) / 일본(고객사·제련) /
+    # 헝가리·폴란드(해외법인 소재지) / 칠레(리튬) / 독일(EU 재활용)
+    {"q": "nikel smelter OR RKAB nikel OR hilirisasi nikel", "lang": "id", "gl": "ID", "ceid": "ID:id"},
+    {"q": "daur ulang baterai OR baterai kendaraan listrik", "lang": "id", "gl": "ID", "ceid": "ID:id"},
+    {"q": "电池回收 OR 黑粉 OR 退役电池",            "lang": "zh", "gl": "CN", "ceid": "CN:zh-Hans"},
+    {"q": "碳酸锂 OR 硫酸镍 OR 硫酸钴",              "lang": "zh", "gl": "CN", "ceid": "CN:zh-Hans"},
+    {"q": "電池 リサイクル OR ブラックマス",          "lang": "ja", "gl": "JP", "ceid": "JP:ja"},
+    {"q": "akkumulátor gyár OR akkumulátor újrahasznosítás", "lang": "hu", "gl": "HU", "ceid": "HU:hu"},
+    {"q": "recykling baterii OR fabryka baterii",   "lang": "pl", "gl": "PL", "ceid": "PL:pl"},
+    {"q": "litio Chile OR litio Argentina",        "lang": "es", "gl": "CL", "ceid": "CL:es-419"},
+    {"q": "Batterierecycling OR Schwarzmasse",     "lang": "de", "gl": "DE", "ceid": "DE:de"},
 ]
 
 # ============================================================
@@ -268,6 +296,15 @@ WHITELIST = [
     "nikel", "rkef", "ferronickel", "hilirisasi",
     "电池", "回收", "锂", "镍", "钴", "宁德时代", "比亚迪",
     "リサイクル", "電池", "リチウム", "ニッケル", "コバルト",
+    # 2026-12 현지어 검색 대응
+    "黑粉", "退役电池", "碳酸锂", "硫酸镍", "硫酸钴", "前驱体", "正极",
+    "ブラックマス", "硫酸ニッケル", "硫酸コバルト", "炭酸リチウム", "正極材",
+    "baterai", "daur ulang", "smelter", "kuota",
+    "akkumulátor", "lítium", "újrahasznosít",
+    "bateri", "recykling", "litow",
+    "litio", "batería", "reciclaje",
+    "batterierecycling", "schwarzmasse", "batterie",
+    "sulphate", "cobalt hydroxide",
 ]
 
 # ============================================================
@@ -324,6 +361,29 @@ _SCORE_COMPANY = [
     ("에코프로비엠", 4), ("포스코퓨처엠", 4), ("엘앤에프", 4),
 ]
 
+# 2026-12 추가: 현지어 검색 결과도 영어·한국어 기사와 같은 기준으로 점수를 받도록
+_SCORE_LOCAL = [
+    # 중국어
+    ("电池回收", 12), ("黑粉", 12), ("退役电池", 10), ("梯次利用", 6), ("回收", 6),
+    ("碳酸锂", 8), ("氢氧化锂", 8), ("硫酸镍", 8), ("硫酸钴", 8),
+    ("锂", 4), ("镍", 4), ("钴", 4), ("前驱体", 5), ("正极", 5), ("出口", 4),
+    # 일본어
+    ("電池リサイクル", 12), ("ブラックマス", 12), ("リサイクル", 6),
+    ("硫酸ニッケル", 8), ("硫酸コバルト", 8), ("炭酸リチウム", 8),
+    ("リチウム", 4), ("ニッケル", 4), ("コバルト", 4), ("正極材", 5),
+    # 인도네시아어
+    ("daur ulang baterai", 12), ("daur ulang", 6), ("baterai", 3), ("nikel", 4),
+    ("smelter", 5), ("kuota", 5), ("larangan ekspor", 8), ("hilirisasi", 5),
+    # 헝가리어·폴란드어·스페인어·독일어
+    ("akkumulátor", 4), ("akkumulátorgyár", 8), ("lítium", 4), ("újrahasznosít", 6),
+    ("recykling baterii", 12), ("baterii", 3), ("litowo", 4),
+    ("litio", 4), ("reciclaje de baterías", 12),
+    ("batterierecycling", 12), ("schwarzmasse", 12),
+    # 영국식 철자·중간재
+    ("nickel sulphate", 8), ("cobalt sulphate", 8), ("cobalt hydroxide", 8),
+    ("mixed hydroxide", 8),
+]
+
 _SCORE_PENALTY = [
     ("보조금", -12), ("구매지원", -12), ("충전소", -10), ("충전", -6),
     ("신차", -10), ("시승", -12), ("판매량", -8), ("판매 증가", -8),
@@ -365,7 +425,7 @@ _SCORE_STRUCTURE = [
 ]
 
 _ALL_SCORES = (_SCORE_CORE + _SCORE_METAL + _SCORE_POLICY +
-               _SCORE_COMPANY + _SCORE_STRUCTURE + _SCORE_PENALTY)
+               _SCORE_COMPANY + _SCORE_STRUCTURE + _SCORE_LOCAL + _SCORE_PENALTY)
 
 
 def relevance_score(article: dict) -> int:
@@ -1451,7 +1511,7 @@ def collect_rss(smm_web: list = None):
                           is_special=False, cutoff=cutoff, seen=seen, max_items=50)
         g_total += len(got)
         raw += got
-        time.sleep(0.15)
+        time.sleep(0.4)   # 2026-12: 검색어가 늘어 429 방지용 간격 확대
     print(f"  구글 뉴스 합계: {g_total}건")
 
     raw.sort(key=lambda x: x.get("pub_date") or datetime.min, reverse=True)
@@ -1546,46 +1606,51 @@ def _issue_tokens(title: str) -> set:
     return out
 
 
+_ISSUE_COMMON = {
+    "battery", "batteries", "lithium", "ion", "nickel", "cobalt", "recycling", "recycler",
+    "recyclers", "plant", "ev", "evs", "electric", "vehicle", "vehicles", "energy", "storage",
+    "market", "metals", "mining", "project", "company", "global", "first", "us", "china",
+    "배터리", "폐배터리", "이차전지", "2차전지", "재활용", "리튬", "니켈", "코발트", "전기차",
+    "사용후배터리", "공장", "사업", "시장", "투자", "확대", "추진", "기업", "한국", "중국", "미국",
+}
+
+
 def _cluster_issues(arts: list, max_per_issue: int = 2) -> list:
     """같은 이슈를 다른 제목으로 쓴 기사들을 묶어 이슈당 상위 max_per_issue건만 남긴다.
 
     2026-12 추가: 한국 매체는 같은 보도자료도 제목을 제각각 쓴다(경기연구원 보고서 6건이
-    본문 추출 자리 6개를 차지한 사례). 후보 묶음 안에서 드문 단어(8건 이하 등장)를
-    3개 이상, 또는 숫자 포함 드문 단어를 2개 이상 공유하면 같은 이슈로 본다.
-    남는 기사에는 issue_count(같은 이슈 보도 수)를 붙여 Gemini가 중요도 판단에 쓰게 한다.
+    후보에 함께 올라간 사례). 점수 높은 순으로 보며, 이미 만든 이슈의 '대표 기사'와
+    드문 단어를 3개 이상(숫자 포함이면 2개 이상) 공유할 때만 같은 이슈로 본다.
+    드문 단어 = 업계 공통어(_ISSUE_COMMON) 제외, 후보 중 25%(최소 8건) 이하에 등장.
+    대표 기사와만 비교하므로 A-B-C 식 연쇄 묶음은 생기지 않는다.
+    남는 기사에는 issue_count(같은 이슈 보도 수)를 붙여 Gemini 중요도 판단에 쓴다.
     """
     if not arts:
         return arts
-    toks = [_issue_tokens(a["title"]) for a in arts]
+    order = sorted(range(len(arts)), key=lambda i: -arts[i].get("score", 0))
+    toks = {i: _issue_tokens(arts[i]["title"]) - _ISSUE_COMMON for i in order}
     df = {}
-    for t in toks:
+    for t in toks.values():
         for w in t:
             df[w] = df.get(w, 0) + 1
-    rare = [{w for w in t if df[w] <= 8} for t in toks]
-    parent = list(range(len(arts)))
-
-    def find(x):
-        while parent[x] != x:
-            parent[x] = parent[parent[x]]
-            x = parent[x]
-        return x
-
-    for i in range(len(arts)):
-        for j in range(i + 1, len(arts)):
-            sh = rare[i] & rare[j]
+    lim = max(8, len(arts) // 4)
+    rare = {i: {w for w in t if df[w] <= lim} for i, t in toks.items()}
+    groups = []          # [대표 index, [구성원...]]
+    for i in order:
+        for g in groups:
+            sh = rare[i] & rare[g[0]]
             if len(sh) >= 3 or (len(sh) >= 2 and any(re.search(r"\d", w) for w in sh)):
-                parent[find(i)] = find(j)
-    groups = {}
-    for i in range(len(arts)):
-        groups.setdefault(find(i), []).append(i)
+                g[1].append(i)
+                break
+        else:
+            groups.append([i, [i]])
     keep = set()
-    for idx in groups.values():
-        idx.sort(key=lambda i: -arts[i].get("score", 0))
-        for i in idx[:max_per_issue]:
+    for rep, members in groups:
+        for i in members[:max_per_issue]:
             keep.add(i)
-            arts[i]["issue_count"] = len(idx)
-        for i in idx[max_per_issue:]:
-            _audit("score", "issue_dup", arts[i], rep=arts[idx[0]]["title"][:60])
+            arts[i]["issue_count"] = len(members)
+        for i in members[max_per_issue:]:
+            _audit("score", "issue_dup", arts[i], rep=arts[rep]["title"][:60])
     dropped = len(arts) - len(keep)
     if dropped:
         print(f"  이슈 묶기: {dropped}건 제외 (이슈당 최대 {max_per_issue}건)")
