@@ -1967,6 +1967,10 @@ SYNTH_MIN    = 3       # 트렌드·시사점 재료로 쓰는 최소 점수
 _STAGES = ["광물·채굴", "제련·중간재", "전구체·양극재·소재", "셀·배터리 제조",
            "전기차·ESS 수요", "사용후배터리·스크랩", "재활용", "정책·거시"]
 
+# 기사의 중심 대상 (주제별 메인 3건이 같은 대상으로 겹치지 않게 하는 데 쓴다)
+_FOCUS = ["니켈", "코발트", "리튬", "망간·흑연·기타 소재", "블랙매스·스크랩",
+          "재활용 업체", "셀·소재 업체", "제도·규제", "기타"]
+
 TRIAGE_SCHEMA = {
     "type": "object",
     "properties": {"items": {"type": "array", "items": {
@@ -1980,8 +1984,11 @@ TRIAGE_SCHEMA = {
             "title_ko": {"type": "string"},
             "summary":  {"type": "string"},
             "why":      {"type": "string"},
+            "rel":      {"type": "integer", "minimum": 0, "maximum": 5},
+            "focus":    {"type": "string", "enum": _FOCUS},
         },
-        "required": ["id", "score", "tag", "stage", "region", "title_ko", "summary", "why"],
+        "required": ["id", "score", "tag", "stage", "region", "title_ko", "summary", "why",
+                     "rel", "focus"],
     }}},
     "required": ["items"],
 }
@@ -2065,6 +2072,21 @@ _TRIAGE_RULES = """[점수 기준 0~5 - 독자가 오늘 이걸 몰랐다면 손
   억지 연결이 되면 쓰지 말 것.
 
 [why] 점수를 그렇게 준 이유 한 줄 (내부 점검용).
+
+[rel 0~5 - 재활용 사업자 관련도. score(업계 중요도)와 별개로 매길 것]
+독자 회사의 사업 구조: 블랙매스·공정 스크랩을 사서(지불률은 니켈·코발트 기준이지만 리튬 가치가
+포함된 가격) 습식으로 황산니켈·황산코발트·탄산리튬을 만들어 판다. 판매가는 메탈 시세 연동.
+거점은 한국(본사), 미국 인디애나, 헝가리, 폴란드, 인도, 말레이시아. 고객은 셀·양극재·전구체 업체.
+5 = 이 사업의 돈에 바로 닿는 것: 황산니켈·황산코발트·탄산리튬 가격·수급의 큰 변화와 그 원인,
+    블랙매스·스크랩 지불률·수급·수출입 규제, 위 거점 국가의 재활용·폐기물·배터리 규제,
+    주요 재활용 경쟁사의 증설·M&A·철수, 셀·소재 고객사의 감산·증설·공장 이전(스크랩 발생량 변화)
+4 = 위 항목과 연결되지만 영향이 간접적이거나 작은 것
+3 = 서플라이체인 인접 단계(광산·제련 신규 프로젝트, 전구체·양극재 업황)
+2 = 배경 지식 수준
+0~1 = 이 사업과 거의 무관
+- 성일하이텍(SungEel)이 직접 언급되면 무조건 5.
+
+[focus] 기사의 중심 대상 하나.
 
 [region] 한국|중국|미국|EU|일본|인도네시아|인도|호주|남미|아프리카|동남아|글로벌 중 하나.
 
@@ -2192,6 +2214,31 @@ _ROUNDUP_RE = re.compile(
     re.I)
 
 
+WEB_HEAD_N = 3   # 웹에서 주제별로 펼쳐 보이는 메인 기사 수 (build_web과 같게)
+
+
+def _diversify_heads(kept: list) -> list:
+    """주제별 메인 3건이 같은 대상(예: 탄산리튬 가격 기사 2건)으로 겹치지 않게 순서를 조정.
+    같은 대상의 차순위 기사는 메인 뒤(접힌 목록 맨 앞)로 미룬다. 기사는 빠지지 않는다.
+    성일 직접 언급 기사(rel 5 + 제목에 성일)는 조정하지 않는다."""
+    out, by_tag = [], {}
+    for a in kept:
+        by_tag.setdefault(a["_t"]["tag"], []).append(a)
+    for tag, arts in by_tag.items():
+        head, rest, used = [], [], set()
+        for a in arts:
+            f = a["_t"].get("focus") or "기타"
+            if len(head) < WEB_HEAD_N and (f not in used or f == "기타" or a["_t"].get("sungeel")):
+                head.append(a); used.add(f)
+            else:
+                rest.append(a)
+        # 대상이 다양하지 않아 메인이 3건이 안 되면 차순위로 채운다
+        while len(head) < WEB_HEAD_N and rest:
+            head.append(rest.pop(0))
+        out += head + rest
+    return out
+
+
 def _region_ok(a: str, b: str) -> bool:
     a, b = (a or "").strip(), (b or "").strip()
     return not a or not b or a == b or "글로벌" in (a, b)
@@ -2282,7 +2329,9 @@ def analyze(articles, price_data: dict = None, usd_cny: float = 7.25, sent: dict
     for a in judged:
         t = a["_t"]
         if any(k in a["title"].lower() for k in sk):
-            t["score"] = max(t["score"], 4)          # 성일 관련은 항상 싣는다
+            t["score"] = max(t["score"], 4)          # 성일 관련은 항상 싣고
+            t["rel"] = 5                             # 메인 3건 우선순위도 최상
+            t["sungeel"] = True
         _audit("triage", f"score{t['score']}", a, tag=t.get("tag"), chain=t.get("stage"),
                why=t.get("why", ""))
         if t["score"] >= TRIAGE_KEEP:
@@ -2292,11 +2341,16 @@ def analyze(articles, price_data: dict = None, usd_cny: float = 7.25, sent: dict
     kept = _dedup(kept, sent.get("recent", []))
 
     tag_rank = {t: i for i, t in enumerate(TAG_ORDER)}
+    # 주제 안 순서: 재활용 사업자 관련도 → 업계 중요도 → 보도 매체 수 → 최신순
     kept.sort(key=lambda a: (tag_rank.get(a["_t"]["tag"], 99),
                              a["_t"].get("missing", False),
+                             a["_t"].get("repeat", False),
+                             not a["_t"].get("sungeel", False),
+                             -int(a["_t"].get("rel") or 0),
                              -a["_t"]["score"],
-                             -a.get("issue_count", 1),
+                             -(a.get("issue_count", 1) + len(a.get("_also", []))),
                              -(a.get("pub_date") or datetime.min).timestamp()))
+    kept = _diversify_heads(kept)
     print(f"  판정 결과: {len(judged)}건 중 {len(kept)}건 게재 (점수 {TRIAGE_KEEP} 미만 제외)")
 
     syn = _synthesize(kept, price_data, usd_cny) if kept else {"trends": [], "insights": []}
@@ -2311,6 +2365,7 @@ def analyze(articles, price_data: dict = None, usd_cny: float = 7.25, sent: dict
         "region":  a["_t"].get("region", ""),
         "stage":   a["_t"].get("stage", ""),
         "score":   a["_t"].get("score", 0),
+        "rel":     a["_t"].get("rel", 0),
         "orig_title": a["title"],
         "repeat":  bool(a["_t"].get("repeat")),
         "also":    a.get("_also", []),
