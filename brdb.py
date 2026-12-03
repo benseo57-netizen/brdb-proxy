@@ -2192,6 +2192,11 @@ _ROUNDUP_RE = re.compile(
     re.I)
 
 
+def _region_ok(a: str, b: str) -> bool:
+    a, b = (a or "").strip(), (b or "").strip()
+    return not a or not b or a == b or "글로벌" in (a, b)
+
+
 def _dedup(kept: list, recent: list) -> list:
     """배치를 넘나드는 같은 사건 묶기 + 이전 브리프와 같은 사건 표시.
 
@@ -2238,6 +2243,13 @@ def _dedup(kept: list, recent: list) -> list:
         ids.sort(key=lambda i: (-kept[i]["_t"]["score"], -kept[i].get("issue_count", 1),
                                 -len(kept[i]["_t"].get("summary", ""))))
         lead = kept[ids[0]]
+        # 오묶음 방지: 지역이 다르면 같은 사건으로 보지 않는다
+        # (2026-12-03 테스트에서 한국 코솔러스 기사가 인도 Nupur 기사에 묶인 사례)
+        lr = lead["_t"].get("region", "")
+        ids = [ids[0]] + [i for i in ids[1:]
+                          if _region_ok(lr, kept[i]["_t"].get("region", ""))]
+        if len(ids) < 2:
+            continue
         lead.setdefault("_also", [])
         for i in ids[1:]:
             o = kept[i]
