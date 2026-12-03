@@ -1,6 +1,6 @@
 {
-"run_kst": "2026-12-03 13:50",
-"cutoff_kst": "2026-12-02 13:44",
+"run_kst": "2026-12-03 13:57",
+"cutoff_kst": "2026-12-02 13:51",
 "model": "gemini-3.5-flash-lite",
 "records": [
 {
@@ -315,6 +315,15 @@
 "battery",
 "lithium"
 ]
+},
+{
+"stage": "filter",
+"reason": "not_whitelist",
+"title": "국토부 주거예산 30.5조 푼다…공적주택 21.8만호 '역대 최대' 공급",
+"source": "더구루",
+"link": "https://www.theguru.co.kr/news/article.html?no=110567",
+"pub": "12-03 22:51",
+"feed": "더구루"
 },
 {
 "stage": "filter",
@@ -700,15 +709,6 @@
 "source": "더구루",
 "link": "https://www.theguru.co.kr/news/article.html?no=110504",
 "pub": "12-02 23:14",
-"feed": "더구루"
-},
-{
-"stage": "filter",
-"reason": "not_whitelist",
-"title": "현대차, 인도 누적 판매 1000만대 '돌파'…美·中 이어 '대기록'",
-"source": "더구루",
-"link": "https://www.theguru.co.kr/news/article.html?no=110489",
-"pub": "12-02 23:13",
 "feed": "더구루"
 },
 {
@@ -1211,20 +1211,6 @@
 {
 "stage": "filter",
 "reason": "pass",
-"title": "Nupur Recyclers plans ₹70 crore investment in 6,000-tonne LFP battery recycling plant in Haryana - ET Manufacturing",
-"source": "ET Manufacturing",
-"link": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxONURGOUI2QnhBc1M2SDBWcDFtcG9fZDBSclVpWDRMYUtpQWZUNmFabUUxN0RCX3NYVDZEUDBGWTF6bW5HdVk2Wnp1d0s0VkdNLU9CY1kxQjczbmhaeWViaGJHTFRDX0ZIWkcxVGJvNFhqd3ZHMkJQamdma0oyMVY3V2FVZXBYU2ZnNlBKdGJ0WGRYbHp0TXByM3VPTlREdlZ5bkdSdnpzaDN6Q0JqMUJHbWFSUFQzUWxOOWFmT19iZ2ZwMG8xcU1rTGJwZDBrRUpDUWJtVkpCZjdmMmhYM0xPNE9KSHhfakFWMmVNbGpCVHlDZUx6NzUzVWVkZzdzQdIBgwJBVV95cUxQbHBxdEZXVGpLNGlVN0pwZEM0VFpybDVHSHo4NmNDZzhka1BGd3J4a1llRF80QkdZT3NZaTBsam5PUzVJOTJiei13ck93VEF4dmJUdGpHOUhrVlpZWWxaZnduemdTaW9uWnBfY0dQdEtQVy1lREk1TE9laGdOVHpGejdFTFJ3OWljUEpaU1FHeHZvOUs4YndhMDFMOUxiNnB2SnJWZ0tBN1ZIUVk1aTNPS1hYQXFmU3Zvd0k3X2NwSC03bllkQi1BOHZtcGhVZnFRNU9nU0ZVd19qVVA0emRvNlVTV1BMMzhScjVueTNKTFBGNDA2NlZQR0pnQWp5dGh6UU53?oc=5",
-"pub": "12-02 23:15",
-"feed": "battery recycling when:3d",
-"wl": [
-"battery",
-"recycl",
-"lfp"
-]
-},
-{
-"stage": "filter",
-"reason": "pass",
 "title": "Nupur Recyclers Plans Rs 70 Crore LFP Battery Recycling Plant in Haryana - Autocar Professional",
 "source": "Autocar Professional",
 "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPYS1iSmlyZ0d5WFZPTDQ3S284T0lBN3VKWlhva01aY0o4QzR4RDcyUExZaG9EM2pCR2xNZ01wTUxIREVyYmVJQ3dCRFRFTXgzZFpzdEVZZF9ka2ZZVXlTUkdKcjhCWU1jZ3pYQ3F4alpXVWIzcWxtVEhqOVd3cXlCSXZ2SFJ6WkR6NG43S3R5Sm5tUmxXOTdNdUtBM3N1ODJDQ3o3QVdaa1VuS0xSZDJv0gG3AUFVX3lxTE4wdTVYaWs2ZjJzSVJpYVRnYVFQbkZZQVZZc2p5OGJDdk9HaUZ6TzM5QzJvTGZHRzJCRVhrdEtNMW8ySVhzWFdsdDlMUXFNb1lCU0g5YURfdFdVMnIxaklwZ2pPX3ZHbHVxWkJWVjdWeW5PRERpaGpQNVBCR2pYUHhrX1plRVlOSnVieWMwZ3JxVEVrQ1VMMHNTMldONE9ac3hvLXBtVFNKZkpaN3M0dFVuSkd0OUM0dw?oc=5",
@@ -1240,28 +1226,66 @@
 {
 "stage": "filter",
 "reason": "pass",
-"title": "Nupur Recyclers Builds ₹70 Crore LFP Battery Recycling Plant - Discovery Alert",
-"source": "Discovery Alert",
-"link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQb25GNnJ5ZnhLajFmSFNzbXJaMHo5dlFLZ25LV0ZCbl9EblkwZHRCeTRqazdJWTZrcEQ1NTlFa3hTcFFBZkVxZzNRanJyVjdLczY0d0ZhUUZ1aUpEemh0VUNkTWdGb1Z4VGVmOUxHLUcyRVFMZ25XVGlTdzJzX1NnaDAzVGRTcGhNaW9EMw?oc=5",
-"pub": "12-02 23:56",
+"title": "Battery Fire Sparks at Oklahoma City Recycling Facility - Wisevoter",
+"source": "Wisevoter",
+"link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNRHppX2xOYU90ZU9aOXZ4WFdrdVN0QnRaNEtwZ2hGYlplanROWG5SYWZzUzdYdy1BSkw1a2NNWmlYaTl0bnQzV2J3dUtGUUx3dG1kSGEzazlvMy1OX0FKNDdFbDBuR0VfaEoxWGRNN1BPay1EVnpkWE01d1o5YkxuMFNINWRKS1dXWW5MN2trZGVzMUNDTng2QkVzYmZTbnlxVHFuMEF0RQ?oc=5",
+"pub": "12-03 09:29",
+"feed": "battery recycling when:3d",
+"wl": [
+"battery",
+"recycl"
+]
+},
+{
+"stage": "filter",
+"reason": "noise_source",
+"title": "Japan EV Battery Recycling Market to Reach US$6.31 Billion - openPR.com",
+"source": "openPR.com",
+"link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNUlFIV0xfVVdZektIREdrUjYybWtSZ1JXRnZjUGNFX2F1MkliYlJuTExzcGV3MGV4TzdSbFdrUk9BdW14Yi1OejlDM1dTZGRETW1NZ0NCb2FJR3UwWl9NZ2hOb3JGQk5ha1BoemZkUGVDVWMtU2Y2NmVuZG1LUm40MG90WFVBTHhmQ2w3SHNVb3diSV83S0RhLUhB?oc=5",
+"pub": "12-02 20:07",
+"hit": [
+"openpr",
+"pr.com"
+],
+"feed": "battery recycling when:3d"
+},
+{
+"stage": "filter",
+"reason": "not_whitelist",
+"title": "Kensington Shareholders Approve Nth Cycle Merger - Wisevoter",
+"source": "Wisevoter",
+"link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQUFVjOFpkR2RCVExmNDNJSUw1OHVrVi1XRlRGTUZvNnpPY0czakFscTZlaDRDWlFqT0tPb19sTlQwUENXSlA1a1ltV1U4SkdqbmRobGw1azRIeEVPeWMyRGxaODNtUGJDTzFQbWZxXzBvelluR0w4cDlYWXB3aEVBY3M3VkVFMFZmakptOU9YU2k2bExN?oc=5",
+"pub": "12-03 11:58",
+"feed": "battery recycling when:3d"
+},
+{
+"stage": "filter",
+"reason": "pass",
+"title": "Microcap Stock in the E-Waste, Lithium-Ion Battery and Critical Minerals Recycling Business to Add to Your Watchlist - Trade Brains",
+"source": "Trade Brains",
+"link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxOTnpHTWxQcDgzUjc1aXo5ZHRGb1dtNUlDWU9URzRRa0p1Sm5JdkpBYzE3MTFacUw2S2lqTkV3TlRiYnFLR3dHS3FQVmVKa3BVTE9fb0JoZE1Pbk4yV1E2OXJPRHI3Nm1YUzA2bURsVVJNaHhMeTBSSUpWN3p6UG84T1ZpMDdMVlZobXFCSTRZaEd1N3h3V1dYY2FvenBocF8wbUlXX3FqTFBSaW9SRUJFTnhSLUx1YXN0eC1RQnYxMWlnaVhKdTM4RU1kUEtDdDF2NWRqQ2M5YThYZEM0Q20zRGFFZTRGcXVxcDdZ?oc=5",
+"pub": "12-02 19:30",
 "feed": "battery recycling when:3d",
 "wl": [
 "battery",
 "recycl",
-"lfp"
+"lithium",
+"ess",
+"critical mineral"
 ]
 },
 {
 "stage": "filter",
 "reason": "pass",
-"title": "Lead market watches battery demand and recycling flows as LME prices stabilise - kalkine.ca",
-"source": "kalkine.ca",
-"link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPMTcxcktCQUNXSURvM2VRMjZqSVhhMFE2QnAtMmF1WmswYXBka1pEd212dkRMQUo2SFl4QmVRalJVaFlaTWcwbXdSQnlwMzlFRGlOaEd4OU9NYkcycU5pQURmeDJpRU9rV09aamhoZUpDdUxNYkpnUzNWS3p5RGJqakxyYl9oY1IxeXNUX0J3YW1CZkxNUzVyVTJUVWFKcDlwS0djZ2dwTEtuQWZqam9ZUnRvRWMtUQ?oc=5",
-"pub": "12-03 02:09",
+"title": "Haryana LFP Battery Recycling Plant Targets Q4 FY27 Start - Urban Acres",
+"source": "Urban Acres",
+"link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE8wMlFQWjNLNnVVVFB3NTdabnE3QnNpUTZQbGN4cFNjLVRKXzJEWXdzMnBBTlNvQWtmcmppckJZLW1yQU9MYnBrQnZyai11cWZoOVljcGtwelVtME5yOE9BOG5oRXJ5bW0ta1U1VXdiVjVWc19QU1ZZUGZB?oc=5",
+"pub": "12-02 20:52",
 "feed": "battery recycling when:3d",
 "wl": [
 "battery",
-"recycl"
+"recycl",
+"lfp"
 ]
 },
 {
@@ -1520,6 +1544,18 @@
 },
 {
 "stage": "filter",
+"reason": "pass",
+"title": "Standard Lithium Ltd. (SLI.V) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+"source": "Yahoo! Finance Canada",
+"link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9SaElGV0poSHZQVllYY3FlMGJURHVCdFU0eW9IWG9XaUpqLUFFRnk3ZTg0a3pXSVVTMlBjT1g0WHBxSlJNWFN0WXF0YlZVSzMtTjJ3?oc=5",
+"pub": "12-03 09:27",
+"feed": "lithium when:3d",
+"wl": [
+"lithium"
+]
+},
+{
+"stage": "filter",
 "reason": "not_whitelist",
 "title": "Johnston County, North Carolina Official Home Page - Johnston County Government (.gov)",
 "source": "Johnston County Government (.gov)",
@@ -1542,19 +1578,6 @@
 {
 "stage": "filter",
 "reason": "pass",
-"title": "Standard Lithium (SLI) is One of the Best Battery Stocks According to Billionaires - Yahoo Finance",
-"source": "Yahoo Finance",
-"link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPNVZTTW9kNlhaSVM0N2cwU0ZfaGptRjFfSUtkcGttamVKTWU4bWF3SHk0X2RUVG9oTHo1WExod3JqS2RMbVYyZmJjRFl1ZzlFRG5qUUdYSk1XUmRmVDl0UThNZmYyY01vZktWNTRiYnNadXJuUFZFNHl5N2s2cFJfVURfdGd3b3JWZTBhamdDWTRSNGlHU25od1RR?oc=5",
-"pub": "12-03 08:55",
-"feed": "lithium when:3d",
-"wl": [
-"battery",
-"lithium"
-]
-},
-{
-"stage": "filter",
-"reason": "pass",
 "title": "North Carolina new laws in effect as of December 1: Caller ID, lithium batteries, e-bikes, Jaleeyah's law, fish thieves, more - ABC11 News",
 "source": "ABC11 News",
 "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQRm9qWERZYVkyN2xpT1l1TFZxOGlxdlNGQ3dHWkpUX1I3SE9odjRvOEQySW1oUjBrdVlZUVBJejFXSFo3c2Q3Y2RRbU9PRTJ2YlJLbzBndzA4TG9nenBpdEhwVkxwVGxiMlNoVW85N0kxT2VqMmNMY2FBamthclBzZVFyd1VmRGc5TzN5bnE2cHJWci16SXNHSWpPSU1KLUNxLTlkY1BSOEdOSEE3a2MzdE90Z3lUcVhBM0dkUnBXWUVUS01oNnlDOWJMejd0Rmpkb1d4Um9HONIB3AFBVV95cUxQcFpwUThYY2VFX2VWQUFxM3REWjBTQkhyRlQ5dzNwSjJmZ0E0NXRFRkJHeGdQQ0dEbGVZcUVfLU9iUjdBMU9yN25UX0xQbTNZaU9mTERHRC01YzRSb1BNRVQ3T1ZPb0xhZ20yY0xzeHJKRTd0a19LVGV6Wkp6SUZQT2xXeWcxdmlaSUhPSnVkdE8wbUE5V2lCRVhSNGVzM3FPakxXRzJlckdwSjVSLU81SEUyV2Nrd2NuNzdfM2dNNXhQcEs0LS1kb0NuUVZRWVNYVFI3dFp1dHc1cy1Z?oc=5",
@@ -1563,19 +1586,6 @@
 "wl": [
 "lithium",
 "batterie"
-]
-},
-{
-"stage": "filter",
-"reason": "pass",
-"title": "Direct Lithium Extraction in Latam Enters a More Commercial Phase - Battery Technology",
-"source": "Battery Technology",
-"link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOd2JNaEpoYUdxMmFCbkNvSmVVMDBKSnRBT0NVeExTX1d6YndzSWdLRmhkVU9Xdk1TZ0VoU3BWbmRHQm1lM01iem9Gc2dOSExZUlZWbXN3bWlOZWVka3kxdHEyNEVzOXNwRm9qVEh2QmxnLUUxc2Y1S25qRXB1Mm9HdTBYay1VT0RfWFhHMTNCNHByRm5OVkJJaVU4WlNIRm56VFg4RkkwQW5yLVh0SnRxdTROUGNobnRiZUNTb2Zn?oc=5",
-"pub": "12-03 05:02",
-"feed": "lithium when:3d",
-"wl": [
-"battery",
-"lithium"
 ]
 },
 {
@@ -1590,6 +1600,19 @@
 "lithium",
 "ess",
 "fastmarkets"
+]
+},
+{
+"stage": "filter",
+"reason": "pass",
+"title": "Direct Lithium Extraction in Latam Enters a More Commercial Phase - Battery Technology",
+"source": "Battery Technology",
+"link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOd2JNaEpoYUdxMmFCbkNvSmVVMDBKSnRBT0NVeExTX1d6YndzSWdLRmhkVU9Xdk1TZ0VoU3BWbmRHQm1lM01iem9Gc2dOSExZUlZWbXN3bWlOZWVka3kxdHEyNEVzOXNwRm9qVEh2QmxnLUUxc2Y1S25qRXB1Mm9HdTBYay1VT0RfWFhHMTNCNHByRm5OVkJJaVU4WlNIRm56VFg4RkkwQW5yLVh0SnRxdTROUGNobnRiZUNTb2Zn?oc=5",
+"pub": "12-03 05:02",
+"feed": "lithium when:3d",
+"wl": [
+"battery",
+"lithium"
 ]
 },
 {
@@ -1634,13 +1657,12 @@
 {
 "stage": "filter",
 "reason": "pass",
-"title": "Swapping copper foil for carbon fabric could lift lithium-ion battery energy density 25% - Interesting Engineering",
-"source": "Interesting Engineering",
-"link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNTVhYYkpPbHdTbHQtbXFNUzkwUjBydG1DbGV1cnd1cjZRVzJMVHcwaWJUb3psUjRZZ0EtZ0pIRVA0RFhobExhOEREMi1FZDdnMFVGZEQxanJkQUU0MC1pX2RaN3dPTzN2NDc4N1BPaWpwTU1NQTl1OWF4bHFMb2lMMTVRdVFuZHdO?oc=5",
-"pub": "12-02 23:05",
+"title": "Standard Lithium Ltd. (SLI) stock price, news, quote and history - Yahoo Finance Australia",
+"source": "Yahoo Finance Australia",
+"link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5YQm53SzZOUW1RSE5tR1IyNnR0SUsxOXRjV0U0Zi10NzhQV3pwbXgwTGNPbmhJNTV0Rzl1RXlLU3ZHUmRmRFI4Q2RKSWtXNHA0?oc=5",
+"pub": "12-03 10:55",
 "feed": "lithium when:3d",
 "wl": [
-"battery",
 "lithium"
 ]
 },
@@ -1673,20 +1695,6 @@
 {
 "stage": "filter",
 "reason": "pass",
-"title": "Lithium-ion battery fire destroys Rancho Cordova family-owned business - Yahoo",
-"source": "Yahoo",
-"link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQbmVxSWp0d3dkNTRCc2pkZHVsLTdBNnlLaU5sdnBrelBJaFZXZDM0TU1aN2pMSllrX3dEbTluRGNUc1MwSl9ndENCT0toZDRmVGpLSDB6Ukg2Z0tsWkkzckxrR0lXOHRSU3ZWVG5GWjREYlloLUtCdUlzaFgyVmR6S0FOTVA3WFVzcWc?oc=5",
-"pub": "12-03 10:29",
-"feed": "lithium when:3d",
-"wl": [
-"battery",
-"lithium",
-"ess"
-]
-},
-{
-"stage": "filter",
-"reason": "pass",
 "title": "Fastmarkets to launch calculated FOB South America lithium carbonate, hydroxide prices - Fastmarkets",
 "source": "Fastmarkets",
 "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPaFVXZ3YtbDU5aWxEVkVIMTV6ZDN1YVRfOXRuOFdia1M5OFF4OEFKTWtVdmp6ZEppQXJCdUVmcndnYTVIVFMwYkFWVEhfVzlSOWJsbmsxbkZCaTZ2aVhnbGp3OER6WmFFUTZoWlZfMzUzU2hzQ3hfbWJacFUzd09yWjduSDBva1M1RVFJdjNfeTFPYk5tS2VXUEVGdkhKSXJUOUJ5c0dIQ3lmYWtHOElnTmk2em5vcmQ2NHk2MnFzTXM?oc=5",
@@ -1701,10 +1709,112 @@
 {
 "stage": "filter",
 "reason": "pass",
+"title": "Standard Lithium (SLI) is One of the Best Battery Stocks According to Billionaires - Yahoo Finance",
+"source": "Yahoo Finance",
+"link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPNVZTTW9kNlhaSVM0N2cwU0ZfaGptRjFfSUtkcGttamVKTWU4bWF3SHk0X2RUVG9oTHo1WExod3JqS2RMbVYyZmJjRFl1ZzlFRG5qUUdYSk1XUmRmVDl0UThNZmYyY01vZktWNTRiYnNadXJuUFZFNHl5N2s2cFJfVURfdGd3b3JWZTBhamdDWTRSNGlHU25od1RR?oc=5",
+"pub": "12-03 08:55",
+"feed": "lithium when:3d",
+"wl": [
+"battery",
+"lithium"
+]
+},
+{
+"stage": "filter",
+"reason": "pass",
+"title": "Early Warning Notice Regarding NOA Lithium Brines Inc. - Clean Elements Announces Decrease in Holdings of Common Shares And Exercise of Certain Warrants of NOA Lithium Brines - Yahoo Finance Singapore",
+"source": "Yahoo Finance Singapore",
+"link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNN0ZPZkFqcW90Vk1kVHMzN2U5MHBYWl92NEl0cDhNZ0xfOWFfUkJzLUV3ZFJ0NGNYSGJia1EzYUh2YzhqNjBJbGY5cTM3MHo0WFhzbUlYeGRmXzh4SHBPNFlnR2FBTkNEckxvMjB0d25LZF82N3ZUbDUwbXJhSXRWb0hJb3VOQnZEWVNv?oc=5",
+"pub": "12-03 08:14",
+"feed": "lithium when:3d",
+"wl": [
+"lithium"
+]
+},
+{
+"stage": "filter",
+"reason": "pass",
+"title": "Lithium-ion battery fire destroys Rancho Cordova family-owned business - Yahoo",
+"source": "Yahoo",
+"link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQbmVxSWp0d3dkNTRCc2pkZHVsLTdBNnlLaU5sdnBrelBJaFZXZDM0TU1aN2pMSllrX3dEbTluRGNUc1MwSl9ndENCT0toZDRmVGpLSDB6Ukg2Z0tsWkkzckxrR0lXOHRSU3ZWVG5GWjREYlloLUtCdUlzaFgyVmR6S0FOTVA3WFVzcWc?oc=5",
+"pub": "12-03 10:29",
+"feed": "lithium when:3d",
+"wl": [
+"battery",
+"lithium",
+"ess"
+]
+},
+{
+"stage": "filter",
+"reason": "pass",
+"title": "Sigma Lithium Repays US$100 Million Senior Debt, Reaffirms Mining Rights - The Globe and Mail",
+"source": "The Globe and Mail",
+"link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxPbDNqS1lFOWxCQzA0b25TaTlSM2JqVmd0Nmtuc3FpTjBPdDFqYWFDSldSXzJySVJYQlVFai1RZHVwSG5Uc3BTSmR2MUNBd1FhWFhpX01JS1psRnU5b1RkajBYSEREXzd4eTZXbzNIY0tsWHdoNFZLMHU1WFotcndNZmxHZUkzRW1keV9HOXc4eW1DbTRhQllUbWlQVUxRRnF6RFdwTXRnT3BSUHUyMURkQi1XaC1QZERocXZmQXh3V180YlFzcWdTaUtFMWNOVk1SLXMyUWhrOHlnYU43bDJQNm5NMG43ZjN0R2J4TUR3?oc=5",
+"pub": "12-03 11:57",
+"feed": "lithium when:3d",
+"wl": [
+"lithium",
+"sigma lithium"
+]
+},
+{
+"stage": "filter",
+"reason": "pass",
+"title": "Vinland Lithium Inc. (VLD) Raises $714K in Flow-Through Financing - TradingView",
+"source": "TradingView",
+"link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQNWxtZ1VnU2wzd0c0UWF5aDFMRkxSamVFZm1qZk9vdkM2T0VwU2sxb1VjMnplSW1IWUZvenFOQTVoMEVIZGdabm01ODI4Y2RFX2t2VGlGZ1hFM2lYY184bTk0SmRRZnJmQUxOV0s5V3NtekVFb1N0QUpfYWctWnlUNHlxMzYtQ09MUHR5WWVvVTJBWDFsOEdCRlMzS0F2Q21RdWR5T2hIR0hxcmZkZG5xd2tqVFg2V1ZXdXQwYzJFQUQ?oc=5",
+"pub": "12-03 06:30",
+"feed": "lithium when:3d",
+"wl": [
+"lithium"
+]
+},
+{
+"stage": "filter",
+"reason": "pass",
+"title": "Crews battle 2-alarm building fire with lithium-ion batteries inside - FOX40",
+"source": "FOX40",
+"link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNYWRXWTl3UHExaHZnWXZJaF9SZTRsTHJYcjNoN0hSZFQ4djRVNHZ6ZklVWjZNWFZFYTFBU2QzRjVwcWxwZkY5amVhdklSOS1SOG1aZC1venpLYTJKTk4tSlg4UUdCZFNYbG41TEVkdjJsXzFfZ3E4MTFzR2dMZzRKXzg2SjF5WjNHYlRkNXU5QUY4SUVoMVozZWZWTlRENmdRQ1E5Wg?oc=5",
+"pub": "12-02 20:01",
+"feed": "lithium when:3d",
+"wl": [
+"lithium",
+"batterie"
+]
+},
+{
+"stage": "filter",
+"reason": "pass",
+"title": "Swapping copper foil for carbon fabric could lift lithium-ion battery energy density 25% - Interesting Engineering",
+"source": "Interesting Engineering",
+"link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNTVhYYkpPbHdTbHQtbXFNUzkwUjBydG1DbGV1cnd1cjZRVzJMVHcwaWJUb3psUjRZZ0EtZ0pIRVA0RFhobExhOEREMi1FZDdnMFVGZEQxanJkQUU0MC1pX2RaN3dPTzN2NDc4N1BPaWpwTU1NQTl1OWF4bHFMb2lMMTVRdVFuZHdO?oc=5",
+"pub": "12-02 23:05",
+"feed": "lithium when:3d",
+"wl": [
+"battery",
+"lithium"
+]
+},
+{
+"stage": "filter",
+"reason": "pass",
 "title": "Crown Equipment acquires lithium-ion specialist Green Cubes Technology - Industrial Vehicle Technology International",
 "source": "Industrial Vehicle Technology International",
 "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQU1llS1V4YkotLVBTbDVHMHB2c2JYREhiY2NrNzZIVEJ5ZVI3NlRaa05Zazh3blB2UEc0WHBlNFdSUEFzTTJoVjNMODJsYW9hLWxOaUgyMG9YdHJTaWE1eFFEMmVCM2M1RmFVZkEzQzNOYS1kbnQzUmJBYzRCOTB0T3BoQmNsaTgzU05odFIzaGhWRHgycjI1akNGTUdOSGlXdlQ5NDBxMmZkSE9rdFd0ZHBBLUNRdXFIWXA3eVR1eTZxUQ?oc=5",
 "pub": "12-03 01:20",
+"feed": "lithium when:3d",
+"wl": [
+"lithium"
+]
+},
+{
+"stage": "filter",
+"reason": "pass",
+"title": "Lithium X2 Mining Inc. (NILIF) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+"source": "Yahoo! Finance Canada",
+"link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBvZkpIZ1A0MWhOVkQtLWUzRFYxVE05c1p3SDJSVWtLRVJNOGdJalowVHJfbmpLWXh3ZUhKY3dvNW1WVGs5dnNUcVM0UVF0V1kzeDcw?oc=5",
+"pub": "12-02 20:33",
 "feed": "lithium when:3d",
 "wl": [
 "lithium"
@@ -1808,79 +1918,6 @@
 "lithium",
 "lithium carbonate"
 ]
-},
-{
-"stage": "filter",
-"reason": "pass",
-"title": "Cold-Chain Material Handling: Equipment Challenges and the Role of Lithium Batteries - Forkliftaction",
-"source": "Forkliftaction",
-"link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPVVpzRHdsX2d2QkVIdmpsd00tQ1VqWnFPeGVvR2pIaDNaZEVGOTJWSXc4Ql96UE5VZnJxeG85QXEzVlJOTzEzWHBJeXZRQWhiUWpucG1iVEsySE42YTVvTHp2Y0NZTG1QbmtyVS1Zb3N2OHVrYTd4QTdwcTl4Tllqay1zNmRLdnZLUEpjeGZ5dzBvcFh5M2d5cUNaMnNoUlZCclBQT1hrSlN4Y1dfa1EzTm1UZDQ0X255VzRhdzlFVTJXdk9sVk5CeGs5WWw?oc=5",
-"pub": "12-03 04:58",
-"feed": "lithium when:3d",
-"wl": [
-"lithium",
-"batterie"
-]
-},
-{
-"stage": "filter",
-"reason": "pass",
-"title": "Sigma Lithium Repays $100M Debt, Secures Mining Rights Ahead of Expansion - ChemAnalyst",
-"source": "ChemAnalyst",
-"link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPcDhkNWNtSG5iYWZiblNVbVJKNnRtaDlKVTBBZnVDZkxuVm8xSkEyT0c3V2NQZk5HVjNYNzFGOTV6WUxpRkViS2JaZWZ4M2ZYandKVGNRLVhKcGE3MzM0VFU0VmU4dXRoZENkbThqVG92a2U4Sk91c3E0Q1ZBeW80bkRwVGpBLWlsY1hwc3NUWGhBR1k5SVlSNTF1LXFZR1lFRVJ4amc4NHY5Q1c5aTdYcQ?oc=5",
-"pub": "12-03 02:03",
-"feed": "lithium when:3d",
-"wl": [
-"lithium",
-"sigma lithium"
-]
-},
-{
-"stage": "filter",
-"reason": "pass",
-"title": "LionVolt raises €31 million to scale up lithium-metal battery production - Evertiq",
-"source": "Evertiq",
-"link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNYmpCRVk2TngzbFZGaHhIaGUyNm9FWjh5Y3YzbmNWS1R4VlRvRU4wdFBqQXNxQ19ucnB6dVg5MlVTM1ZJb2lJamp5bWRSLW93OEpCQURvQXBYajJ0eEl3TTVZUHA0U3ZueE1TQms2emtjbTVWbEdocGszWUpfU0FmNUZ1Wk1qMUdOb2l0VWVPeDhQME1NTEhpdEN4OEtNZzEtRFlWenhjUDhWdVk?oc=5",
-"pub": "12-02 18:46",
-"feed": "lithium when:3d",
-"wl": [
-"battery",
-"lithium"
-]
-},
-{
-"stage": "filter",
-"reason": "pass",
-"title": "Lionvolt raises €31M to commercialize 3D lithium-metal batteries - Bits&Chips",
-"source": "Bits&Chips",
-"link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQQzFnNm50Si1fOHlLNjk1bXVwVlZPeTc5UmZmcVAxWTdBWWtjaWZTanpxbEI4cldsM2p5OUhLZ2VuZ0p3V3R1YWFpN1lUbldCMHk1cnhWNmtqZmxTX3VQS29FRDRPUExyaHNtd2VXTEVHcUVnRHBvd1NNeFRvNjlHRC1XM1RmSHo3LWZMQjV6Z0RoWExydjZWZXE5NTE?oc=5",
-"pub": "12-02 17:22",
-"feed": "lithium when:3d",
-"wl": [
-"lithium",
-"batterie"
-]
-},
-{
-"stage": "filter",
-"reason": "not_whitelist",
-"title": "Striking aerial shots show impact of mining the elements needed for green tech - New Scientist",
-"source": "New Scientist",
-"link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPaDFBN204dTVFWmJ3TVkwV240X3hPeTVBc3VsQzRPRjN6eGpFeE9YLUdFU0pPZDJhWFMzT3Z0MlUxLTdwOWQ2dndSV3poQmsydjYyaTVFd283bVA2S3lXS0o2bTVyUFlYdFpuUDJUa1VSbnB1d0lKbGVnVldTNi1nMHFCcldMbjQtZVVqM2g0amtUaDdqMW9vWHFGaUgyN3V0YzhzZ3JRSUNfMm5CVzNxTFJIT3pHLVZuZFk0R0x1VE5oQQ?oc=5",
-"pub": "12-03 03:02",
-"feed": "lithium when:3d"
-},
-{
-"stage": "filter",
-"reason": "noise_kw",
-"title": "Premier African Minerals shares fall 17% as Zulu lithium production faces challenges - Proactive financial news",
-"source": "Proactive financial news",
-"link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPbjdxV2VZdXE0RUF2d1MyQ0NGX3hGdll0TkltYVNOX2IzSEVBRWt1dXhFZ0JNaGhGeGh5TnhxWVExVXI0Z2Q5bmRFdTN2N1JpcUtWcEJ1elltX2Y3SUllcUhTZUR2cklRckQ0QUlBUE8tREprVzlubG9RYlB1TVpQelk3V3NVS21aU1ctcUkya3B5b2owS2dhdEFLZjNkNlRCd1Byek1hVmNfWnZkNWlrVElGTlR1bGFJazR6TUE1dFQ3Uk1odXlkcC1rN3h6Vldsb2F1U0I5dGJzdUNlUGREcm9XMEl0QjN0VEE?oc=5",
-"pub": "12-02 18:14",
-"hit": [
-"shares fall"
-],
-"feed": "lithium when:3d"
 },
 {
 "stage": "filter",
@@ -2158,6 +2195,18 @@
 {
 "stage": "filter",
 "reason": "pass",
+"title": "Should I Trade Alex Caruso for Tyler Nickel? | Fantasy Basketball - FantasyPros",
+"source": "FantasyPros",
+"link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE0tVnlBMUt2UHBoOUlmdXVzTW02cE1yNHpQMTIwTnVhWDhnTDU1d2t0UXA4dDVLamlNeUpJSUhBNWIzVzlnN2lPb1BQYjk1Qm1RdEFWY1ZicU9ET19ZM1Z4LTBCeG5mNjVUTjM1QlV6Unk5V0NT?oc=5",
+"pub": "12-03 01:56",
+"feed": "nickel when:3d",
+"wl": [
+"nickel"
+]
+},
+{
+"stage": "filter",
+"reason": "pass",
 "title": "Nickel Futures (Mar 2032) Price Chart — LME:NIH2032 - TradingView",
 "source": "TradingView",
 "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9QWjJqdG5DT3M4cUtVVnNjVVJkUEJpbk5MNEV2WENDcDdRZFpuanZjemZFa05IN3NiNVBvUUhVUVJkRFNmcVI2ZTZOZGpGamdodWNvX1RTNG54OWZl?oc=5",
@@ -2186,6 +2235,18 @@
 "source": "TradingView",
 "link": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxQNjRhWTdYVGpwcVU4TnAtM05sWmdEaHFsVzViRVBvcVIxcXMwdGJ0Y1NYZVpROElaaGdlUW1wQmNGb29kSlp6emJxcV9pYlFzc1FUallyZWR6Ql9LOGZ0cllBX1Nwb3k5NFVrMlVtUWlsS3ZZMkpkOG12NEhQSnBKR3ZXWTRyRVdpc2V3SGswM1hyS1lZYnNWX0pqOGx4aVpqdi1yVm96VDJQa2lDMWlaZXFSZmFCQnRCM21DMW15OEdKQmtrR0l3QlNkeFdrSllIb3JmbERkRm4zb1JCYTVfSlllTG1LZFFMLXpCNGRCNm96VW1qeDVGR3ZfZw?oc=5",
 "pub": "12-02 20:38",
+"feed": "nickel when:3d",
+"wl": [
+"nickel"
+]
+},
+{
+"stage": "filter",
+"reason": "pass",
+"title": "Should I Trade Jusuf Nurkic for Tyler Nickel? | Fantasy Basketball - FantasyPros",
+"source": "FantasyPros",
+"link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBvbVB0bHVBRTZqVEIyeUdaTVRoODhReF9hMWVXWW5OSEVQRXIyaTRSMVpNcDI3ODlvN1hSSWlTYlh0WG55S1F3VEFMZVp4aGJ3bTlTY3NjWlFtb0FLM3c2dGtHdTdubUQ4RzFSUm5seFZudTBpU1E?oc=5",
+"pub": "12-02 21:15",
 "feed": "nickel when:3d",
 "wl": [
 "nickel"
@@ -2241,10 +2302,10 @@
 {
 "stage": "filter",
 "reason": "pass",
-"title": "Should I Trade Dennis Schroder for Tyler Nickel? | Fantasy Basketball - FantasyPros",
-"source": "FantasyPros",
-"link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE16Z2stZkhMUWl0eG1sSVkySUstSHhzbzliSGxYQ3ByLTBPMzVYa1NDZ1ZtMm1lc2FTU0FJXzBHa1N3a0FpdzBvcG0xbEJubFRINm5SUW5JZ0RTaVJHRk12dzRQZTdKYzNLX2xobnhHcHkwYkgxRDQ5UDh3?oc=5",
-"pub": "12-02 17:13",
+"title": "Western Mines floats nickel concentrate at Mulga Tank - Mining.com.au",
+"source": "Mining.com.au",
+"link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPelAtZ28xbldhQWZnMWhjMm10cnhlendDbDBfVWtuTElUbUxmUE9WTGcyTVFEd0dPV1VleGlCb1FvY3JkLWU4WEoycF9BX2pjS01BcVB1b0tKb3hSb3F6dW44RWpleXFJa0s5b29DVVJicE02OXJoMXpNMlEtN09JRGx3?oc=5",
+"pub": "12-03 12:45",
 "feed": "nickel when:3d",
 "wl": [
 "nickel"
@@ -2253,10 +2314,10 @@
 {
 "stage": "filter",
 "reason": "pass",
-"title": "Western Mines floats nickel concentrate at Mulga Tank - Mining.com.au",
-"source": "Mining.com.au",
-"link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPelAtZ28xbldhQWZnMWhjMm10cnhlendDbDBfVWtuTElUbUxmUE9WTGcyTVFEd0dPV1VleGlCb1FvY3JkLWU4WEoycF9BX2pjS01BcVB1b0tKb3hSb3F6dW44RWpleXFJa0s5b29DVVJicE02OXJoMXpNMlEtN09JRGx3?oc=5",
-"pub": "12-03 12:45",
+"title": "Should I Trade Ben Sheppard for Tyler Nickel? | Fantasy Basketball - FantasyPros",
+"source": "FantasyPros",
+"link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1Zdi1yNnJSY2VHdTQwWVlLZEp4cXN2U1pRS2ZfajlQbVJDUmpha0ROcUxFMk9CWjlWVlJKWHZ1dXNyM2NQTjN0S0JLRUZlSnRIMHpBdDRHUDRWR0NETDUwa1lIMnZPX1ktbk1XRkd6QjlISUtYQ1E?oc=5",
+"pub": "12-02 16:14",
 "feed": "nickel when:3d",
 "wl": [
 "nickel"
@@ -2289,30 +2350,6 @@
 {
 "stage": "filter",
 "reason": "pass",
-"title": "MMG poised to sell Brazilian nickel mine equity stake as it seeks EU approval of Anglo American deal - marketscreener.com",
-"source": "marketscreener.com",
-"link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNTEY4MXN4WDlsVklqZ1BLanEyd3lUc2k1TWp1ZTNUcDl0R0FSVmVZSDJCeWNjVy1PNldfNkw3VmNaRFJORklGWTZFM0RHYnhQcTZMVXhmVHBGOERJeWlucUlKcE1IQ2NwdG52dWdHUTZvdGVlWnByRy14cmVnaG1rN1BnMlh4NVR3a0VNVm9nWEVhblJCVF9LcnRZRmZmZVE0MkhhQVlRbi05MVRxSGowOVY0ellfQVhmaWVRTFZ4bTJnRlZlSXFQQnJwdEFoSFVzY1hPcFFPd1IxS3hDdFhvRzNaY2lYQ3ZL?oc=5",
-"pub": "12-02 21:58",
-"feed": "nickel when:3d",
-"wl": [
-"nickel"
-]
-},
-{
-"stage": "filter",
-"reason": "pass",
-"title": "Should I Trade Ajay Mitchell for Tyler Nickel? | Fantasy Basketball - FantasyPros",
-"source": "FantasyPros",
-"link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1POEhVTVhHV2xwWmFhODQzUG1mR3NSVHYyMkdYeGdiVGlqV0hHRGQ5elF4N0hrSjJ0blRNMUpON3B5bjFUcXM3UzdPN0VoaUt4X3NQU3JqSm45dF9zdXo2aVFmdmRCU3RjaHUyRkxKdU5TUmtpOEkw?oc=5",
-"pub": "12-02 14:54",
-"feed": "nickel when:3d",
-"wl": [
-"nickel"
-]
-},
-{
-"stage": "filter",
-"reason": "pass",
 "title": "Cobalt Inst vs Excelsior Char. - Boys Junior Varsity Basketball 12/04/2026 | Live & On Demand - NFHS Network",
 "source": "NFHS Network",
 "link": "https://news.google.com/rss/articles/CBMipwJBVV95cUxOQVV5dExldUNHdjQzcTViZWhXdEhLYWlmX0kwMGNBV1I2enpZOURmUkxiZnlxXzdrVzhLYTh3MHRLLS1XSjdDZ3hoZkliX0I5VUhNRjRHU0ZWRmNtclVpUi05MGNQTFNfdWhrUEVHd3VCaXZ6dVFHSGJ1MFVmblZfWHZUU0t0aGluZndrQnlfZWlEbnRlNzJDS1BENE8wNkRJelhBdmRoVnVEV1VseWJJSjA2b2FPUkp6TGRRc0VDcFdvMC1UVDcwZjhrMkY3b21pWEFReklUMjBOQ1FVLXlKZ2t4NUV3OVBxQzdjWmxyaXZqWnowUWwxWGthZ212bzZoQm12SFFRZWQ5cUdnR09rbHB3SW0wbDU4c3RSMU5pTW5tMUlPTXlZ?oc=5",
@@ -2337,10 +2374,10 @@
 {
 "stage": "filter",
 "reason": "pass",
-"title": "Cobalt AI Publishes The Judgment Gap: Why Physical Security Needs Fewer Alerts and Better Calls - Bergen Record",
-"source": "Bergen Record",
-"link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPTlFPdEZXRVA5SGsxR1RZWVhVMUw5TWVpdW9SeDVXY2lmanVNQ1hhT2ptQm9WQmcxbGxqYjUzT1JNdmNtQkM4Qzh6bXU2ZTZKUk5OU3NiaWN6ZVZveVFVTUNVMm1iRlA2dzNpaEhDT3ZGSWxKZUtKOGdYRXlmYkIyLTc5Nm5NWG81ZVhDSTN3NUZpUTBKcTZ2UDMta21vLTctc1pBQkUtNVdmN0JLNlUwTUNxTkc1ZDI4VjFvWU94YTdocGp6YS1jV09JTUhFWV9WM3RoVGQxZnZrSnJoRG5rZU1ValQ?oc=5",
-"pub": "12-03 03:35",
+"title": "Cobalt AI Publishes The Judgment Gap: Why Physical Security Needs Fewer Alerts and Better Calls - The Journal News | lohud.com",
+"source": "The Journal News | lohud.com",
+"link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQX2Zhakh5djJWbkZ1Uk93MXBVN0lkZFZDdU9vNlZmM3l5NUJRcXl4bEJibVM0aWlDeXBaSkhRVDhGQUVVTU5tUGxtN1Z4bFhWRnR4emhoN2NUNjRld3dEVzJzVEVVQzRPS3phbzFXSjNVTWlmeHJ5ai1EWHZjNEM0cEF2dHdmcnFydkJ5dnNMYmZQWnZ1MTVQNUFRSFVtUFZSUGtTdDZfMTNPRnpkZkt4UjB1bFQ2YkRYeUJIMlh3SGVIdWtUdkRfUi1xckdZbjV5U29sOFhDVTE0NEFX?oc=5",
+"pub": "12-03 03:26",
 "feed": "cobalt when:3d",
 "wl": [
 "cobalt"
@@ -2419,15 +2456,6 @@
 {
 "stage": "filter",
 "reason": "not_whitelist",
-"title": "CIMSA Boys Varsity Soccer @ Adelanto - MaxPreps",
-"source": "MaxPreps",
-"link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxNejBXa2x6emwxdHJKTVBUZ2VvMWhYd25hb196ekhFRzJ1YVBsR3Bfekh0OEtHODNGY094UWg4SERMLWFYMkpId1gzYnNiT3liMEUwLUt0bHgzUExPdEI2TlRZY2dvOHZfeUZCejFPV015V01jb2llVGVnZVhIV1U0bXZSTGwtbGJBUkVlMXB2SzN5ZUJ1ZS1YRHZJdGw1Zl9uZ1NUOHdGQ2F5SDZFdU9EeGdRN18wUElUd2VpNFFnODhmYlhSak00M1E5Y2ZnS3I3dVc0ZE93Mk91MU5acWJ0Y2NKeTU4UEpfU01ob2ZUeUE?oc=5",
-"pub": "12-02 22:30",
-"feed": "cobalt when:3d"
-},
-{
-"stage": "filter",
-"reason": "not_whitelist",
 "title": "Colombia amends regulation to streamline licensing for oil, mining, and energy projects - Mining.com",
 "source": "Mining.com",
 "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQTzE0VTJaRGIwdXhTa1I3dEZzU0xUTE5haGpBVHB2T182VmlMY3V1VHlhemNIRG8wNVhmOHhEZU1kUm9GZ1BMN2dTeG5RR25DTWVuR2lVWGRramhlUm5fSFlsZ3Byb1RiWHJpd2Z2OGtNcTB5V29jbDVCZGlyN1hZOGl5RGNiVEZFS2FkNTRCSnZlWjl1WEtRdjZKekNQQTMzVUtnc0czTGZhSUh5a1N1LTBzMA?oc=5",
@@ -2458,6 +2486,15 @@
 "battery",
 "cobalt"
 ]
+},
+{
+"stage": "filter",
+"reason": "not_whitelist",
+"title": "Nike Ja 4 “Wheat” - Nice Kicks",
+"source": "Nice Kicks",
+"link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBGX0ZIOTZ6NDVZZTVfMkxBc2c3d0tHcGdtaHdXNFJZcklWV3h5bXNCUUtFd2JyQzJvTGlMb1pLV1k5aTJERTRoUjdicU5pS3dCRWVmS3gyZVF2M0dS?oc=5",
+"pub": "12-02 16:05",
+"feed": "cobalt when:3d"
 },
 {
 "stage": "filter",
@@ -2641,6 +2678,18 @@
 {
 "stage": "filter",
 "reason": "pass",
+"title": "PHOS: A Québec igneous-phosphate project targets a 2030 mine amid G7-backed LFP supply-chain plans - TradingView",
+"source": "TradingView",
+"link": "https://news.google.com/rss/articles/CBMikgJBVV95cUxQQ3dfUzgwejR2NHVZbXd2T0VQU2tFbnlDYUdWdkhhUHd6VW1kWGhna0ZEUUtrZV85b1lGbno4YU1rS0NKOGsyNkRibjd1dXhIYkZObGp4MGtvNV9OOGhfVGR2b193SnQ1Tl94c1RRekRSV0NNZ2dhc1d2SkdrNklESTBGb2lKT0Y4ZHB1UXhlNGtlX083MWFsYThQMHdmNWNrNExHSkU3V0FvWXB2bEY1VHk3Zm81RmJZbXpCR1RiMXZ4Z0U1R0VYYS00S3RQSk1PQTNFZHI4ZW9ETExIUjRablpPQUlGNW52cFh4VFV3MlUtQl8yQlNuRy0yY0xjMThKcHhHbVg2aWt2M3BnQy1KSzhn?oc=5",
+"pub": "12-03 04:01",
+"feed": "LFP when:3d",
+"wl": [
+"lfp"
+]
+},
+{
+"stage": "filter",
+"reason": "pass",
 "title": "Samsung SDI Ships First U.S.-Made LFP Energy Storage Systems, Accelerating North American Push - 파이낸셜뉴스",
 "source": "파이낸셜뉴스",
 "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFB2WncxbktSdzhYV3A0TmxLNnphX2ZpeXM4T0RKaDVNdFdsdkJWSHpXSnQ4VGxJQWdHTnpQM0V2UUNJZzYwODBHWXRTSFJ5VEFNTjBaUkhKc1g?oc=5",
@@ -2649,18 +2698,6 @@
 "wl": [
 "lfp",
 "energy storage"
-]
-},
-{
-"stage": "filter",
-"reason": "pass",
-"title": "PHOS: A Québec igneous-phosphate project targets a 2030 mine amid G7-backed LFP supply-chain plans - TradingView",
-"source": "TradingView",
-"link": "https://news.google.com/rss/articles/CBMikgJBVV95cUxQQ3dfUzgwejR2NHVZbXd2T0VQU2tFbnlDYUdWdkhhUHd6VW1kWGhna0ZEUUtrZV85b1lGbno4YU1rS0NKOGsyNkRibjd1dXhIYkZObGp4MGtvNV9OOGhfVGR2b193SnQ1Tl94c1RRekRSV0NNZ2dhc1d2SkdrNklESTBGb2lKT0Y4ZHB1UXhlNGtlX083MWFsYThQMHdmNWNrNExHSkU3V0FvWXB2bEY1VHk3Zm81RmJZbXpCR1RiMXZ4Z0U1R0VYYS00S3RQSk1PQTNFZHI4ZW9ETExIUjRablpPQUlGNW52cFh4VFV3MlUtQl8yQlNuRy0yY0xjMThKcHhHbVg2aWt2M3BnQy1KSzhn?oc=5",
-"pub": "12-03 04:01",
-"feed": "LFP when:3d",
-"wl": [
-"lfp"
 ]
 },
 {
@@ -2752,6 +2789,34 @@
 "battery",
 "lithium",
 "lithium iron phosphate"
+]
+},
+{
+"stage": "filter",
+"reason": "pass",
+"title": "Nupur Recyclers plans ₹70 crore investment in 6,000-tonne LFP battery recycling plant in Haryana - ET Manufacturing",
+"source": "ET Manufacturing",
+"link": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxONURGOUI2QnhBc1M2SDBWcDFtcG9fZDBSclVpWDRMYUtpQWZUNmFabUUxN0RCX3NYVDZEUDBGWTF6bW5HdVk2Wnp1d0s0VkdNLU9CY1kxQjczbmhaeWViaGJHTFRDX0ZIWkcxVGJvNFhqd3ZHMkJQamdma0oyMVY3V2FVZXBYU2ZnNlBKdGJ0WGRYbHp0TXByM3VPTlREdlZ5bkdSdnpzaDN6Q0JqMUJHbWFSUFQzUWxOOWFmT19iZ2ZwMG8xcU1rTGJwZDBrRUpDUWJtVkpCZjdmMmhYM0xPNE9KSHhfakFWMmVNbGpCVHlDZUx6NzUzVWVkZzdzQdIBgwJBVV95cUxQbHBxdEZXVGpLNGlVN0pwZEM0VFpybDVHSHo4NmNDZzhka1BGd3J4a1llRF80QkdZT3NZaTBsam5PUzVJOTJiei13ck93VEF4dmJUdGpHOUhrVlpZWWxaZnduemdTaW9uWnBfY0dQdEtQVy1lREk1TE9laGdOVHpGejdFTFJ3OWljUEpaU1FHeHZvOUs4YndhMDFMOUxiNnB2SnJWZ0tBN1ZIUVk1aTNPS1hYQXFmU3Zvd0k3X2NwSC03bllkQi1BOHZtcGhVZnFRNU9nU0ZVd19qVVA0emRvNlVTV1BMMzhScjVueTNKTFBGNDA2NlZQR0pnQWp5dGh6UU53?oc=5",
+"pub": "12-02 23:15",
+"feed": "LFP when:3d",
+"wl": [
+"battery",
+"recycl",
+"lfp"
+]
+},
+{
+"stage": "filter",
+"reason": "pass",
+"title": "Nupur Recyclers Builds ₹70 Crore LFP Battery Recycling Plant - Discovery Alert",
+"source": "Discovery Alert",
+"link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQb25GNnJ5ZnhLajFmSFNzbXJaMHo5dlFLZ25LV0ZCbl9EblkwZHRCeTRqazdJWTZrcEQ1NTlFa3hTcFFBZkVxZzNRanJyVjdLczY0d0ZhUUZ1aUpEemh0VUNkTWdGb1Z4VGVmOUxHLUcyRVFMZ25XVGlTdzJzX1NnaDAzVGRTcGhNaW9EMw?oc=5",
+"pub": "12-02 23:56",
+"feed": "LFP when:3d",
+"wl": [
+"battery",
+"recycl",
+"lfp"
 ]
 },
 {
@@ -2939,10 +3004,22 @@
 {
 "stage": "filter",
 "reason": "pass",
-"title": "2030년 전기차 폐배터리 10만개 쏟아진다...회수 대책은 ‘공백’ - 한겨레",
-"source": "한겨레",
-"link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFA0cTg0TDF0NlAwcXB2TlNWSE9QczhZMzQtRjlTellaM2w5bFpMcE5wVjZ4aTV3Z29xSTU3cnA3aGtKRTJDSXRYTWx5dTZueGxPeWJUOVg1b0RvNW1MRFhiZWJ1aw?oc=5",
-"pub": "12-03 10:57",
+"title": "PHOTOS: CCH vs. St. Thomas Aquinas, Golden Puck high school hockey game - London Free Press",
+"source": "London Free Press",
+"link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNSWFHWGFsTXhjcVVlOUVfOGhkdWhQYThIUEFwWHNOajZrRzFCLThLZ3k2aGNhb3Rkb1FrcldSS2dtb0F1SWVkTDRvanhWZ2xWczliTW9mbjRTN2N1RHg0Y2t5T1M4YkNzZUdLRHFlNmRHZENqV2VDZFlKNzJMbTF2ZGhkRWp4STlyVzFCdlpzZTBza0VvSjNycWdELWE?oc=5",
+"pub": "12-03 05:33",
+"feed": "LFP when:3d",
+"wl": [
+"ess"
+]
+},
+{
+"stage": "filter",
+"reason": "pass",
+"title": "2030년까지 전기차 폐배터리 10만개···“제조사에 회수 책임 부여해야” - 경향신문",
+"source": "경향신문",
+"link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPMWhidGIxajdNYUdCMlljQ2txal9KWU10ZEV1M3U4UHZEbVVJc0hicDJHLUdkam5La1VTWFVmbkhQdjZpei1vc1g4LURaeVVNZnhza0gxdFU5cWtubjN1ME03TDRTMkhiWFROcmdJWUl0WkdzNmN6S0lkUHVNYnRsX3hPbnVKWW9vamRmem10Ylh2Vi1Famw4b2dRWHd2QjZtQlpDaDFHdGpVQdIBX0FVX3lxTE1ZMnFzc1BQcjVfTGRWZWVNNDYxSmg5TGZURGVZWjNfVHh6UkNTSTNmZE5KTGJrQkQyVWtUZGMtYkMwYlVTdTNDQVBIclptUnlQb1pWTXVvUlZ4MFNUc19Z?oc=5",
+"pub": "12-03 13:10",
 "feed": "폐배터리 when:3d",
 "wl": [
 "배터리",
@@ -2953,10 +3030,10 @@
 {
 "stage": "filter",
 "reason": "pass",
-"title": "2030년까지 전기차 폐배터리 10만개···“제조사에 회수 책임 부여해야” - 경향신문",
-"source": "경향신문",
-"link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPMWhidGIxajdNYUdCMlljQ2txal9KWU10ZEV1M3U4UHZEbVVJc0hicDJHLUdkam5La1VTWFVmbkhQdjZpei1vc1g4LURaeVVNZnhza0gxdFU5cWtubjN1ME03TDRTMkhiWFROcmdJWUl0WkdzNmN6S0lkUHVNYnRsX3hPbnVKWW9vamRmem10Ylh2Vi1Famw4b2dRWHd2QjZtQlpDaDFHdGpVQdIBX0FVX3lxTE1ZMnFzc1BQcjVfTGRWZWVNNDYxSmg5TGZURGVZWjNfVHh6UkNTSTNmZE5KTGJrQkQyVWtUZGMtYkMwYlVTdTNDQVBIclptUnlQb1pWTXVvUlZ4MFNUc19Z?oc=5",
-"pub": "12-03 13:10",
+"title": "2030년 전기차 폐배터리 10만개 쏟아진다...회수 대책은 ‘공백’ - 한겨레",
+"source": "한겨레",
+"link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFA0cTg0TDF0NlAwcXB2TlNWSE9QczhZMzQtRjlTellaM2w5bFpMcE5wVjZ4aTV3Z29xSTU3cnA3aGtKRTJDSXRYTWx5dTZueGxPeWJUOVg1b0RvNW1MRFhiZWJ1aw?oc=5",
+"pub": "12-03 10:57",
 "feed": "폐배터리 when:3d",
 "wl": [
 "배터리",
@@ -3191,6 +3268,20 @@
 {
 "stage": "filter",
 "reason": "pass",
+"title": "2030년 전기차 폐배터리 10만개…\"제조사가 회수 책임\" - 뉴시스",
+"source": "뉴시스",
+"link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE8xaVBFbE5wY0l0MkplaEJaR3FLMmNYQ1hSSm9BZy1XcndSSkJBUlZYRkNNTkVfTWhXbVZka2lfUDZNcXcxNGtCeEdlWDVjUVJ1MHlkaHZFVGtKX3hQYW9rYXRqeTg4UzlBOTMtYjJObTVWOEVFVDUzR9IBeEFVX3lxTE8xaVBFbE5wY0l0MkplaEJaR3FLMmNYQ1hSSm9BZy1XcndSSkJBUlZYRkNNTkVfTWhXbVZka2lfUDZNcXcxNGtCeEdlWDVjUVJ1MHlkaHZFVGtKX3hQYW9rYXRqeTg4UzlBOTMtYjJObTVWOEVFVDUzRw?oc=5",
+"pub": "12-03 10:23",
+"feed": "사용후배터리 when:3d",
+"wl": [
+"배터리",
+"폐배터리",
+"전기차"
+]
+},
+{
+"stage": "filter",
+"reason": "pass",
 "title": "경기연구원, \"배터리 제조사가 거둬야… 2027년 5월이 마지막 기회\" - 경기탑뉴스",
 "source": "경기탑뉴스",
 "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE0xSmVQY29wczh5eTBabU9SZVUyZlNCTUpYa1dFMUQzNlJXX3BFMURVT3daZDRnTHlLUDRlR1puVkx3YXktSmpnSEd2ZHRNRUVCbGJIZHQwOHVsS3RWTWpJTTdDclliZw?oc=5",
@@ -3224,54 +3315,6 @@
 "wl": [
 "배터리"
 ]
-},
-{
-"stage": "filter",
-"reason": "pass",
-"title": "전기차 값 40% 뚝 ‘배터리 구독’…내년 1월 2천대 실증 - 파인드비",
-"source": "파인드비",
-"link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5GOHRmT2N5eUJ1ODdJckxiZDNqVDBtYnlXdDlRZmFoQUlPMmtmSG01NnNLSnRiNExkVGUwQUVFbVMzZXJQMEhuczFONEVtUmVURkViWUVwYjBjdERScnhHaW9zb21GcG1DbnfSAWpBVV95cUxORjh0Zk9jeXlCdTg3SXJMYmQzalQwbWJ5V3Q5UWZhaEFJTzJrZkhtNTZzS0p0YjRMZFRlMEFFRW1TM2VyUDBIbnMxTjRFbVJlVEZFYllFcGIwY3REUnJ4R2lvc29tRnBtQ253?oc=5",
-"pub": "12-02 17:01",
-"feed": "사용후배터리 when:3d",
-"wl": [
-"배터리",
-"전기차"
-]
-},
-{
-"stage": "filter",
-"reason": "pass",
-"title": "LG엔솔, 日 혼다용 각형 배터리 투자 본격화 - 디일렉",
-"source": "디일렉",
-"link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1rR2lVOXRvVjdtSmg2bFF4RFhSSjZBeXpldmFXSG91ZVI2cDhxazY0anIzdTJTVEhmRHVfZjQtRWtnel9nbXppWE5sVmJDQVpBQktCV0JwT2tNYklnWkQ5eEFCM2NyUQ?oc=5",
-"pub": "12-02 17:22",
-"feed": "사용후배터리 when:3d",
-"wl": [
-"배터리",
-"lg엔솔",
-"엔솔"
-]
-},
-{
-"stage": "filter",
-"reason": "not_whitelist",
-"title": "전남광주 통합상품권 내년 7월 도입…10% 할인 제공 - 연합뉴스",
-"source": "연합뉴스",
-"link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFA2bWp6QUNvbW8zTFlqUmdJbVJhZVEtcmlOTS1oZF94aXFTZ2lMaGJfS2hxWHZnTWZ4RDVfOHVBOG1KaV9uTm11RnN4Z2VtcC1oem5qbVVNSEQxTlgwOGNqb9IBYEFVX3lxTFA2bWp6QUNvbW8zTFlqUmdJbVJhZVEtcmlOTS1oZF94aXFTZ2lMaGJfS2hxWHZnTWZ4RDVfOHVBOG1KaV9uTm11RnN4Z2VtcC1oem5qbVVNSEQxTlgwOGNqbw?oc=5",
-"pub": "12-02 16:14",
-"feed": "사용후배터리 when:3d"
-},
-{
-"stage": "filter",
-"reason": "noise_kw",
-"title": "전기차·에너지 저장 부문 순환경제 확산에 힘입어 2035년까지 성장할 배터리 리제조 라인 시장 - IndexBox",
-"source": "IndexBox",
-"link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPUzRSeEpEaWhWQ0lXQmN5S21YMGlCdWxVcUd5eWZSVmFENkItQjdlMU90VU1zOU94Qndqb3d3bDBWSEJnU1pWTW04bWVkMy1aVUFTQ3REbXRfb2FKZmpVSklzVmltTzZkZUVBRXJXOXliMFFBajlVdnFjX1ZiaEtwXzdBTGJOcUZESXFybDNSQXlxNncwX3ZfVW5DLTduVlBkSmlnMmt6SzlwNFBnUWZjbFdtVUx5b2t3N0hvU1phMnpMUFk1WnpvNW0yMVFvaTREZElUWUw2cV9QNTZLZ0M2blRVZWZFQQ?oc=5",
-"pub": "12-03 07:06",
-"hit": [
-"xbox"
-],
-"feed": "사용후배터리 when:3d"
 },
 {
 "stage": "filter",
@@ -3590,6 +3633,20 @@
 },
 {
 "stage": "filter",
+"reason": "pass",
+"title": "LG엔솔, 日 혼다용 각형 배터리 투자 본격화 - 디일렉",
+"source": "디일렉",
+"link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1rR2lVOXRvVjdtSmg2bFF4RFhSSjZBeXpldmFXSG91ZVI2cDhxazY0anIzdTJTVEhmRHVfZjQtRWtnel9nbXppWE5sVmJDQVpBQktCV0JwT2tNYklnWkQ5eEFCM2NyUQ?oc=5",
+"pub": "12-02 17:22",
+"feed": "이차전지 when:3d",
+"wl": [
+"배터리",
+"lg엔솔",
+"엔솔"
+]
+},
+{
+"stage": "filter",
 "reason": "noise_kw",
 "title": "[특징주] 엠플러스, 전고체 배터리 핵심 가압장비 개발 부각…8%대↑ - 아주경제",
 "source": "아주경제",
@@ -3620,18 +3677,6 @@
 "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE10X085ekk0MEROa29pYnhXZTUxN3F1dU9nNDE1Z3lUZ2k2N210NlQ1bkJDNDRod2JPX1hJcDktbEdCazlVRUFOZHR6c2NaSDBHdDZpUms2d1RkTGw4bG0zdFlKUkJVZ2h6Zm9kdUpsQXRuVmF3czR0RHZCRkI?oc=5",
 "pub": "12-02 18:35",
 "feed": "이차전지 when:3d"
-},
-{
-"stage": "filter",
-"reason": "pass",
-"title": "커지는 차세대 배터리 파일럿 시장…석경에이티·덕산테코피아 재평가 '모락모락' - 핀포인트뉴스",
-"source": "핀포인트뉴스",
-"link": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBWMVpuQm5tZExuZkQtRnlRU0p3ZXhrM0RvbjZPT1R4Zkk3YU1vdDlXUGVjc1BUbGo0M1hlUnZyTHJydXJNSVlSVnd4amNydVZEekVGYmpTa25CTXZlWUNnblhsLV9wQ1JxdlROSFJIVkU5c3BBc2hF0gF3QVVfeXFMUFYxWm5Cbm1kTG5mRC1GeVFTSndleGszRG9uNk9PVHhmSTdhTW90OVdQZWNzUFRsajQzWGVSdnJMcnJ1ck1JWVJWd3hqY3J1VkR6RUZialNrbkJNdmVZQ2duWGwtX3BDUnF2VE5IUkhWRTlzcEFzaEU?oc=5",
-"pub": "12-02 13:53",
-"feed": "이차전지 when:3d",
-"wl": [
-"배터리"
-]
 },
 {
 "stage": "filter",
@@ -3695,6 +3740,18 @@
 },
 {
 "stage": "filter",
+"reason": "pass",
+"title": "커지는 차세대 배터리 파일럿 시장…석경에이티·덕산테코피아 재평가 '모락모락' - 핀포인트뉴스",
+"source": "핀포인트뉴스",
+"link": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBWMVpuQm5tZExuZkQtRnlRU0p3ZXhrM0RvbjZPT1R4Zkk3YU1vdDlXUGVjc1BUbGo0M1hlUnZyTHJydXJNSVlSVnd4amNydVZEekVGYmpTa25CTXZlWUNnblhsLV9wQ1JxdlROSFJIVkU5c3BBc2hF0gF3QVVfeXFMUFYxWm5Cbm1kTG5mRC1GeVFTSndleGszRG9uNk9PVHhmSTdhTW90OVdQZWNzUFRsajQzWGVSdnJMcnJ1ck1JWVJWd3hqY3J1VkR6RUZialNrbkJNdmVZQ2duWGwtX3BDUnF2VE5IUkhWRTlzcEFzaEU?oc=5",
+"pub": "12-02 13:53",
+"feed": "2차전지 when:3d",
+"wl": [
+"배터리"
+]
+},
+{
+"stage": "filter",
 "reason": "noise_kw",
 "title": "[특징주] 엠플러스, 전고체 배터리 핵심 가압장비 개발 부각…8%대↑ - 아주경제",
 "source": "아주경제",
@@ -3707,16 +3764,66 @@
 },
 {
 "stage": "filter",
+"reason": "not_whitelist",
+"title": "\"테슬라 사려고 했는데\" 1000만원 못 받나...보조금 '중단' 가능성 - 머니투데이",
+"source": "머니투데이",
+"link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1JUTB1SmJXY0lxcmhfZGQ5VDQ5eENzM1l1cnZwWVZmam9TMC00ZFVuNTBHX01DUmZFbkVOQ013NzBlakVwWF9Qalg2SHBXa3NLNm5tSHE5LVM3eFpTdG15OFlNQ054Q3U4ODBDdFprY1bSAXBBVV95cUxNSVEwdUpiV2NJcXJoX2RkOVQ0OXhDczNZdXJ2cFlWZmpvUzAtNGRVbjUwR19NQ1JmRW5FTkNNdzcwZWpFcFhfUGpYNkhwV2tzSzZubUhxOS1TN3haU3RteThZTUNOeEN1ODgwQ3Raa2NW?oc=5",
+"pub": "12-03 05:30",
+"feed": "2차전지 when:3d"
+},
+{
+"stage": "filter",
 "reason": "pass",
-"title": "배터리 빌려 타면‥국산 전기차 얼마나 싸질까? - MBC 뉴스",
-"source": "MBC 뉴스",
-"link": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBkdk93M21WS0s1TG1Ua1RLOXBzaWtXWmY4dWV1eGJtTW51dzVvYVp6TmFka1N6bjFrVjczVmNoUklOamtrczhGbVhuVXJlQ3pHLU5BTkpkeXVGUjVMSk5KaHQ3bDBZclRNUXI1T3RZRzFyZ3FPcHFCSFVB0gF6QVVfeXFMT2ZOV3FhOTAza1lIMjdYS2xpQmxSb2dRYWhJSFgwcm1aRlNULWEyT25jY2xBZi12b2syM1VDNDRuRDFjVkFJR28ybU04bXZjWU9uVER3QVBlc25MMzRRVzZMWkNnaDRRVkRDdWFENUtuR1ZfMHQzc25RYnc?oc=5",
-"pub": "12-03 06:54",
-"feed": "배터리ON when:3d",
+"title": "엠에스피, 고접착 난연테이프로 배터리 소재 시장 공략 - 한국경제",
+"source": "한국경제",
+"link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5TdHNXWTdHTlh1LUlIVzk0TGJLNU02T2dDc2V1djlhalhHdVU0MWVrWWxjWnYxWGw5NDl3QVVvWTRRMlhqdlZYS1RvcER0bkNvT05zcTN6RzFadw?oc=5",
+"pub": "12-03 00:02",
+"feed": "2차전지 when:3d",
 "wl": [
-"배터리",
-"전기차"
+"배터리"
 ]
+},
+{
+"stage": "filter",
+"reason": "not_whitelist",
+"title": "“할 수 있다, 나라면” 외친 개미들…ETF 추격매수 또 상투 잡았다 - 매일경제 마켓",
+"source": "매일경제 마켓",
+"link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE8yNENVdjFJVzdlNkxjMUJuYXY2QkxEMzVKWHVEOVFPMUZXdDhhM0dqZzRkUWlLZXZDVzVUeU9TVlVUQnM2eVN3RGdCWWs5Z3ZCdkE?oc=5",
+"pub": "12-03 06:05",
+"feed": "2차전지 when:3d"
+},
+{
+"stage": "filter",
+"reason": "pass",
+"title": "삼성전자·SK하이닉스 프리마켓서 동반 하락…배터리주는 상승세 - 직썰",
+"source": "직썰",
+"link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE14b05KeUR4dGxMSlp3eVI3ODgxZ3h4eUJMcFVqX3VKVGp3SVlyV3BVc2p0N05HUC1tLTRlNnh3TklaRXZYOUlNVEtaa1dwc1lDdDRZTFdfRmtWVFlRak1jRFp6a1d1c29ENDRVR9IBbEFVX3lxTE14b05KeUR4dGxMSlp3eVI3ODgxZ3h4eUJMcFVqX3VKVGp3SVlyV3BVc2p0N05HUC1tLTRlNnh3TklaRXZYOUlNVEtaa1dwc1lDdDRZTFdfRmtWVFlRak1jRFp6a1d1c29ENDRVRw?oc=5",
+"pub": "12-03 08:40",
+"feed": "2차전지 when:3d",
+"wl": [
+"배터리"
+]
+},
+{
+"stage": "filter",
+"reason": "pass",
+"title": "코스피, 美 기술주 약세에도 5400선 회복...반도체·2차전지주 강세 - 핀포인트뉴스",
+"source": "핀포인트뉴스",
+"link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9mWU1HT0xTbkJGd3VheWl6ZjlWLUtwc3BNczU0YUJndzV0ZFV4RnVoMGl6Nlo4QkRWNmg3TjBmSHhhQ3dNWEhtWGkxbnNiamh3WVlIYU93UVRyREVBVHZvX3d5UWRLeVFISmhmMndHamlvMDTSAXdBVV95cUxORFdVMTJNVndIb1k0V04zOV95YU4wcHVYdXliYS1LcG5SaVVmQi13WFEzOEluSzVFbWpNVE5HMXFRLTN1UFJiRkRYRjJ2YldYdVp0aHNfUXkyRl9Bd2F6ZVg1d2pRelJjd3FvZmZsb1p3N3UzTm0zTQ?oc=5",
+"pub": "12-03 09:29",
+"feed": "2차전지 when:3d",
+"wl": [
+"전지"
+]
+},
+{
+"stage": "filter",
+"reason": "not_whitelist",
+"title": "[증시분석] 코스피 5,348.86, 5거래일 연속 상승…장중 5,400선은 왜 내줬나 - 강릉뉴스",
+"source": "강릉뉴스",
+"link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFA2MTRvUHllTHZRWmVXZDB3WHZ6UXpWcmRmSk5uMlNJUmhlSnVlNjkyR215NDliajBUXzZSOWJ0cDg0Z0l2blZkV0pfRTRSUmpCYi1OVnJnbXpmTVU0bGZmeUdSdFVsVVk2MXg1Q0ZJcw?oc=5",
+"pub": "12-02 17:18",
+"feed": "2차전지 when:3d"
 },
 {
 "stage": "filter",
@@ -3733,25 +3840,35 @@
 {
 "stage": "filter",
 "reason": "pass",
-"title": "미국서 직접 만든 LFP 배터리⋯삼성SDI, ESS ‘SBB 2.0’ 첫 출하 - 엠투데이",
-"source": "엠투데이",
-"link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBmaktJbjdDWWJPXzZQRi12SUpjNkxTV216NWNtWUdoTGV3OUVnX2V3aVNuWC1HMi0ySkJIN0FJVjVGMUJJTHFwVk1sOWZyNVdOUlZzTFBidnMzeDVZSnZON1Qta0ljbFFmQnZ2NXdoOA?oc=5",
-"pub": "12-03 08:17",
+"title": "전기차·핵심부품 생산세액공제 추진…배터리 리스제 시범 도입 - 대한민국 정책브리핑",
+"source": "대한민국 정책브리핑",
+"link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1mcGZCajRlWDNMLVZSMm5fZXNxa042UUkySWlHVVZ1bm9wcUp4SHJrT2hjVmY3aDB6Y1ZGQ1pWVGdQaEktaFdWU0RoSDhUZkoxdERDXzZwY2U3dEN3U09HM1dZLTFQeW5GUnJwMA?oc=5",
+"pub": "12-03 01:50",
 "feed": "배터리ON when:3d",
 "wl": [
 "배터리",
-"lfp",
-"ess",
-"삼성sdi"
+"전기차"
 ]
 },
 {
 "stage": "filter",
 "reason": "pass",
-"title": "전기차·핵심부품 생산세액공제 추진…배터리 리스제 시범 도입 - 대한민국 정책브리핑",
-"source": "대한민국 정책브리핑",
-"link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1mcGZCajRlWDNMLVZSMm5fZXNxa042UUkySWlHVVZ1bm9wcUp4SHJrT2hjVmY3aDB6Y1ZGQ1pWVGdQaEktaFdWU0RoSDhUZkoxdERDXzZwY2U3dEN3U09HM1dZLTFQeW5GUnJwMA?oc=5",
-"pub": "12-03 01:50",
+"title": "엔페이즈·비스트라, 텍사스 가정용 배터리 보급 확대 손잡았다 - https://www.2news.co.kr/",
+"source": "https://www.2news.co.kr/",
+"link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFAwTEtDTzZKeFo4alVQSUxXWGxLalNVdXhtQXE5RkJxZ1RHV21sU01sVURaUlI1R3I3ZlprbHkxNWMyaC1Fam5CZHZhaXh5WV9WT2VDbnE5UFdTc3JTMDdXM2lZUzVLMWFk?oc=5",
+"pub": "12-02 19:22",
+"feed": "배터리ON when:3d",
+"wl": [
+"배터리"
+]
+},
+{
+"stage": "filter",
+"reason": "pass",
+"title": "배터리 빌려 타면‥국산 전기차 얼마나 싸질까? - MBC 뉴스",
+"source": "MBC 뉴스",
+"link": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBkdk93M21WS0s1TG1Ua1RLOXBzaWtXWmY4dWV1eGJtTW51dzVvYVp6TmFka1N6bjFrVjczVmNoUklOamtrczhGbVhuVXJlQ3pHLU5BTkpkeXVGUjVMSk5KaHQ3bDBZclRNUXI1T3RZRzFyZ3FPcHFCSFVB0gF6QVVfeXFMT2ZOV3FhOTAza1lIMjdYS2xpQmxSb2dRYWhJSFgwcm1aRlNULWEyT25jY2xBZi12b2syM1VDNDRuRDFjVkFJR28ybU04bXZjWU9uVER3QVBlc25MMzRRVzZMWkNnaDRRVkRDdWFENUtuR1ZfMHQzc25RYnc?oc=5",
+"pub": "12-03 06:54",
 "feed": "배터리ON when:3d",
 "wl": [
 "배터리",
@@ -3774,35 +3891,10 @@
 {
 "stage": "filter",
 "reason": "pass",
-"title": "엔페이즈·비스트라, 텍사스 가정용 배터리 보급 확대 손잡았다 - https://www.2news.co.kr/",
-"source": "https://www.2news.co.kr/",
-"link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFAwTEtDTzZKeFo4alVQSUxXWGxLalNVdXhtQXE5RkJxZ1RHV21sU01sVURaUlI1R3I3ZlprbHkxNWMyaC1Fam5CZHZhaXh5WV9WT2VDbnE5UFdTc3JTMDdXM2lZUzVLMWFk?oc=5",
-"pub": "12-02 19:22",
-"feed": "배터리ON when:3d",
-"wl": [
-"배터리"
-]
-},
-{
-"stage": "filter",
-"reason": "pass",
 "title": "정부, 전기차·핵심부품 생산세액공제…배터리 구독제 도입 - 서울경제TV",
 "source": "서울경제TV",
 "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5Mb2NwWlNuVWQzcXpDYllxZEE3Vmg5dnVsR2Q4dnQ0bkt3Yko2YWpsZEVJWk9ZVFlxRURuZ1B0bllablJEeHdXSm9BN0NEV2EyNVJ3WWFuZmxGSTNiRlhXT3NCV0k?oc=5",
 "pub": "12-02 15:14",
-"feed": "배터리ON when:3d",
-"wl": [
-"배터리",
-"전기차"
-]
-},
-{
-"stage": "filter",
-"reason": "pass",
-"title": "전기차 ‘배터리 구독’땐 초기 구입비 40% 싸진다 - 동아일보",
-"source": "동아일보",
-"link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5uc1FVMFZTSGVxUnJldlpmckZUY2txc0tFb0lMazhWNlN4SDg1OXRSS1huczdCMnZzOENXZDlQc3RRRm5VY2VDMmM1RTU2WFlQMG1PcGdvdnV3NjVVQ0czaG42bXlTblpaN3RmVkZTcWZhZ1ZkQ0HSAWZBVV95cUxOX1hGeWtXTXUtQ1Bva1NnZU5CbWdOaHZENy1VYl9zMUhVWkQxempKZzRyYkIxc2hsRFlYUll2Vm1hY1ZWR3J3UzJjV0ZIeEhEY2FpdHYtQmZYa2hjeHNIOURHSGVUX1E?oc=5",
-"pub": "12-03 04:30",
 "feed": "배터리ON when:3d",
 "wl": [
 "배터리",
@@ -3821,92 +3913,16 @@
 {
 "stage": "filter",
 "reason": "pass",
-"title": "욕창 위험, 배터리 없는 얇은 패치로 미리 살핀다 - 헬로티",
-"source": "헬로티",
-"link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1pSU5CZEJKendMYzRLdlBLT3ZqTnoyWGNaT0lHMWt1WGliZjYtak1ieGNlUXhYeGRPXy1DOGpmZk81Smpyc0hSMll3THRnYzBMQjY0SFFKbGpYcWxWclFF?oc=5",
-"pub": "12-02 14:18",
-"feed": "배터리ON when:3d",
-"wl": [
-"배터리"
-]
-},
-{
-"stage": "filter",
-"reason": "pass",
-"title": "전기차 넘어 ESS로...K-배터리 3사, 글로벌 시장 공략 속도↑ - 아주경제",
-"source": "아주경제",
-"link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1PZjl6RGRlal9VRTNMdENGMjB4T2wwb2JtbFN3d0p2M2poSGVDaWF1Z0puOFUyT1J4RVA5c2k1U3NlNEZiS0VxLTRjaE9YUi1wLTFRcWpXUmJGZ9IBWEFVX3lxTFBaOXhFMWVFUHhZY1VIT2ppdEJhYVJPOVZPdlQySDhJT3F5aVdZRUdERjNEelpGLVpEMkF6TnZNVDlVTjYxMC0wVEVOMU80UXc0U1AxZmFlM3E?oc=5",
-"pub": "12-03 06:00",
+"title": "미국서 직접 만든 LFP 배터리⋯삼성SDI, ESS ‘SBB 2.0’ 첫 출하 - 엠투데이",
+"source": "엠투데이",
+"link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBmaktJbjdDWWJPXzZQRi12SUpjNkxTV216NWNtWUdoTGV3OUVnX2V3aVNuWC1HMi0ySkJIN0FJVjVGMUJJTHFwVk1sOWZyNVdOUlZzTFBidnMzeDVZSnZON1Qta0ljbFFmQnZ2NXdoOA?oc=5",
+"pub": "12-03 08:17",
 "feed": "배터리ON when:3d",
 "wl": [
 "배터리",
-"전기차",
-"ess"
-]
-},
-{
-"stage": "filter",
-"reason": "pass",
-"title": "車·배터리·철강·부품업계 \"세액공제 환영\" [비상경제장관회의] - 파이낸셜뉴스",
-"source": "파이낸셜뉴스",
-"link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE16QmpPM2V2V2l6dGtLdDk1U3NPZVYtVlhDM054UTd1ZWhKQ094VWJCcWIxTWpGQVRWWVNxeHlYSFFYQ3VOXzFKeVBCdVJYdS1lTEpsVG9xY2daZw?oc=5",
-"pub": "12-02 18:29",
-"feed": "배터리ON when:3d",
-"wl": [
-"배터리"
-]
-},
-{
-"stage": "filter",
-"reason": "pass",
-"title": "LG에너지솔루션, 2조원 규모 美 배터리 법인 출자 2년 연기 - 메디컬투데이",
-"source": "메디컬투데이",
-"link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5NQUp6SmRDR2J0ekZhalNPYjV4eDM3cGh3UWJoTUgxak9OdTZ3U3R1TnpBTnY5NHR3Q1NvY3BCdTJ0cFR3QXZUT1NiN1pDVXNJT1c5b1NTT1RibE5kSlRSZjRhX0t6bmsya21lOQ?oc=5",
-"pub": "12-02 15:28",
-"feed": "배터리ON when:3d",
-"wl": [
-"배터리",
-"lg에너지솔루션"
-]
-},
-{
-"stage": "filter",
-"reason": "pass",
-"title": "LG엔솔, 밀도 4배 리튬-황 배터리 수명 한계 깬 美 특허 땄다 - 한국신용신문",
-"source": "한국신용신문",
-"link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBKMEJ4WURwUHo4Ym53NDVramE0d1AxTkFrbkZaOXdfMWZhbDQ5NVdya1BJYkxlcFk2akpqNEpiMEZ6SEdVcEZWN0xfV0c1LTlPX093QVM1eVRjNW16QmFXQ2dEYktja1pmaXBj?oc=5",
-"pub": "12-02 15:53",
-"feed": "배터리ON when:3d",
-"wl": [
-"배터리",
-"리튬",
-"lg엔솔",
-"엔솔"
-]
-},
-{
-"stage": "filter",
-"reason": "pass",
-"title": "영암군, 2027 배터리 관광사업 공모 최종 선정 - https://www.theleader.co.kr/",
-"source": "https://www.theleader.co.kr/",
-"link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9wWWJ3OXlUMk5Ub2JBSWYtV3plbm54RHBBM0hUWXlhTFg3S3lfTU13LTZuVV96Nl9VdnY3ZzJEZUxmNzRsTWcxb3BrMHdja1Vxa0JBOGFabmlud01Gbzc4emhCM3R2RmJiLXdMSFN3?oc=5",
-"pub": "12-02 20:08",
-"feed": "배터리ON when:3d",
-"wl": [
-"배터리"
-]
-},
-{
-"stage": "filter",
-"reason": "pass",
-"title": "정부 \"2030년 전기차 200만대\"…생산세액공제·배터리 리스 시범 - 투데이에너지",
-"source": "투데이에너지",
-"link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE4ySUtHeGhKbjVTaW1EaGxPTW9KTkZ5UGo4TGg0ZkEzSVBmODRUbU95cmFYSDJDNXhTX2hyVEF6NklMUFRfUVNFRV9EQ2FRaXA5YjhpaFhZdEUtMi02eHRmc1NkQUdGSTROQVluelhB?oc=5",
-"pub": "12-02 17:39",
-"feed": "배터리ON when:3d",
-"wl": [
-"배터리",
-"전기차"
+"lfp",
+"ess",
+"삼성sdi"
 ]
 },
 {
@@ -3919,6 +3935,47 @@
 "feed": "전기차 배터리 공급 when:3d",
 "wl": [
 "byd"
+]
+},
+{
+"stage": "filter",
+"reason": "pass",
+"title": "전기차 넘어 ESS로...K-배터리 3사, 글로벌 시장 공략 속도↑ - 아주경제",
+"source": "아주경제",
+"link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1PZjl6RGRlal9VRTNMdENGMjB4T2wwb2JtbFN3d0p2M2poSGVDaWF1Z0puOFUyT1J4RVA5c2k1U3NlNEZiS0VxLTRjaE9YUi1wLTFRcWpXUmJGZ9IBWEFVX3lxTFBaOXhFMWVFUHhZY1VIT2ppdEJhYVJPOVZPdlQySDhJT3F5aVdZRUdERjNEelpGLVpEMkF6TnZNVDlVTjYxMC0wVEVOMU80UXc0U1AxZmFlM3E?oc=5",
+"pub": "12-03 06:00",
+"feed": "전기차 배터리 공급 when:3d",
+"wl": [
+"배터리",
+"전기차",
+"ess"
+]
+},
+{
+"stage": "filter",
+"reason": "pass",
+"title": "글로벌 전기차 성장 둔화 속 현대차그룹 약진…현대모비스·배터리주 기회 넓히나 - 핀포인트뉴스",
+"source": "핀포인트뉴스",
+"link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5kemN4UHZCX21teXRYRnRDU3g1UVVLZmdNSHIza3pxYXExZHNrUC1BVFpBdV9IRU5XRkowOElYaWxGWExVSFRZOEpna1pSWUREYjUwUFVsX2k4NEk3QlUwaXhtR051SlQ2QXF3YWFXVWhodGPSAXdBVV95cUxOV2xtaV9MdlBqT0JNUXlOaGhoMlJEcW1qMFZhY3g2cXQ3QXloa255UnA3ampxX0JST0EtNGFrTS1neEVQU0xUd2RVRmVjcjhPTmxjRlRDWUlKSUh6ekM3eTNzS1ZIeHROVFI3ZU5ZY1hRbkdfVlNHaw?oc=5",
+"pub": "12-03 10:42",
+"feed": "전기차 배터리 공급 when:3d",
+"wl": [
+"배터리",
+"전기차"
+]
+},
+{
+"stage": "filter",
+"reason": "pass",
+"title": "삼성SDI, 美서 LFP ESS ‘SBB 2.0’ 첫 출하…북미 고객 공급 본격화 - ER 이코노믹리뷰",
+"source": "ER 이코노믹리뷰",
+"link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1fRURVVVg4ZlZQdllNSzh2V3pURFo5N3FjY2ttM2dIRk1QNnpkSHhkS1luNEhrblc2UmNXcWtJNFJoajJrOXJhQnQ4Ykc3Q3JvaFItVmU1aXJqNFlLZk9iaXFfbnhxVDBiQVNKLQ?oc=5",
+"pub": "12-03 09:50",
+"feed": "전기차 배터리 공급 when:3d",
+"wl": [
+"lfp",
+"ess",
+"삼성sdi"
 ]
 },
 {
@@ -3936,6 +3993,19 @@
 {
 "stage": "filter",
 "reason": "pass",
+"title": "국산 전기차 살리기… 세제 혜택에 배터리 구독 - 세계일보",
+"source": "세계일보",
+"link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9jOXdBUk14SUo4d29RV1pLbFMyZUNOTDNWQlF1Y1RSSHJrdk1JSnVWMHlzdFpTZVpOVnlMRHdvVW5zWHZGSEtZY0lmYWlRUnBwQ2M5SnhuRWLSAVRBVV95cUxQNWczV1B6TWNKV3JQU2ZNdFVPemVHMGtSRWhNYzhrZ21LLXRLWGZFeFItVnJGclRnTGRpNEVNT3A5cEg1bHd4dTRpV1dDUk55S0hCWGM?oc=5",
+"pub": "12-02 20:10",
+"feed": "전기차 배터리 공급 when:3d",
+"wl": [
+"배터리",
+"전기차"
+]
+},
+{
+"stage": "filter",
+"reason": "pass",
 "title": "\"정전되면 전기차가 발전기 역할\"…호주, 재난 대비 V2L 활용 확대 - 디지털투데이",
 "source": "디지털투데이",
 "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9zcHRtTXRla0pSUWZoRHhJZ1Nib3piRUJPeFhkblhidHNaaHI5cW9xYjEzU1RKaDZtMjdDWU9JUmhVc0d1eXB0M0RoNDVIZmhhbjJKdUFZcE9LSTJPNktKUU1lbDNrYU10WTM3N3NOMHM5NXc?oc=5",
@@ -3948,14 +4018,113 @@
 {
 "stage": "filter",
 "reason": "pass",
-"title": "엠에스피, 고접착 난연테이프로 배터리 소재 시장 공략 - 한국경제",
-"source": "한국경제",
-"link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5TdHNXWTdHTlh1LUlIVzk0TGJLNU02T2dDc2V1djlhalhHdVU0MWVrWWxjWnYxWGw5NDl3QVVvWTRRMlhqdlZYS1RvcER0bkNvT05zcTN6RzFadw?oc=5",
-"pub": "12-03 00:02",
+"title": "中 배터리 공급과잉의 역설 … LG에너지솔루션 현지 공략 기회 열렸다 - 뉴데일리 경제",
+"source": "뉴데일리 경제",
+"link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQdEFNTWdNTXpoOS1CQWZZb29Pbm13Yl9BQmc2Q296UGVITW8wd2RNMm1NYlJta3AwZS1XM282SVFtTXlVQUFUUzJJa005Wml6UWhsWVlvRlVLMVdaZy1EVWprUzEzbFl5NU15amx3VXVnRkU3TXFBQ0l3b3pfVkxuSdIBgAFBVV95cUxQdEFNTWdNTXpoOS1CQWZZb29Pbm13Yl9BQmc2Q296UGVITW8wd2RNMm1NYlJta3AwZS1XM282SVFtTXlVQUFUUzJJa005Wml6UWhsWVlvRlVLMVdaZy1EVWprUzEzbFl5NU15amx3VXVnRkU3TXFBQ0l3b3pfVkxuSQ?oc=5",
+"pub": "12-03 10:33",
+"feed": "전기차 배터리 공급 when:3d",
+"wl": [
+"배터리",
+"lg에너지솔루션"
+]
+},
+{
+"stage": "filter",
+"reason": "pass",
+"title": "LG엔솔, 美 2조 투자 연기…中에는 신규 법인 설립 - KB Think",
+"source": "KB Think",
+"link": "https://news.google.com/rss/articles/CBMickFVX3lxTFBxX0JLOV9yLTEwNVljY21EUHZfdFhjeUJFUTVmV2hsdzA0dE5udDkyY0tUcTZXTlZSUmlYX2hUSkhWUElRVjVRR3RHbDE1LXhfWkkzTElvcDcwVDRhc1lYNG5nY3JfMno5NUNYM0d0OEs4UQ?oc=5",
+"pub": "12-03 09:02",
+"feed": "전기차 배터리 공급 when:3d",
+"wl": [
+"lg엔솔",
+"엔솔"
+]
+},
+{
+"stage": "filter",
+"reason": "pass",
+"title": "토요타, 내년부터 전기 SUV ‘하이랜더 EV’에 첫 미국산 자체 배터리 탑재 - 글로벌이코노믹",
+"source": "글로벌이코노믹",
+"link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPTnJvVkhLS3JfMVdUd1FVQy1IS090Zl9CZzRuSVY1OVRkNzdGVWp1UEVoWFROcHp2SUxJdXZuSUJWbGF0ajk4cVpnVnVKNTNKTzNKUFloZ1V5cGV3MndvVW00a0ZubVdUNWJqeGR6YW5vSTdIV1RWQS1BeUhNMHBGWTRMOTFjcVgz?oc=5",
+"pub": "12-03 05:45",
 "feed": "전기차 배터리 공급 when:3d",
 "wl": [
 "배터리"
 ]
+},
+{
+"stage": "filter",
+"reason": "pass",
+"title": "SK온 국내 ESS 납품 시동…서진시스템과 부품 계약 - 디일렉",
+"source": "디일렉",
+"link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBjdFY0dGE1NmplQUoteDNrVW5idFlSN1hTTFVlSmRTcTliZ0hGczdWMm1nU0p6Mnc0ZjFxWW5pYXBOdTlPNmtBdXdzU1VlLWFHX3gwdmJFNUFJNXNRUUp2VHVxTG9ZUQ?oc=5",
+"pub": "12-02 18:22",
+"feed": "전기차 배터리 공급 when:3d",
+"wl": [
+"ess",
+"sk온"
+]
+},
+{
+"stage": "filter",
+"reason": "noise_kw",
+"title": "정부, 국산 전기차 경쟁력 되살린다…생산세액공제 추진·구매보조금 확대 - 기후에너지데이터뱅크",
+"source": "기후에너지데이터뱅크",
+"link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBIRklDNENnS3lGaXE4QWZLRm1jYjd2QV9WYlJnWEhRb1BhMlRxdFZ1TjlKRkI0b19CN191THF0cGs0dldKMWIxeVF3WDczUGdnc200MElndVFkT2lPWlE?oc=5",
+"pub": "12-02 15:10",
+"hit": [
+"구매보조금"
+],
+"feed": "전기차 배터리 공급 when:3d"
+},
+{
+"stage": "filter",
+"reason": "pass",
+"title": "삼성SDI, 美서 LFP 탑재 ESS 솔루션 첫 출하…북미 사업 확대 - 라이센스뉴스",
+"source": "라이센스뉴스",
+"link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE8yUHZieWJKVnpfY0N4RWtSalRRNlEtMWdnOGxDbEVGbnNWMkxDQ0dTSnZQVjZqdEVMSFRveEU4a2ZmQmNUcC0tZFNycTR4OXc5MExoNVBvQlZRdlZzdlEydXdBTmlRSnd0dkNj?oc=5",
+"pub": "12-03 09:21",
+"feed": "전기차 배터리 공급 when:3d",
+"wl": [
+"lfp",
+"ess",
+"삼성sdi"
+]
+},
+{
+"stage": "filter",
+"reason": "pass",
+"title": "車·배터리·철강·부품업계 \"세액공제 환영\" [비상경제장관회의] - 파이낸셜뉴스",
+"source": "파이낸셜뉴스",
+"link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE16QmpPM2V2V2l6dGtLdDk1U3NPZVYtVlhDM054UTd1ZWhKQ094VWJCcWIxTWpGQVRWWVNxeHlYSFFYQ3VOXzFKeVBCdVJYdS1lTEpsVG9xY2daZw?oc=5",
+"pub": "12-02 18:29",
+"feed": "전기차 배터리 공급 when:3d",
+"wl": [
+"배터리"
+]
+},
+{
+"stage": "filter",
+"reason": "pass",
+"title": "‘배터리 리스제’ 2년 허용…내년부터 국산 전기차 40% 싸진다 - 헤럴드경제",
+"source": "헤럴드경제",
+"link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5MV2wxcFFveElBZEk1YUVHdGNDVnFNcUhqdUxjRnBKQmM5dFFoS0RGd3N0RXN6a0JrRHJhTTBhdkZFanFLSjY2SVAzaWZwUHI0b2VRS0NR?oc=5",
+"pub": "12-02 16:35",
+"feed": "전기차 배터리 공급 when:3d",
+"wl": [
+"배터리",
+"전기차"
+]
+},
+{
+"stage": "filter",
+"reason": "not_whitelist",
+"title": "[Who Is ?] 김동진 SFA넥셀 대표이사 - 비즈니스포스트",
+"source": "비즈니스포스트",
+"link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9tSko4VFZGclJXUFk3Qlg3R0hZTnJMQWdBMlJxLTdPN1I2VS1mbDIwWHZ6SFY2VXYyU3d0MG5ZZ204aW9UbGdXaHhkbDRXYmxxV1hEblNRQXkwYXY1Sm9NU21yUzQ4Zi1ibGJXMjh3MUlBdms?oc=5",
+"pub": "12-03 07:00",
+"feed": "전기차 배터리 공급 when:3d"
 },
 {
 "stage": "filter",
@@ -3988,6 +4157,19 @@
 "source": "뉴시스",
 "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5Oak04RkR3XzVaRXpJNmZnS1RWSVhsdkZPY01DMVhZU2xDa2MtQTRPQ0dBVVF0OERhVFlyYTd6N3NrdEpBdDBjSFRjYmFqQlNyQ0ZUcGhGOXl1OGo4bEJXVGJyUkJDa3I0S19pQllGYzdyeTdiU3FxZ9IBeEFVX3lxTE5Oak04RkR3XzVaRXpJNmZnS1RWSVhsdkZPY01DMVhZU2xDa2MtQTRPQ0dBVVF0OERhVFlyYTd6N3NrdEpBdDBjSFRjYmFqQlNyQ0ZUcGhGOXl1OGo4bEJXVGJyUkJDa3I0S19pQllGYzdyeTdiU3FxZw?oc=5",
 "pub": "12-03 09:34",
+"feed": "리튬 when:3d",
+"wl": [
+"배터리",
+"리튬"
+]
+},
+{
+"stage": "filter",
+"reason": "pass",
+"title": "충북 앤비티에스, 무음극 리튬메탈 배터리 생산공장 구축 197억 투자 - 충청뉴스라인",
+"source": "충청뉴스라인",
+"link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9qcnhqN1hqdzUtYkZNbXI3bDk1VkE4d3AyQU1QSTVwN21VRFFNWTVleEp1ZnNVY1U3NFBOeFRKOVZfRDdjMGxMckpqTjlyUWRVWmx2RDgzcGlmRnBlVkpYdHhrSzEtdFMySWtnd2ZneHjSAXNBVV95cUxNc3VpN1diMHI3X2lXRVk0dGtQRm1XXy1HTUM3M0dPdzF5WE9PTU9Yb0NHbXdfS3o3WWw2TlREWkJOSHlIV2NBWnRGb0hvcnNFWm9EMGtUQWpVbk1WYXZJckpVM29CUlpxUzREMzUxN2tPbEpN?oc=5",
+"pub": "12-03 10:10",
 "feed": "리튬 when:3d",
 "wl": [
 "배터리",
@@ -4053,6 +4235,33 @@
 {
 "stage": "filter",
 "reason": "pass",
+"title": "충북, 차세대 배터리 생산기지 확충…청주에 198억 투자 - 뉴스핌",
+"source": "뉴스핌",
+"link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1MVkd4TVd1ajJaOTcyRDFxSUtOZ0hWOF96eHN2enFhVG9taE5ieXpEd244bmhzc25HcTUxbXBiSERBQmx0YUF3QkROUXpxd2hNNi10ZC1uMzB1OFpu?oc=5",
+"pub": "12-03 09:55",
+"feed": "리튬 when:3d",
+"wl": [
+"배터리"
+]
+},
+{
+"stage": "filter",
+"reason": "pass",
+"title": "LG엔솔, 밀도 4배 리튬-황 배터리 수명 한계 깬 美 특허 땄다 - 한국신용신문",
+"source": "한국신용신문",
+"link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBKMEJ4WURwUHo4Ym53NDVramE0d1AxTkFrbkZaOXdfMWZhbDQ5NVdya1BJYkxlcFk2akpqNEpiMEZ6SEdVcEZWN0xfV0c1LTlPX093QVM1eVRjNW16QmFXQ2dEYktja1pmaXBj?oc=5",
+"pub": "12-02 15:53",
+"feed": "리튬 when:3d",
+"wl": [
+"배터리",
+"리튬",
+"lg엔솔",
+"엔솔"
+]
+},
+{
+"stage": "filter",
+"reason": "pass",
 "title": "리튬이온 배터리팩, kWh당 117달러로 5% 상승…2035년엔 지금보다 싸진다 - 디지털투데이",
 "source": "디지털투데이",
 "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE90SWZOQlFSaXZNbS0tRzk3X0sweHAtSFU5bUVBZG9wVDY2akRtYzdZek9RYmJnb1kwN29zTGVJYzU2OEdhYk5wR0hVNG0xLXN3NXhfbEViQ21jdVk4bGNoc3lQWWVQYlF6VUhxMkhnNFY5Sms?oc=5",
@@ -4075,18 +4284,6 @@
 "wl": [
 "배터리",
 "리튬"
-]
-},
-{
-"stage": "filter",
-"reason": "pass",
-"title": "충북, 차세대 배터리 생산기지 확충…청주에 198억 투자 - 뉴스핌",
-"source": "뉴스핌",
-"link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1MVkd4TVd1ajJaOTcyRDFxSUtOZ0hWOF96eHN2enFhVG9taE5ieXpEd244bmhzc25HcTUxbXBiSERBQmx0YUF3QkROUXpxd2hNNi10ZC1uMzB1OFpu?oc=5",
-"pub": "12-03 09:55",
-"feed": "리튬 when:3d",
-"wl": [
-"배터리"
 ]
 },
 {
@@ -4156,6 +4353,20 @@
 "wl": [
 "lfp",
 "ess",
+"삼성sdi"
+]
+},
+{
+"stage": "filter",
+"reason": "pass",
+"title": "삼성SDI, 미국서 LFP 배터리 탑재 'SBB 2.0' 첫 출하 - 머니투데이",
+"source": "머니투데이",
+"link": "https://news.google.com/rss/articles/CBMickFVX3lxTE45TUpUZXI4ZXNnWThLWW54TkgxcmxJRzM2ZjVTcmJNTmpYN0VkZEV3Y3pLdmgtcnBqV1V4ZUI2QjJkWjNTQnE5OUNlblBlZU1WVTRVNk92YXh2SVNWV19YVVZKbmZEcm9zcDkyTzgxbG5fQdIBckFVX3lxTE45TUpUZXI4ZXNnWThLWW54TkgxcmxJRzM2ZjVTcmJNTmpYN0VkZEV3Y3pLdmgtcnBqV1V4ZUI2QjJkWjNTQnE5OUNlblBlZU1WVTRVNk92YXh2SVNWV19YVVZKbmZEcm9zcDkyTzgxbG5fQQ?oc=5",
+"pub": "12-03 08:40",
+"feed": "리튬 when:3d",
+"wl": [
+"배터리",
+"lfp",
 "삼성sdi"
 ]
 },
@@ -4398,8 +4609,8 @@
 "reason": "not_whitelist",
 "title": "계명대 학생들, 아픈 역사 마주하며 평화의 소중함 배워 - 한스경제",
 "source": "한스경제",
-"link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBrZGIxSTE0NmswVTlRcVNsZVBOTUk1dHE2TGdjeHZwcUdBaU1TSl9vZlZEN05TNDlYdkVTX0VlUzczemNjMWQ5LVRGdHhvNnloVnlHSlR3OTRuXzNaNDhtS2ZpdHZHY091dXcxTF9pMNIBb0FVX3lxTFBrZGIxSTE0NmswVTlRcVNsZVBOTUk1dHE2TGdjeHZwcUdBaU1TSl9vZlZEN05TNDlYdkVTX0VlUzczemNjMWQ5LVRGdHhvNnloVnlHSlR3OTRuXzNaNDhtS2ZpdHZHY091dXcxTF9pMA?oc=5",
-"pub": "12-03 12:02",
+"link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9yV3A4X25XaFkxT1pPYmU1VUZFSkJLWFpWWUZERlhWc1RGUGFoQk45ZHpjQXpLTnRGRnhxSGU0RHEzUGJsRktFZ2JvdjB6NW9VZkVaRWR6dy1oVGlzQi00MjNINWI5S3lQOVZz0gFvQVVfeXFMUGtkYjFJMTQ2azBVOVFxU2xlUE5NSTV0cTZMZ2N4dnBxR0FpTVNKX29mVkQ3TlM0OVh2RVNfRWVTNzN6Y2MxZDktVEZ0eG82eWhWeUdKVHc5NG5fM1o0OG1LZml0dkdjT3V1dzFMX2kw?oc=5",
+"pub": "12-03 11:56",
 "feed": "코발트 when:3d"
 },
 {
@@ -4428,7 +4639,7 @@
 "reason": "not_whitelist",
 "title": "국립한국해양대 권재영 석사과정생, 대한환경공학회 학술대회논문상 수상 - 인천일보",
 "source": "인천일보",
-"link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5ocGJwWm43enBHT1lua2pYZzBPYmIwUTNXNnNxVTVQakNOM040aDA5Tl82enkwVWFzdWRKbjZhM2M5WHJqZFdLTnN1N1UxeDJ3Y1VFTWhmemVsMzF1YllNTXZOMXBDaDM2RXdsYVJGaGE?oc=5",
+"link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9UdHJFM2tCclNTbmx5NUQyNnBSRXFUUkFLaHluZXAyWXpmWjVleGY0NDFMdzFrb3VZbGxVb2VXNUVqd05TR0lJX3lNTGNlV01WNkdEQXBtZHhTOVl3Wm5xMU9ic1lfdGlnMGc?oc=5",
 "pub": "12-02 17:31",
 "feed": "코발트 when:3d"
 },
@@ -4482,20 +4693,11 @@
 {
 "stage": "filter",
 "reason": "not_whitelist",
-"title": "김승현 최고전략책임자(CSO), 노타 주식 4만7400주 ↑…지분율 0.22% - 데이터투자",
+"title": "국민연금공단, 현대엘리베이터 주식 7만8829주 ↓…지분율 9.98% - 데이터투자",
 "source": "데이터투자",
-"link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFAzdFVQSU5FeFdzZ3BIQlNvS3NqYzhzS2hLWGUyZ2ZCZnNhbmNnZVY1NkVNSExZUElhaXBVNTRraklFNkNRU0lTMU9EM0QzZ2Z0c2M1cFQ3amQ1Y1hySWxzUlZ6SEtOc0xIanp6bTIxYUpfRjQ?oc=5",
-"pub": "12-02 17:22",
+"link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9raUM3TXNWM3h2TGtZR0Q2cGVEMEdCNEN5TzdHYUw1OE8tX1lHMXB3Q1Zzb0JxUlVnalBBakZpMEF1ZjVSXzhqbmhjU2hSX1Y3bjRqZHpOVXdmeVNfMC1RMVJ3NjdpMXlLZzBLV0NhR2tYSVE?oc=5",
+"pub": "12-02 17:26",
 "feed": "탄산리튬 OR 수산화리튬 when:3d"
-},
-{
-"stage": "filter",
-"reason": "not_whitelist",
-"title": "중동發 악재 견딘 김동춘의 1년… LG화학, 전자소재로 승부수 - 아시아투데이",
-"source": "아시아투데이",
-"link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBveHFZSVV6VjZXaldhM3otdHM5T0Z4WDRoRnpjeEs5eGx4UGNBRWVMX1BIQ2t0ZWJaQzFvdENvTmpqT2Z4Wk9CN2VuTDZIT1Utdzh4RThOa0w2a0hVNmluaURfTmRlemhkYnVzbExB?oc=5",
-"pub": "12-02 17:45",
-"feed": "전구체 OR 양극재 공장 when:3d"
 },
 {
 "stage": "filter",
@@ -4512,6 +4714,27 @@
 },
 {
 "stage": "filter",
+"reason": "not_whitelist",
+"title": "중동發 악재 견딘 김동춘의 1년… LG화학, 전자소재로 승부수 - 아시아투데이",
+"source": "아시아투데이",
+"link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBveHFZSVV6VjZXaldhM3otdHM5T0Z4WDRoRnpjeEs5eGx4UGNBRWVMX1BIQ2t0ZWJaQzFvdENvTmpqT2Z4Wk9CN2VuTDZIT1Utdzh4RThOa0w2a0hVNmluaURfTmRlemhkYnVzbExB?oc=5",
+"pub": "12-02 17:45",
+"feed": "전구체 OR 양극재 공장 when:3d"
+},
+{
+"stage": "filter",
+"reason": "pass",
+"title": "대구 엘앤에프, 2억달러 해외 CB로 교환사채 차환 - 경북매일",
+"source": "경북매일",
+"link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5Sb1Bya0xMa3pFeDdrV0hwYVNCbWE0X2VRLTQ2VDYxWUN1Q0hzUnR6cGpkeTBTbHMxckdKOVIxb2FyRnM5NmUwd2dqRnF0RG11NXlJalJTdnl6dw?oc=5",
+"pub": "12-03 10:40",
+"feed": "전구체 OR 양극재 공장 when:3d",
+"wl": [
+"엘앤에프"
+]
+},
+{
+"stage": "filter",
 "reason": "pass",
 "title": "카리, 새만금 염폐수 자원화 공장 착공식 개최… 이차전지 순환경제 구축 - 국민뉴스",
 "source": "국민뉴스",
@@ -4521,6 +4744,62 @@
 "wl": [
 "전지",
 "이차전지"
+]
+},
+{
+"stage": "filter",
+"reason": "stock_regex",
+"title": "엘앤에프, 해외 CB 발행해 재무 안정성 높인다…내년 NCM·LFP 쌍끌이 성장 - 파이낸셜뉴스",
+"source": "파이낸셜뉴스",
+"link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFA1c1ZqMVQyQVFkY09QX3RUalhSZi03UmJfSHdvWVE5T1VOaGZKdmlHRmhna1p4aUhud0UzVTVVR0paOVFHaTl4bFo5UUlSaFRmTnRLRWJSbTdsdw?oc=5",
+"pub": "12-03 09:39",
+"feed": "전구체 OR 양극재 공장 when:3d"
+},
+{
+"stage": "filter",
+"reason": "stock_regex",
+"title": "엘앤에프, 해외 CB 발행…기존 EB 상환 재원 확보 - 이데일리",
+"source": "이데일리",
+"link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOOWFBWnVYRVF2Y0JxNldXWFg2Q2txZ2Q5czR0LUZvX0tPUFo0N3Q1TmozZkZ3TE15M2lMeUtxQVhmOW1ZV1pMc01oNVVERk5HZkdkOXdHb3BiWkJVSlh4OVVnY0NGMnhTX1EtdHJvU0YwM05WQXlYU1JodTVYUDRKXw?oc=5",
+"pub": "12-03 09:26",
+"feed": "전구체 OR 양극재 공장 when:3d"
+},
+{
+"stage": "filter",
+"reason": "pass",
+"title": "LionVolt raises €31m for battery scale-up - www.bestmag.co.uk",
+"source": "www.bestmag.co.uk",
+"link": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBpclVmQnJXalhjamFCQWFEY1dOZDdnSGZhRzFTNHhORWhvb2dIYko2cEI2Nm1SVDJ6OWtLa29qbFl1MUU4UFU5eUxQVEhhOXpaa2FGZmk4MFFwQVptS3J2RGVyTERnenZydFNBQVZDUFNHMndmcVhv?oc=5",
+"pub": "12-03 03:01",
+"feed": "Brunp OR \"GEM Co\" OR Umicore OR cylib OR Fortum battery recycling when:3d",
+"wl": [
+"battery"
+]
+},
+{
+"stage": "filter",
+"reason": "noise_source",
+"title": "Battery Materials Market to Reach USD 241.5 Billion by 2036 - openPR.com",
+"source": "openPR.com",
+"link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPYlRwNkxwMHlLbTlBcmxpWGxnUFBfRnZ1YXkyODdxa0FGSTRTYnhmLXMwYmlrcXlQRWJ3TWRVYVVQUjNnUGZvZnRRV1NvWV9INWVEbnRZWHFhUHMtNUdXSU5UTFItc2ZqNkJPQXByODM4Xzc3YU9VaEhRTVkzUFN4Z3kwaUZvTzE0Tm1vdEhqSFpmSkE3WUZMSXN5dw?oc=5",
+"pub": "12-02 22:54",
+"hit": [
+"openpr",
+"pr.com"
+],
+"feed": "Brunp OR \"GEM Co\" OR Umicore OR cylib OR Fortum battery recycling when:3d"
+},
+{
+"stage": "filter",
+"reason": "pass",
+"title": "China Solar PV News Snippets: JA ESS Launches In-House Battery Passport Platform & More - TaiyangNews",
+"source": "TaiyangNews",
+"link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQODBiQ0RuZzc4Qkw2dkVTVy1PYU1nd1pOb1dSTWxiekZNTXhST2JELWp2WHA1cUgyTm1SdkE1aUhkQ3FzV0JILTE0OUtES2pwaG9vcmFkSjltdVltTEFBb0h1R2ZRaDlJSzJEYzd2cl9nNGpBWWJ1U3VtSGlJRkdzZmFLYw?oc=5",
+"pub": "12-02 20:34",
+"feed": "\"battery regulation\" OR \"battery passport\" EU when:3d",
+"wl": [
+"battery",
+"ess"
 ]
 },
 {
@@ -4609,19 +4888,19 @@
 {
 "stage": "filter",
 "reason": "not_whitelist",
-"title": "주간 글로벌 ESG·규제 인텔리전스(2026년 12월 1주) - 임팩트온",
+"title": "탄소규제 불확실성에 유조선 발주 급증…대체연료 선박 수주잔량 비중 50%→46% - 임팩트온",
 "source": "임팩트온",
-"link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5sQnA4MXlRSHZPbnpGbDZHV2RBN2hvRzgzSUx0ZWlwT21WRG8wY2VjNWE2MW5VbGNQczFBdFdLVTVDejMwc3VwYU8xZ0hsa0h3ejVtTDRqbmVwQU1RUEE?oc=5",
-"pub": "12-02 14:30",
+"link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9Bek44OHhzeUhLaTliVU1TcnlhWkxOVENYS0VMUTY0Y1F3NmJrYk9tcXpuZ3FKQ3FZcFVtSVYxcU53bDNRdG9BVUZHd09vWXRSVzZPcVBPYTRVUktqcGZYTy1pVVVDWnYtY1E?oc=5",
+"pub": "12-02 14:16",
 "feed": "사용후배터리법 OR 배터리 여권 OR 순환자원 when:3d"
 },
 {
 "stage": "filter",
 "reason": "not_whitelist",
-"title": "탄소규제 불확실성에 유조선 발주 급증…대체연료 선박 수주잔량 비중 50%→46% - 임팩트온",
+"title": "주간 글로벌 ESG·규제 인텔리전스(2026년 12월 1주) - 임팩트온",
 "source": "임팩트온",
-"link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9Bek44OHhzeUhLaTliVU1TcnlhWkxOVENYS0VMUTY0Y1F3NmJrYk9tcXpuZ3FKQ3FZcFVtSVYxcU53bDNRdG9BVUZHd09vWXRSVzZPcVBPYTRVUktqcGZYTy1pVVVDWnYtY1E?oc=5",
-"pub": "12-02 14:16",
+"link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5sQnA4MXlRSHZPbnpGbDZHV2RBN2hvRzgzSUx0ZWlwT21WRG8wY2VjNWE2MW5VbGNQczFBdFdLVTVDejMwc3VwYU8xZ0hsa0h3ejVtTDRqbmVwQU1RUEE?oc=5",
+"pub": "12-02 14:30",
 "feed": "사용후배터리법 OR 배터리 여권 OR 순환자원 when:3d"
 },
 {
@@ -4676,6 +4955,18 @@
 {
 "stage": "filter",
 "reason": "pass",
+"title": "416 Perusahaan Nikel Ajukan RKAB 2027, Total Permohonan Produksi Capai 750 Juta Ton - kontan.co.id",
+"source": "kontan.co.id",
+"link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPcFF3R1h5YW8xeTRKWGM5eGdkTGdUYzNiMDVicm1nZDhodEMtM0habzJ5Z19ZRTVyWWV6OTVxZUp1ODlEblJsRkU1VVI3MlBfdGFYVVljcTBQbXZ6dERTTzRVdThGLUlsZy1zVFJLSHltaG9QbTlaVUc2WXJrNHVTU1ljMDhOY0ljNzlIZVBjUEw1bkVWNlVSaF9tSlozQ0h0RUtOcHdrMTdGeWNTTkxZLWZoWmZGZU9i0gGyAUFVX3lxTE9xOXQzMDBtUFdBUEtIb0VJbmdlRzltMXlIUFdkYndrakhBTXByT2pLNlpVeGpTYzJQMWRhb0Fxa3RWOVF2eFBNMzI1V1k4RGVib0dVSzJWZWRiUEQwLWcwUnp4NDVIMEJhWDVpc3FTMjNiUHN2eWZpSkZFcUlvc0JhXzJkbDl2QVhodXZncmlEeWxhRzRlb0pnOHEyaXQ5V3NBQi03Zzd5OWxTTk9pYTNlUHc?oc=5",
+"pub": "12-02 16:38",
+"feed": "nikel smelter OR RKAB nikel OR hilirisasi nikel when:3d",
+"wl": [
+"nikel"
+]
+},
+{
+"stage": "filter",
+"reason": "pass",
 "title": "DEN: Hingga Tahun 2060, Batu Bara Masih Jadi Sumber Utama Listrik untuk Industri Pertambangan - Media Nikel Indonesia",
 "source": "Media Nikel Indonesia",
 "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOYS1ZRENsQWhEUEJkV0pOSDh6NVJWVDR0emliZUtNeHZQX1Z4VlM1OUQ5LWppTVVpY3ByWDlfN3R6Zm1Xdlo0Unl6UVp1a0d1Y3l1RTRQY3NUT2hmbnB4cGk2NGhfaWROa285bzJBLWxVS2Z0TE9taFI2LVhaeXVVTDY3cUZpcWZCUllZS0JpZGlHamFneWlKM21QbkU2YVYzUWVJdUVPRDF6V1lTN3dScTc0SjJLT0FnSlZHNWtqRVU?oc=5",
@@ -4700,19 +4991,6 @@
 {
 "stage": "filter",
 "reason": "pass",
-"title": "ESDM Pertahankan Kuota RKAB Nikel 2027 Sebesar 225–250 Juta Ton - Media Nikel Indonesia",
-"source": "Media Nikel Indonesia",
-"link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPdkt2cHNUcXNnbVhiZlg4TUlkVW91STNKSEU4NlAtVVNUSVFnQVJodjF0emctanQ5b3p3U2RXbVAyYlBnZXc3NWozNTRNbC11TXNtMEh4R2oxdEoteEpyUEY4cW5IamZienpsUTREWktqcnhUb0hGOVVfMWFKajdnWGpmSTZEa0gxQ2NrVnhnTEhDMTNKSU94bU5HZw?oc=5",
-"pub": "12-02 14:00",
-"feed": "nikel smelter OR RKAB nikel OR hilirisasi nikel when:3d",
-"wl": [
-"nikel",
-"kuota"
-]
-},
-{
-"stage": "filter",
-"reason": "pass",
 "title": "SMM: Pasokan Bijih Nikel Indonesia Diperkirakan Tetap Ketat pada 2027 - Media Nikel Indonesia",
 "source": "Media Nikel Indonesia",
 "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPNWtMbDczc0RWYk1sT2UyVV9ZcUJ0YVFsUmRrMUpkX1ctTmlwTjV4a09KUEY4Y1VsSnhXOTRabmpQejYwQ2h5dUJaZDVfN21QM0RjU0RPbWhfMUFtek4zRFZsbzJaWVExVkNtVVZtdndPZm14V2hUYklEUE5BU3NQVEpKcTJvLUpaV1lFYlVKbXNNLWUtdWFrelRxVElBS3VEa3c?oc=5",
@@ -4721,6 +4999,19 @@
 "wl": [
 "smm",
 "nikel"
+]
+},
+{
+"stage": "filter",
+"reason": "pass",
+"title": "ESDM Pertahankan Kuota RKAB Nikel 2027 Sebesar 225–250 Juta Ton - Media Nikel Indonesia",
+"source": "Media Nikel Indonesia",
+"link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPdkt2cHNUcXNnbVhiZlg4TUlkVW91STNKSEU4NlAtVVNUSVFnQVJodjF0emctanQ5b3p3U2RXbVAyYlBnZXc3NWozNTRNbC11TXNtMEh4R2oxdEoteEpyUEY4cW5IamZienpsUTREWktqcnhUb0hGOVVfMWFKajdnWGpmSTZEa0gxQ2NrVnhnTEhDMTNKSU94bU5HZw?oc=5",
+"pub": "12-02 14:00",
+"feed": "nikel smelter OR RKAB nikel OR hilirisasi nikel when:3d",
+"wl": [
+"nikel",
+"kuota"
 ]
 },
 {
@@ -4828,10 +5119,10 @@
 {
 "stage": "filter",
 "reason": "pass",
-"title": "ESDM batasi produksi nikel 2027, target maksimal 250 juta ton - IDNFinancials",
-"source": "IDNFinancials",
-"link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNbEd2cTNpNzhKVGgydTNGbHJyekkxQWRMLVBSVF9MaUNQN1pmbmRSV0ZDaGdPeTUzTDlDNk9fSHJxeW50LXJvQURYVVRwa041dEc4cHVwS3NmWlhCaUJvZnJlUF8wRGtVRjV6cTBsT2t2T0VEWlV3ZXlZV2VpelB3aWxjbnk4Wnp5ZGxkU3J2Z01sbW5TaFptY0Q5dE94a25rRGU5VFJiNA?oc=5",
-"pub": "12-02 19:00",
+"title": "Ekspor Nikel Indonesia Menguat Sepanjang Januari–Oktober 2026 - Media Nikel Indonesia",
+"source": "Media Nikel Indonesia",
+"link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNS05XLXl1WWt5SlVzRHFuRHBrSU5NSVU2ZlVJOXUxZlRWSzNjRXhFTWJHWVM5RGxab0hQLW9EREZFbTJ0LTVhNE1hMjd6WW85ZHk3OGthVTRlZUtBN21mdVVFYzFaLW1YamE0WGRLLVBnWm5KQXUxaUlhR3RjWnhIeTI2QnlGcXo2dVo5RDN0MENpZG52ZWlCZA?oc=5",
+"pub": "12-02 20:22",
 "feed": "nikel smelter OR RKAB nikel OR hilirisasi nikel when:3d",
 "wl": [
 "nikel"
@@ -4840,10 +5131,10 @@
 {
 "stage": "filter",
 "reason": "pass",
-"title": "Ekspor Nikel Indonesia Menguat Sepanjang Januari–Oktober 2026 - Media Nikel Indonesia",
-"source": "Media Nikel Indonesia",
-"link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNS05XLXl1WWt5SlVzRHFuRHBrSU5NSVU2ZlVJOXUxZlRWSzNjRXhFTWJHWVM5RGxab0hQLW9EREZFbTJ0LTVhNE1hMjd6WW85ZHk3OGthVTRlZUtBN21mdVVFYzFaLW1YamE0WGRLLVBnWm5KQXUxaUlhR3RjWnhIeTI2QnlGcXo2dVo5RDN0MENpZG52ZWlCZA?oc=5",
-"pub": "12-02 20:22",
+"title": "ESDM batasi produksi nikel 2027, target maksimal 250 juta ton - IDNFinancials",
+"source": "IDNFinancials",
+"link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNbEd2cTNpNzhKVGgydTNGbHJyekkxQWRMLVBSVF9MaUNQN1pmbmRSV0ZDaGdPeTUzTDlDNk9fSHJxeW50LXJvQURYVVRwa041dEc4cHVwS3NmWlhCaUJvZnJlUF8wRGtVRjV6cTBsT2t2T0VEWlV3ZXlZV2VpelB3aWxjbnk4Wnp5ZGxkU3J2Z01sbW5TaFptY0Q5dE94a25rRGU5VFJiNA?oc=5",
+"pub": "12-02 19:00",
 "feed": "nikel smelter OR RKAB nikel OR hilirisasi nikel when:3d",
 "wl": [
 "nikel"
@@ -4926,7 +5217,7 @@
 "reason": "pass",
 "title": "APNI Ingatkan Dampak Pembatasan Produksi Nikel terhadap Penambang Lokal - kontan.co.id",
 "source": "kontan.co.id",
-"link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNQmpNNlFHbmtWMEZPeEdhU0U1MVVwQVlxVzNKVmJLcExnTTA5TVdUM0c4RzB2X2ZiN3FucGowbTVyelVWLW5CcUtNblpZQ0l4eF9MOGQ2RTc2MVRjUVI0OFh2Y2xEa0VYM19rSV9CZFJUT3A4VzlZMDUtMW1uX2NrenZXYXR4dGxtelBfQmNHeDdYZHZXN0lkeVVlM21nRU5oYnctTlNjTnZ2TTZLYS14X2liR0JzXzBFajZJWXllTW9LRFBS0gGjAUFVX3lxTE1KMy1PRnR4cDlvNjNHbi15cGpvenR3UHJJOFZUbGpTaXUza0VSTlJTZlRsd2cyU0lSa25UUEtTTnlQX0FzNUxsWXZvSUpOR2FMS3dlQnl6NFpFQlVtUE0xUzNVV0FneEh0VlBmSnpUOFFnWmtvTlEybk81Wm1fYUlBWmpUaWZEOXVEYm84XzBXUDZQRlpIdEV4REdBbC14SURJVDA?oc=5",
+"link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOZEM0OEdYNWJzN1V6S0RQeFhuanBSLU1iaU5DS2kxVl94WEFtYkJLQ0FPY3N4NHBtZHlDZTFkUzBnVEJJUTJtdUEwVGxwd3lneXlhbk9XUlFfWVExN3doOHROcF9LVFZMaE54NUFWQnBUd2RpYWxQcnc4eFJwUTdzX0hfWlVlbVNMQzZ1Y1FKX3l6cHlzeTBRZ0dtNTIyLVpIYVh6dnRIY1lpZ9IBowFBVV95cUxNSjMtT0Z0eHA5bzYzR24teXBqb3p0d1BySThWVGxqU2l1M2tFUk5SU2ZUbHdnMlNJUmtuVFBLU055UF9BczVMbFl2b0lKTkdhTEt3ZUJ5ejRaRUJVbVBNMVMzVVdBZ3hIdFZQZkp6VDhRZ1prb05RMm5PNVptX2FJQVpqVGlmRDl1RGJvOF8wV1A2UEZaSHRFeERHQWwteElESVQw?oc=5",
 "pub": "12-02 16:56",
 "feed": "nikel smelter OR RKAB nikel OR hilirisasi nikel when:3d",
 "wl": [
@@ -4974,6 +5265,136 @@
 {
 "stage": "filter",
 "reason": "pass",
+"title": "Andhika Dorong Kemandirian Baterai Nikel pada Produk Pindad - RRI.co.id",
+"source": "RRI.co.id",
+"link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQNEhxMmlIY1FocGpjYXlDdmNHaUZHYzBHQmREZGNXSUR6aERxQzJDWFNMR0Y3S0g4LVhzem5zYW9GU0JSblhsVG02WnZFRDN5aUh2NzVYSlJUSkQtc1I2WnVFc01YcjRQbDZSSmRhcnJTbm1hellCTG96dTZUZzVYdzVyN201ekdDME1kcWJLdDVfdXVJZ0w2eDhPSkJLamdqYnJvTw?oc=5",
+"pub": "12-02 15:56",
+"feed": "daur ulang baterai OR baterai kendaraan listrik when:3d",
+"wl": [
+"nikel",
+"baterai"
+]
+},
+{
+"stage": "filter",
+"reason": "pass",
+"title": "碳酸锂期货主力合约日内涨幅达4% 报89780元/吨 - 东方财富",
+"source": "东方财富",
+"link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE0tWVktRnpNMTNDdGhwSndfT29uX08xSVdXYjJid21GbHBkbW0xS21aZXcyZjRTQWxka2dhTTdneUFIT1ljQnNocVotQlMzVXE4WFY4dlhtMWFEeGlMcUJUVGJMalBFdw?oc=5",
+"pub": "12-03 12:12",
+"feed": "碳酸锂 OR 硫酸镍 OR 硫酸钴 when:3d",
+"wl": [
+"锂",
+"碳酸锂"
+]
+},
+{
+"stage": "filter",
+"reason": "pass",
+"title": "金属普跌 碳酸锂、沪铜沪锡、多晶硅涨幅居前 钯、铂、沪银暴力拉升【SMM午评】 - 上海有色金属网",
+"source": "上海有色金属网",
+"link": "https://news.google.com/rss/articles/CBMickFVX3lxTE92cUhIa21rVUsyWHdnUmIxazVLRE8zZnRhb2xZQ1NMYU83akJtdzVtVUpoUGpxUVBCM0tqUTJrZm5LV1h0VjJWOUN0QXdFYVplcnBlNmo0dHhTRHFzS3FwbHlXV284bFNIMDRCbTJzTk5Qdw?oc=5",
+"pub": "12-03 12:58",
+"feed": "碳酸锂 OR 硫酸镍 OR 硫酸钴 when:3d",
+"wl": [
+"smm",
+"锂",
+"碳酸锂"
+]
+},
+{
+"stage": "filter",
+"reason": "pass",
+"title": "碳酸锂主力合约上涨4% - Sohu",
+"source": "Sohu",
+"link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPazF1d0hKaDFqV2ZlRnZXTkRobk0yZVB4bTliREQ2RWdoYkY1VUJ5MkJ0clFrYUpWbFZveUMxN2ZRT0VCbVZwb0RzdGRRT2E3S05QTXRQaGp1SDJaNko0WnRwTHZIcXVjYmQtSHBjN1N0d29UZnFLSDRyQVllZ3d4a1J2RUtsXzNn?oc=5",
+"pub": "12-03 11:02",
+"feed": "碳酸锂 OR 硫酸镍 OR 硫酸钴 when:3d",
+"wl": [
+"锂",
+"碳酸锂"
+]
+},
+{
+"stage": "filter",
+"reason": "pass",
+"title": "碳酸锂连续主力合约日内涨4%，现报89780.00元。 - 新浪网",
+"source": "新浪网",
+"link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE54cWstWU9tQUpIWTFXMDNZM2lwV1dCNWkzbTBkUmt1SEtKcHZ5bVZPaklzcmtSb3ZjNmZVU1pZbHZkZUdUWFQyRUttOA?oc=5",
+"pub": "12-03 10:58",
+"feed": "碳酸锂 OR 硫酸镍 OR 硫酸钴 when:3d",
+"wl": [
+"锂",
+"碳酸锂"
+]
+},
+{
+"stage": "filter",
+"reason": "pass",
+"title": "碳酸锂主力合约日内大涨5.00% - 东方财富",
+"source": "东方财富",
+"link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBNTUtFVEVKLW15dGdOZ2FXaG15VVNvd0xmRldNUVJfUi1HWWhHYWhjNThyVFBwNEQ4cHNKWHpXTFYtNUNXMmlzd3ZMdE00bnpDUjFiLXlFUUEwSldJUnVDVi1RRQ?oc=5",
+"pub": "12-03 12:27",
+"feed": "碳酸锂 OR 硫酸镍 OR 硫酸钴 when:3d",
+"wl": [
+"锂",
+"碳酸锂"
+]
+},
+{
+"stage": "filter",
+"reason": "pass",
+"title": "从冲破20万到重回过剩，碳酸锂成本防线还能守得住吗？ | 金十期货热图-市场参考 - 金十数据",
+"source": "金十数据",
+"link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5CNWNUcVNWS0t6Z2lIUWxvbzdleDZ2dV9BUTJiLTBuSGMwZDlzSEZ2cS1PLU0yOUt6Ulh5S0lld2Jxd1AxVXE5SEhxSFlPZjg?oc=5",
+"pub": "12-02 20:02",
+"feed": "碳酸锂 OR 硫酸镍 OR 硫酸钴 when:3d",
+"wl": [
+"锂",
+"碳酸锂"
+]
+},
+{
+"stage": "filter",
+"reason": "pass",
+"title": "碳酸锂主力合约大涨超4%，锂矿股全线走强，雅化集团涨超7% - Sohu",
+"source": "Sohu",
+"link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNOUZGNGNsbUZuOFYyRW8yZlhzYmZIaW5yZlFNakxYSTdqLVptZWVYVGRteWpBYjhrR0pTUFJ1UGxlZW8tM0xNZFpRTjl2VWdNNHo1OVFyWmVEeHI4bnYxeE1oU0tMVWpJb0pyZnVTZS1IVkVaWExVZW1PMmVvQ3poek1pTXJSYkdUU2Z5VA?oc=5",
+"pub": "12-03 12:21",
+"feed": "碳酸锂 OR 硫酸镍 OR 硫酸钴 when:3d",
+"wl": [
+"锂",
+"碳酸锂"
+]
+},
+{
+"stage": "filter",
+"reason": "pass",
+"title": "一份锂积蓄新能源产业发展势能 - 中国青年网",
+"source": "中国青年网",
+"link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9LUmpTWG5VZ1B2MkEyU2ZmYUhJWDJYTC00TS01UHd2TnZlQldlUmwtd0pLLVpNalZ3SUI3VGVuZEliSXRmUE10a3g0RDdfb3A1R2ZESERPSllUTUs1b1JtYTZEWmk?oc=5",
+"pub": "12-02 15:47",
+"feed": "碳酸锂 OR 硫酸镍 OR 硫酸钴 when:3d",
+"wl": [
+"锂"
+]
+},
+{
+"stage": "filter",
+"reason": "pass",
+"title": "碳酸锂主力合约涨超4% - 东方财富",
+"source": "东方财富",
+"link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBaTk9MUW9KV2JJeDQ1SXhXSUFualdNQmxvdmk2eEppa3JZaUQ0d0lfUFU4ZEhaTkx4REdfZ2xkTkNEZklFTmpLeUZhU1E2bklqYzlIQzljcWdsYW1CQVhIeXJYRQ?oc=5",
+"pub": "12-03 11:02",
+"feed": "碳酸锂 OR 硫酸镍 OR 硫酸钴 when:3d",
+"wl": [
+"锂",
+"碳酸锂"
+]
+},
+{
+"stage": "filter",
+"reason": "pass",
 "title": "【三里河中国経済観察】中国、車載電池のリサイクル市場が拡大 - AFPBB News",
 "source": "AFPBB News",
 "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9VQkR2RDNxTWFuYmlKXzNRRks5SkJaQS01V0I1UmNBRUswVGVuYk1Dcy0zQUxTU2lidksxVkNoeTIwMWFYWDVCWkpMQm83RXZyN2fSAVRBVV95cUxQaGVVXzRVM09GdktheVBhS2VadTU5eU5vaTFwVGdYR1VISV8wZUdYQTZQbF9YeWY2Q3FwTUhTXzhyZVd4RHh4OWJVa1QzdUgwUDAwY18?oc=5",
@@ -4996,15 +5417,6 @@
 "リサイクル",
 "電池"
 ]
-},
-{
-"stage": "filter",
-"reason": "not_whitelist",
-"title": "松本山雅FC戦のモバイルバッテリー回収にエンビプログループ協力 - Excite エキサイト",
-"source": "Excite エキサイト",
-"link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9xWGlKWlNkaGc5eWRJYnpqSHRlUmlCSFktTHA4OVNta0hZMGZUd2tQbXBXd0xIOEI1YVdMQlZTWkI0MGJQVEF5ZkZhT3N2bVJ0RE9IMF9VeUFFaGVHakFhY0xBajRRb1Y0SzNVOXZRMUNZNENr?oc=5",
-"pub": "12-02 13:45",
-"feed": "電池 リサイクル OR ブラックマス when:3d"
 },
 {
 "stage": "filter",
@@ -5211,18 +5623,6 @@
 {
 "stage": "filter",
 "reason": "pass",
-"title": "Innovación científica: El litio circular - El Submarino Jujuy",
-"source": "El Submarino Jujuy",
-"link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1JRjlsS2E4RWw5UFVXMWJNc1ViQ2JmX3E0cTlfc2sxdXJlVHQ4Rld0djk4SEhtLTBISkl4eWdFQ1ZRU1dLMEd3anFjaVl3UGg3WXI1c3N1aHFKQkZaUDdEbGJYaW5LTFVWQkZPSjBITGJoQnB1VzZzYXFKM0nSAYIBQVVfeXFMUGp3RlR5bXBvM1hCNy1jUUhCNkMzM2JGTUhhdVp2WTlvWlJiaWR6WXFLWUszWTdTUlJVak9nc0hNc2o0bG9Ud0hOU3lEa1ppX0o2Q2J1TjJmVnUtVjVnLWNpZVUtRVhvNk9XWC0yZUNUelppc1pRRXZ1dl8zaFZ1dGtaZw?oc=5",
-"pub": "12-03 08:30",
-"feed": "litio Chile OR litio Argentina when:3d",
-"wl": [
-"litio"
-]
-},
-{
-"stage": "filter",
-"reason": "pass",
 "title": "Alejandro Colombo: “El potencial del litio, el oro, la plata y los grandes proyectos de cobre se ha convertido en realidad” - La Opinión Austral",
 "source": "La Opinión Austral",
 "link": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxNd2U4N2VBQXd3N1ZLdDYwSjBpdFBucHdibHFPS0VHQldKeUFwdk5UVnNTZnhsZncwNkwwMVFSQmRxZ0VLeUhJa1NwTTAyZVoyRFE1LUJoLWxUT0x3T2F6VzU3Rmp4VmU2cG5TaUZha2dxSlIzU3ZLOWRLa2FER1FhM29MRks0SS03YzBPSVNKVThIbmVZT2dJc2ZaOWYwalVzdzFnM0JUdjgtU3VQMUs4TDMxZkpVRDg4bkgtLVV2MVZ1SmVZT1MzNFJwY2JDN2N3S3ZpQllkSkhRMUxzZThTemZKNlJ3bVlaM2F2dmQ3cUg4d0V6MnFiZ3NuSi1kSlE?oc=5",
@@ -5276,30 +5676,6 @@
 "source": "La Ventana San Rafael",
 "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNa0g5UldnRkJQazhUM1ltSG8xajRvc2FkOWVjOXhlYV9pYjhUeHdLWUhNQXZRSU5wcktjRjZ3cVZ3c0tzb1Fsdk1VRXlSRFY5UE1MaGpZMEg3REFqU1d0bTh0ZnVRWlZZSGVoVWhSUFI5cFJvR1hScjlBaUUtaDlYajQ3a0lZcndKby1yVXBvaG51WWN1UG1rMzJzTDBjQ3pOQ0xZOENBMmNTa0x3YWVN?oc=5",
 "pub": "12-03 05:31",
-"feed": "litio Chile OR litio Argentina when:3d",
-"wl": [
-"litio"
-]
-},
-{
-"stage": "filter",
-"reason": "pass",
-"title": "BOOM del LITIO: cómo CRECIÓ el EMPLEO en el norte argentino - Flipr.news",
-"source": "Flipr.news",
-"link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNUlU5ZUIyS0JKbXRfRnZ3RzZLNEJDVjNkMnExbmRsMExCenZyNUFYQTZ2a1VYNzFFNEpxenV2NkhjZU9DTlRpNG92YjJZU1JCbDBmUkp4alU2Mm0tQ0ljRDlxSW42VTVRZ2xKSVpiWGlydFhzbF9jSTg5QjRfdHlpeDFseEswRmdacnlLSGdjZmdBb0tWZTFwYVUtZkhabGxCT3pjS0Z0VFdPY2xXR0E?oc=5",
-"pub": "12-03 03:35",
-"feed": "litio Chile OR litio Argentina when:3d",
-"wl": [
-"litio"
-]
-},
-{
-"stage": "filter",
-"reason": "pass",
-"title": "La UE activa apoyo a litio y cobre argentinos, pero aún no define dónde llegará - Revista Digital Minera REDIMIN",
-"source": "Revista Digital Minera REDIMIN",
-"link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOYnF2ZXRoTVZabTB6Y2UydV9VN2hWV2FsM3dpV2o1VWdSUjJjbWFwUEVXdkxXS2l0TlNMVDMxX3JJNlhvc3VLWHRXT2lNX0hSN01tZl83T2ROMkltMVVkdG1zYVlSVDhMSzZaWkVFSzFNOGV3LWlKYS1kQjlCYnplUHJlUFBTQzdXcGFkRHVCUjNkZ0Vfck43d0JCeVpBUW53RmRv?oc=5",
-"pub": "12-03 05:09",
 "feed": "litio Chile OR litio Argentina when:3d",
 "wl": [
 "litio"
@@ -5402,6 +5778,14 @@
 {
 "stage": "dedup",
 "reason": "similar_title",
+"title": "2030년 전기차 폐배터리 10만개…\"제조사가 회수 책임\" - 뉴시스",
+"source": "뉴시스",
+"link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE8xaVBFbE5wY0l0MkplaEJaR3FLMmNYQ1hSSm9BZy1XcndSSkJBUlZYRkNNTkVfTWhXbVZka2lfUDZNcXcxNGtCeEdlWDVjUVJ1MHlkaHZFVGtKX3hQYW9rYXRqeTg4UzlBOTMtYjJObTVWOEVFVDUzR9IBeEFVX3lxTE8xaVBFbE5wY0l0MkplaEJaR3FLMmNYQ1hSSm9BZy1XcndSSkJBUlZYRkNNTkVfTWhXbVZka2lfUDZNcXcxNGtCeEdlWDVjUVJ1MHlkaHZFVGtKX3hQYW9rYXRqeTg4UzlBOTMtYjJObTVWOEVFVDUzRw?oc=5",
+"pub": "12-03 10:23"
+},
+{
+"stage": "dedup",
+"reason": "similar_title",
 "title": "What Will Battery Age Minerals (ASX:BM8) Map and Sample at the Never-Drilled Suri Gold-Cobalt-Copper Project? - Kalkine",
 "source": "Kalkine",
 "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPV1BkWTFHcVhLdlFER0pvX3pHaDRJYnNvQlFIQzFNU3hjdVZLcUpQYmNDQzdKRGVoZEFlZFZDeTBxN3dGb1VMb0VTZEZQUWhNNFZuSEFUanNEYVFSSElNNDd4QzBVb1B2ZG9HNEhKN2VzMmppQmIzM3FtOV8tTEIyZlJ3Uy13bVFCVnZ0MFRabzVITmhJUFNSdl9NTk5Yamp5VmxSZm1VQThaV25telhXRkVQT19rdkxqeWZTOVJuRHNCMzNMTkJrNURKbWt1Wkh2MjB6QWdEcw?oc=5",
@@ -5442,6 +5826,14 @@
 {
 "stage": "dedup",
 "reason": "similar_title",
+"title": "삼성SDI, 美서 LFP ESS ‘SBB 2.0’ 첫 출하…북미 고객 공급 본격화 - ER 이코노믹리뷰",
+"source": "ER 이코노믹리뷰",
+"link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1fRURVVVg4ZlZQdllNSzh2V3pURFo5N3FjY2ttM2dIRk1QNnpkSHhkS1luNEhrblc2UmNXcWtJNFJoajJrOXJhQnQ4Ykc3Q3JvaFItVmU1aXJqNFlLZk9iaXFfbnhxVDBiQVNKLQ?oc=5",
+"pub": "12-03 09:50"
+},
+{
+"stage": "dedup",
+"reason": "similar_title",
 "title": "경기硏 \"전기차 폐배터리 10만개 회수 책임 없는 나라는 한국이 유일\"...시행령 활용책 제시 - 국제뉴스",
 "source": "국제뉴스",
 "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1qZFE5cXZzLW90cmE4ZzJQOE5RaFVyNk9maXRsMWlkZnM5cWhuY2Q4SWlpWXRiS1Z4Qy1vV3ZxWEJER0RSZnZ5dDhYVzY4LVhnY1k0WHVPRjFmclZBQVpqQnc2ckdXdHYzUUtCWDN3?oc=5",
@@ -5454,6 +5846,14 @@
 "source": "Seoul Economic Daily",
 "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPNHlQdkY3MmVNbnBxZHpiVm5EMGFId2k5YldpS3BOdjA3ZEY5bE54REppSk9hMmxnam5nWTVuVlJLS3FlT3BlYTBZUmlFUXJqSWo4WkVvQjFLdUVabzFXaG0xclQ0N25ZZXhZNHlvWXhPQjcwWHUxdXV0MmxMZGZQaG5scWlabV8tWDBlZmtHdFJ6cm5FS3NXWlRUNUhyX0hPdUE?oc=5",
 "pub": "12-03 09:38"
+},
+{
+"stage": "dedup",
+"reason": "similar_title",
+"title": "Standard Lithium Ltd. (SLI.V) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+"source": "Yahoo! Finance Canada",
+"link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9SaElGV0poSHZQVllYY3FlMGJURHVCdFU0eW9IWG9XaUpqLUFFRnk3ZTg0a3pXSVVTMlBjT1g0WHBxSlJNWFN0WXF0YlZVSzMtTjJ3?oc=5",
+"pub": "12-03 09:27"
 },
 {
 "stage": "dedup",
@@ -5474,10 +5874,26 @@
 {
 "stage": "dedup",
 "reason": "similar_title",
+"title": "삼성SDI, 美서 LFP 탑재 ESS 솔루션 첫 출하…북미 사업 확대 - 라이센스뉴스",
+"source": "라이센스뉴스",
+"link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE8yUHZieWJKVnpfY0N4RWtSalRRNlEtMWdnOGxDbEVGbnNWMkxDQ0dTSnZQVjZqdEVMSFRveEU4a2ZmQmNUcC0tZFNycTR4OXc5MExoNVBvQlZRdlZzdlEydXdBTmlRSnd0dkNj?oc=5",
+"pub": "12-03 09:21"
+},
+{
+"stage": "dedup",
+"reason": "similar_title",
 "title": "경기연구원, \"배터리 제조사가 거둬야… 2027년 5월이 마지막 기회\" - 웹이코노미",
 "source": "웹이코노미",
 "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE91aGlqQzhtMm5pQmh5UU5WX1BMMU5lREw0dUFKeFBCZ3VsMUZCTHpWcTRSUUsyLWkwUW1tNUJHYW5HSjZacTRWdjVVZDFCbG95QUFRbVQzWEJMalZUd2ZfREFraGF3M1ZncUFYRE01ZG9wUQ?oc=5",
 "pub": "12-03 09:19"
+},
+{
+"stage": "dedup",
+"reason": "similar_title",
+"title": "앤비티에스, 무음극 리튬메탈 배터리 상용화 속도…청주 생산시설 구축 - 전자신문",
+"source": "전자신문",
+"link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFAyNkxoTlBhSEtpOGw4U2JuNW1BbFJQLW1CRnBzQVdDdFIyUHl3bHNBeW1xX1NrXzVfR21oLUlQamxuRktHMHdFSHRzTDFqZw?oc=5",
+"pub": "12-03 09:14"
 },
 {
 "stage": "dedup",
@@ -5714,10 +6130,10 @@
 {
 "stage": "dedup",
 "reason": "similar_title",
-"title": "MMG poised to sell Brazilian nickel mine equity stake as it seeks EU approval of Anglo American deal - marketscreener.com",
-"source": "marketscreener.com",
-"link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNTEY4MXN4WDlsVklqZ1BLanEyd3lUc2k1TWp1ZTNUcDl0R0FSVmVZSDJCeWNjVy1PNldfNkw3VmNaRFJORklGWTZFM0RHYnhQcTZMVXhmVHBGOERJeWlucUlKcE1IQ2NwdG52dWdHUTZvdGVlWnByRy14cmVnaG1rN1BnMlh4NVR3a0VNVm9nWEVhblJCVF9LcnRZRmZmZVE0MkhhQVlRbi05MVRxSGowOVY0ellfQVhmaWVRTFZ4bTJnRlZlSXFQQnJwdEFoSFVzY1hPcFFPd1IxS3hDdFhvRzNaY2lYQ3ZL?oc=5",
-"pub": "12-02 21:58"
+"title": "Should I Trade Darius Garland for Tyler Nickel? | Fantasy Basketball - FantasyPros",
+"source": "FantasyPros",
+"link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBtTkE3UEd6MlVaN0hXd1E3T1BnQzloUF9OVk0wTDhZXzlUcktLXzhCTU5tY2t6NEM1MXpDalNYSjZtSlVXbDJJam1lamdMa2NZYmVpcVlLVUZQYS0wc2E5QVBUVVdXc0o0dFBhWEc1bGlvckVjbHBPTg?oc=5",
+"pub": "12-02 22:13"
 },
 {
 "stage": "dedup",
@@ -5734,6 +6150,14 @@
 "source": "Acero y Roca | Magazine Minero",
 "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOcG53eHRwMlJVV2k2bWFIcWg0V3VOa2FTZGR2LUFBMVdiZ1o2YUVNVTVCS2ZqSWdKZkE1VjdJMEJ0R09EZkpzc0xTVjRZUjl4YkJVcWg5SlJZaXU4eWFHckg1cW5heG1zNUR4THNXMkJlc1RGbkJqWERZNDlyMElETEI2S1dENEJCWEtxUFRrTV8?oc=5",
 "pub": "12-02 21:32"
+},
+{
+"stage": "dedup",
+"reason": "similar_title",
+"title": "Should I Trade Jusuf Nurkic for Tyler Nickel? | Fantasy Basketball - FantasyPros",
+"source": "FantasyPros",
+"link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBvbVB0bHVBRTZqVEIyeUdaTVRoODhReF9hMWVXWW5OSEVQRXIyaTRSMVpNcDI3ODlvN1hSSWlTYlh0WG55S1F3VEFMZVp4aGJ3bTlTY3NjWlFtb0FLM3c2dGtHdTdubUQ4RzFSUm5seFZudTBpU1E?oc=5",
+"pub": "12-02 21:15"
 },
 {
 "stage": "dedup",
@@ -5794,6 +6218,14 @@
 {
 "stage": "dedup",
 "reason": "similar_title",
+"title": "SK온 국내 ESS 납품 시동…서진시스템과 부품 계약 - 디일렉",
+"source": "디일렉",
+"link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBjdFY0dGE1NmplQUoteDNrVW5idFlSN1hTTFVlSmRTcTliZ0hGczdWMm1nU0p6Mnc0ZjFxWW5pYXBOdTlPNmtBdXdzU1VlLWFHX3gwdmJFNUFJNXNRUUp2VHVxTG9ZUQ?oc=5",
+"pub": "12-02 18:22"
+},
+{
+"stage": "dedup",
+"reason": "similar_title",
 "title": "코솔러스, CES 2027서 사용 후 배터리 재활용 '고순도 정제흑연' 선보인다 - 에이빙",
 "source": "에이빙",
 "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFA2eUFzdDJiQ2VJSDZQOUptVEFvRW9YM2EyU0k3b2VTMTJzcU1HampNSmxNMWNaYUZrdmRfb3ZSZFFzUFhxUTIwNmZ5UXBKbE1oVWJOX1FqWGZEbVVabGl4UmVWNmpQQ03SAWtBVV95cUxNT2hoQVl5ZFVmZENVMnlQZDJNU0swY1E0MGF3c3o5TWQ5NVhfR2pITGFLcFotTzVSX05QT1RrYVppNS16MkVGMGdkbXEyQ0ZaNXFnN3pnQ0pmcE0yNVMyQlJ1a1RVUF9nQ1MzYw?oc=5",
@@ -5826,14 +6258,6 @@
 {
 "stage": "dedup",
 "reason": "similar_title",
-"title": "Should I Trade Dennis Schroder for Tyler Nickel? | Fantasy Basketball - FantasyPros",
-"source": "FantasyPros",
-"link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE16Z2stZkhMUWl0eG1sSVkySUstSHhzbzliSGxYQ3ByLTBPMzVYa1NDZ1ZtMm1lc2FTU0FJXzBHa1N3a0FpdzBvcG0xbEJubFRINm5SUW5JZ0RTaVJHRk12dzRQZTdKYzNLX2xobnhHcHkwYkgxRDQ5UDh3?oc=5",
-"pub": "12-02 17:13"
-},
-{
-"stage": "dedup",
-"reason": "similar_title",
 "title": "電池リサイクル市場は、2026年から2036年の予測期間において年平均成長率（CAGR）9.67%で推移し、2036年には835億5000万米ドルに達する見通しである。 (2026年12月2日掲載) - ライブドアニュース",
 "source": "ライブドアニュース",
 "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5vOWRjMGRJZWZmQUNYcTZaY1lzWWNXQy1TNlp4SkxjYVNkR0xZS29yTS1nTWpBUzdvV2ZBNGladDVDSWxWby1KaDRHdWVJV2R1Nm5tQTdOOUdNY2hsdDhPSkdn?oc=5",
@@ -5846,6 +6270,14 @@
 "source": "Reuters",
 "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOVmhsLU15U0tlcU1fNEJfeWhkaVNvNjVWQmltanEwNU1iU1VibjZEajVadlJqcXpwTE0tZnZwbllHLXdTZmFkNkxUVXAyUmhiUWZFUTM1OTZGbGxwbmZNUGdhRXFUTmVqYjJvN1dGMFI4VGtwSHRHaXQyZXVNX0dBSlhzcEwxRDB5eEI2YWdmYVV3Q2JpcHpMUkM5VXNBOE14VXpIWFlZT25qRmJRNl9RcWtOZjlacTQ?oc=5",
 "pub": "12-02 16:28"
+},
+{
+"stage": "dedup",
+"reason": "similar_title",
+"title": "Should I Trade Ben Sheppard for Tyler Nickel? | Fantasy Basketball - FantasyPros",
+"source": "FantasyPros",
+"link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1Zdi1yNnJSY2VHdTQwWVlLZEp4cXN2U1pRS2ZfajlQbVJDUmpha0ROcUxFMk9CWjlWVlJKWHZ1dXNyM2NQTjN0S0JLRUZlSnRIMHpBdDRHUDRWR0NETDUwa1lIMnZPX1ktbk1XRkd6QjlISUtYQ1E?oc=5",
+"pub": "12-02 16:14"
 },
 {
 "stage": "dedup",
@@ -5866,10 +6298,10 @@
 {
 "stage": "dedup",
 "reason": "similar_title",
-"title": "Should I Trade Ajay Mitchell for Tyler Nickel? | Fantasy Basketball - FantasyPros",
-"source": "FantasyPros",
-"link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1POEhVTVhHV2xwWmFhODQzUG1mR3NSVHYyMkdYeGdiVGlqV0hHRGQ5elF4N0hrSjJ0blRNMUpON3B5bjFUcXM3UzdPN0VoaUt4X3NQU3JqSm45dF9zdXo2aVFmdmRCU3RjaHUyRkxKdU5TUmtpOEkw?oc=5",
-"pub": "12-02 14:54"
+"title": "APNI Ungkap Persetujuan RKAB Nikel 2026 Capai 372 Juta Ton - Media Nikel Indonesia",
+"source": "Media Nikel Indonesia",
+"link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNWnItbTNqbDk5VHJTalVoMFQ5dU1GeUtHU2tqNEhKMEtuX2VvXzB4d21hM0o5NVowWUNFQ0JNUjEzSzIzUi1YSjdieXRISEkwOEs4SmxIblY4TXpZaS15bTF1Tkctb0FnM1pZWFZpSUhOb0xxb0pIUnNuVkl5cFpuZTRCZ3R3S0dVMzdjQmFtWUFLbkVK?oc=5",
+"pub": "12-02 15:00"
 },
 {
 "stage": "dedup",
@@ -5898,6 +6330,36 @@
 "score": 15,
 "pub": "12-03 10:57",
 "rep": "2030년까지 전기차 폐배터리 10만개···“제조사에 회수 책임 부여해야” - 경향신문"
+},
+{
+"stage": "score",
+"reason": "issue_dup",
+"title": "碳酸锂主力合约涨超4% - 东方财富",
+"source": "东方财富",
+"link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBaTk9MUW9KV2JJeDQ1SXhXSUFualdNQmxvdmk2eEppa3JZaUQ0d0lfUFU4ZEhaTkx4REdfZ2xkTkNEZklFTmpLeUZhU1E2bklqYzlIQzljcWdsYW1CQVhIeXJYRQ?oc=5",
+"score": 12,
+"pub": "12-03 11:02",
+"rep": "碳酸锂主力合约日内大涨5.00% - 东方财富"
+},
+{
+"stage": "score",
+"reason": "issue_dup",
+"title": "碳酸锂主力合约上涨4% - Sohu",
+"source": "Sohu",
+"link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPazF1d0hKaDFqV2ZlRnZXTkRobk0yZVB4bTliREQ2RWdoYkY1VUJ5MkJ0clFrYUpWbFZveUMxN2ZRT0VCbVZwb0RzdGRRT2E3S05QTXRQaGp1SDJaNko0WnRwTHZIcXVjYmQtSHBjN1N0d29UZnFLSDRyQVllZ3d4a1J2RUtsXzNn?oc=5",
+"score": 12,
+"pub": "12-03 11:02",
+"rep": "碳酸锂主力合约日内大涨5.00% - 东方财富"
+},
+{
+"stage": "score",
+"reason": "issue_dup",
+"title": "碳酸锂连续主力合约日内涨4%，现报89780.00元。 - 新浪网",
+"source": "新浪网",
+"link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE54cWstWU9tQUpIWTFXMDNZM2lwV1dCNWkzbTBkUmt1SEtKcHZ5bVZPaklzcmtSb3ZjNmZVU1pZbHZkZUdUWFQyRUttOA?oc=5",
+"score": 12,
+"pub": "12-03 10:58",
+"rep": "碳酸锂主力合约日内大涨5.00% - 东方财富"
 },
 {
 "stage": "score",
@@ -6019,15 +6481,6 @@
 {
 "stage": "score",
 "reason": "source_cap",
-"title": "APNI Ungkap Persetujuan RKAB Nikel 2026 Capai 372 Juta Ton - Media Nikel Indonesia",
-"source": "Media Nikel Indonesia",
-"link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNWnItbTNqbDk5VHJTalVoMFQ5dU1GeUtHU2tqNEhKMEtuX2VvXzB4d21hM0o5NVowWUNFQ0JNUjEzSzIzUi1YSjdieXRISEkwOEs4SmxIblY4TXpZaS15bTF1Tkctb0FnM1pZWFZpSUhOb0xxb0pIUnNuVkl5cFpuZTRCZ3R3S0dVMzdjQmFtWUFLbkVK?oc=5",
-"score": 19,
-"pub": "12-02 15:00"
-},
-{
-"stage": "score",
-"reason": "source_cap",
 "title": "APNI: Tata Kelola dan Pengawasan Jadi Kunci Pencegahan Korupsi Pertambangan - Media Nikel Indonesia",
 "source": "Media Nikel Indonesia",
 "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQbE51TzYta3VVOTRWRWlJQUowMDlHTnNPOUNRd2lHcGJBdWRhNFAtNThlOXNqUlVDaVRsOVJDQlBENExxNGdqTmtRRUtNemdGZ3lwdXFGTVNBWjFrMXNxSk9qVGozVTdqb0dhTHhZZ2Z1dGllUVBCaFU5YjR3MGkxcjZTQzBwbGExc0ktMkR2bk1MMUV6R1I2Wk41UVJZT0FyRWpkUlBKVUJOZw?oc=5",
@@ -6041,7 +6494,7 @@
 "source": "SMM Metal",
 "link": "https://news.metal.com/en/newscontent/T72TZXDP2GBKY2EYOHYKFGTGGCGGC4KGU65UU4Y-smm-lithium-flash-lithium-africas-1416-km2-springbok-mining-right-application-accepted-in-south-africa",
 "score": 10,
-"pub": "12-03 11:45"
+"pub": "12-03 11:52"
 },
 {
 "stage": "score",
@@ -6172,6 +6625,15 @@
 {
 "stage": "score",
 "reason": "body_target",
+"title": "金属普跌 碳酸锂、沪铜沪锡、多晶硅涨幅居前 钯、铂、沪银暴力拉升【SMM午评】 - 上海有色金属网",
+"source": "上海有色金属网",
+"link": "https://news.google.com/rss/articles/CBMickFVX3lxTE92cUhIa21rVUsyWHdnUmIxazVLRE8zZnRhb2xZQ1NMYU83akJtdzVtVUpoUGpxUVBCM0tqUTJrZm5LV1h0VjJWOUN0QXdFYVplcnBlNmo0dHhTRHFzS3FwbHlXV284bFNIMDRCbTJzTk5Qdw?oc=5",
+"score": 12,
+"pub": "12-03 12:58"
+},
+{
+"stage": "score",
+"reason": "body_target",
 "title": "Indonesia projects 2027 nickel ore output at 225-250 million tons to curb oversupply - Yieh Corp.",
 "source": "Yieh Corp.",
 "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNcktSdll5d25aUHRqbFRvWVVmMXJ6Z3VUSUN1WEtfUGlKaS1LeFBVa3ozam8xMm1DcDRSdkttVU9YRzJ4Q1NtbXdKRkw5U1RWSGtqdGY3WHhQN0VUY3JUOGZuYkw1c2R4MW05bHctM3dVdlJRVzR2LXRWNWxpQ0lHU1ZTUWR3RU1RaHJ2bEI4RmJWdVMxdFBycUd4NzJXcEljNHNyQ1ctRjk4cVQzN3JPSlpzdWlXb1U?oc=5",
@@ -6216,6 +6678,33 @@
 },
 {
 "stage": "score",
+"reason": "body_target",
+"title": "碳酸锂主力合约日内大涨5.00% - 东方财富",
+"source": "东方财富",
+"link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBNTUtFVEVKLW15dGdOZ2FXaG15VVNvd0xmRldNUVJfUi1HWWhHYWhjNThyVFBwNEQ4cHNKWHpXTFYtNUNXMmlzd3ZMdE00bnpDUjFiLXlFUUEwSldJUnVDVi1RRQ?oc=5",
+"score": 12,
+"pub": "12-03 12:27"
+},
+{
+"stage": "score",
+"reason": "body_target",
+"title": "碳酸锂主力合约大涨超4%，锂矿股全线走强，雅化集团涨超7% - Sohu",
+"source": "Sohu",
+"link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNOUZGNGNsbUZuOFYyRW8yZlhzYmZIaW5yZlFNakxYSTdqLVptZWVYVGRteWpBYjhrR0pTUFJ1UGxlZW8tM0xNZFpRTjl2VWdNNHo1OVFyWmVEeHI4bnYxeE1oU0tMVWpJb0pyZnVTZS1IVkVaWExVZW1PMmVvQ3poek1pTXJSYkdUU2Z5VA?oc=5",
+"score": 12,
+"pub": "12-03 12:21"
+},
+{
+"stage": "score",
+"reason": "body_target",
+"title": "碳酸锂期货主力合约日内涨幅达4% 报89780元/吨 - 东方财富",
+"source": "东方财富",
+"link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE0tWVktRnpNMTNDdGhwSndfT29uX08xSVdXYjJid21GbHBkbW0xS21aZXcyZjRTQWxka2dhTTdneUFIT1ljQnNocVotQlMzVXE4WFY4dlhtMWFEeGlMcUJUVGJMalBFdw?oc=5",
+"score": 12,
+"pub": "12-03 12:12"
+},
+{
+"stage": "score",
 "reason": "below_min",
 "title": "Litio, cobre y proveedores: los beneficios compartidos de la alianza minera entre la Unión Europea y la Argentina - Panorama Minero",
 "source": "Panorama Minero",
@@ -6231,6 +6720,15 @@
 "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQUEdRTGlSUG5jSWxUbExHWWctanlURUJsRjd6NGJEcHhGSjNOQjVrMEVQOER5ZDVDLUxjRXpadU5jczZZYXFrT0w1T09JOXdmdnRyTXVIajNIS2pIUWxpWUdCY1k3N08xSXpzYjdhQnBlTWZUQzNVbU85ODBwUE51V0F0XzU0LWRUamVRc3JVRnBFQ0ZiSE84elJxdHNHWndwTjljdnpPSGZXakRNeVM5Y0lqMmQyaEU?oc=5",
 "score": 0,
 "pub": "12-03 12:01"
+},
+{
+"stage": "score",
+"reason": "below_min",
+"title": "Sigma Lithium Repays US$100 Million Senior Debt, Reaffirms Mining Rights - The Globe and Mail",
+"source": "The Globe and Mail",
+"link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxPbDNqS1lFOWxCQzA0b25TaTlSM2JqVmd0Nmtuc3FpTjBPdDFqYWFDSldSXzJySVJYQlVFai1RZHVwSG5Uc3BTSmR2MUNBd1FhWFhpX01JS1psRnU5b1RkajBYSEREXzd4eTZXbzNIY0tsWHdoNFZLMHU1WFotcndNZmxHZUkzRW1keV9HOXc4eW1DbTRhQllUbWlQVUxRRnF6RFdwTXRnT3BSUHUyMURkQi1XaC1QZERocXZmQXh3V180YlFzcWdTaUtFMWNOVk1SLXMyUWhrOHlnYU43bDJQNm5NMG43ZjN0R2J4TUR3?oc=5",
+"score": 4,
+"pub": "12-03 11:57"
 },
 {
 "stage": "score",
@@ -6352,11 +6850,47 @@
 {
 "stage": "score",
 "reason": "over_target",
+"title": "碳酸锂主力合约涨超4% - 东方财富",
+"source": "东方财富",
+"link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBaTk9MUW9KV2JJeDQ1SXhXSUFualdNQmxvdmk2eEppa3JZaUQ0d0lfUFU4ZEhaTkx4REdfZ2xkTkNEZklFTmpLeUZhU1E2bklqYzlIQzljcWdsYW1CQVhIeXJYRQ?oc=5",
+"score": 12,
+"pub": "12-03 11:02"
+},
+{
+"stage": "score",
+"reason": "over_target",
+"title": "碳酸锂主力合约上涨4% - Sohu",
+"source": "Sohu",
+"link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPazF1d0hKaDFqV2ZlRnZXTkRobk0yZVB4bTliREQ2RWdoYkY1VUJ5MkJ0clFrYUpWbFZveUMxN2ZRT0VCbVZwb0RzdGRRT2E3S05QTXRQaGp1SDJaNko0WnRwTHZIcXVjYmQtSHBjN1N0d29UZnFLSDRyQVllZ3d4a1J2RUtsXzNn?oc=5",
+"score": 12,
+"pub": "12-03 11:02"
+},
+{
+"stage": "score",
+"reason": "over_target",
+"title": "碳酸锂连续主力合约日内涨4%，现报89780.00元。 - 新浪网",
+"source": "新浪网",
+"link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE54cWstWU9tQUpIWTFXMDNZM2lwV1dCNWkzbTBkUmt1SEtKcHZ5bVZPaklzcmtSb3ZjNmZVU1pZbHZkZUdUWFQyRUttOA?oc=5",
+"score": 12,
+"pub": "12-03 10:58"
+},
+{
+"stage": "score",
+"reason": "over_target",
 "title": "2030년 전기차 폐배터리 10만개 쏟아진다...회수 대책은 ‘공백’ - 한겨레",
 "source": "한겨레",
 "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFA0cTg0TDF0NlAwcXB2TlNWSE9QczhZMzQtRjlTellaM2w5bFpMcE5wVjZ4aTV3Z29xSTU3cnA3aGtKRTJDSXRYTWx5dTZueGxPeWJUOVg1b0RvNW1MRFhiZWJ1aw?oc=5",
 "score": 15,
 "pub": "12-03 10:57"
+},
+{
+"stage": "score",
+"reason": "below_min",
+"title": "Standard Lithium Ltd. (SLI) stock price, news, quote and history - Yahoo Finance Australia",
+"source": "Yahoo Finance Australia",
+"link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5YQm53SzZOUW1RSE5tR1IyNnR0SUsxOXRjV0U0Zi10NzhQV3pwbXgwTGNPbmhJNTV0Rzl1RXlLU3ZHUmRmRFI4Q2RKSWtXNHA0?oc=5",
+"score": 4,
+"pub": "12-03 10:55"
 },
 {
 "stage": "score",
@@ -6370,11 +6904,29 @@
 {
 "stage": "score",
 "reason": "below_min",
+"title": "글로벌 전기차 성장 둔화 속 현대차그룹 약진…현대모비스·배터리주 기회 넓히나 - 핀포인트뉴스",
+"source": "핀포인트뉴스",
+"link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5kemN4UHZCX21teXRYRnRDU3g1UVVLZmdNSHIza3pxYXExZHNrUC1BVFpBdV9IRU5XRkowOElYaWxGWExVSFRZOEpna1pSWUREYjUwUFVsX2k4NEk3QlUwaXhtR051SlQ2QXF3YWFXVWhodGPSAXdBVV95cUxOV2xtaV9MdlBqT0JNUXlOaGhoMlJEcW1qMFZhY3g2cXQ3QXloa255UnA3ampxX0JST0EtNGFrTS1neEVQU0xUd2RVRmVjcjhPTmxjRlRDWUlKSUh6ekM3eTNzS1ZIeHROVFI3ZU5ZY1hRbkdfVlNHaw?oc=5",
+"score": 0,
+"pub": "12-03 10:42"
+},
+{
+"stage": "score",
+"reason": "below_min",
 "title": "[소금의 경제학㊦ ]\"리튬값 폭등 대비할 보험\"…K-배터리가 '소듐'에 꽂힌 진짜 이유 - 포인트데일리",
 "source": "포인트데일리",
 "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1RdTctdXN0V3BUN0JodV9FWVJzRlRVN3B4RE1xUnMtRENVdklucmluSE9TSUZSS2M2WUpiRk5WMHA1anJMQmdfVUxiLXk5VEo1NG9GbXY2REhWTW92Sk9rT1pXamdOQ0x2d0lIYzBaaXY?oc=5",
 "score": 4,
 "pub": "12-03 10:42"
+},
+{
+"stage": "score",
+"reason": "below_min",
+"title": "대구 엘앤에프, 2억달러 해외 CB로 교환사채 차환 - 경북매일",
+"source": "경북매일",
+"link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5Sb1Bya0xMa3pFeDdrV0hwYVNCbWE0X2VRLTQ2VDYxWUN1Q0hzUnR6cGpkeTBTbHMxckdKOVIxb2FyRnM5NmUwd2dqRnF0RG11NXlJalJTdnl6dw?oc=5",
+"score": 4,
+"pub": "12-03 10:40"
 },
 {
 "stage": "score",
@@ -6392,6 +6944,15 @@
 "source": "AI경기방송",
 "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5GZDgxeWVON1hHcENLMzF4RzV6c2ItcmVJMGQ2c3pQLV9tNkpWSHJVUVFfeXdSWnNfQ0JwS2w5QXhQUDFaclZfVVZnLUgtNm5MTFE?oc=5",
 "score": 15,
+"pub": "12-03 10:33"
+},
+{
+"stage": "score",
+"reason": "below_min",
+"title": "中 배터리 공급과잉의 역설 … LG에너지솔루션 현지 공략 기회 열렸다 - 뉴데일리 경제",
+"source": "뉴데일리 경제",
+"link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQdEFNTWdNTXpoOS1CQWZZb29Pbm13Yl9BQmc2Q296UGVITW8wd2RNMm1NYlJta3AwZS1XM282SVFtTXlVQUFUUzJJa005Wml6UWhsWVlvRlVLMVdaZy1EVWprUzEzbFl5NU15amx3VXVnRkU3TXFBQ0l3b3pfVkxuSdIBgAFBVV95cUxQdEFNTWdNTXpoOS1CQWZZb29Pbm13Yl9BQmc2Q296UGVITW8wd2RNMm1NYlJta3AwZS1XM282SVFtTXlVQUFUUzJJa005Wml6UWhsWVlvRlVLMVdaZy1EVWprUzEzbFl5NU15amx3VXVnRkU3TXFBQ0l3b3pfVkxuSQ?oc=5",
+"score": 4,
 "pub": "12-03 10:33"
 },
 {
@@ -6429,6 +6990,15 @@
 "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNY2FfLVZXWVJNd0dZODZOUmRDYjRFb1ZUTDBkUUUwRnRPQXFpdlRycW5EOGR4eTNCTk1TMFQyU3dKQnE4cktrOUxZazRobGZTckE3Ni1yQzFjVnVVUVMtVTBjWlJPOTlPSFdLeFlDcmFqNFhDT21RSjc5Wk1WS2xNSHF6dGxScVd2M1VZT0ViZVExYW05S3Vzb2cwYzdVVU1kMW5WQnN6elRwandLWm5Vb0hOeEEzT3lHcF90eFRxdjBLZmI2MkpXaWMwal9nNmRpNm1fYVJ3?oc=5",
 "score": 6,
 "pub": "12-03 10:15"
+},
+{
+"stage": "score",
+"reason": "below_min",
+"title": "충북 앤비티에스, 무음극 리튬메탈 배터리 생산공장 구축 197억 투자 - 충청뉴스라인",
+"source": "충청뉴스라인",
+"link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9qcnhqN1hqdzUtYkZNbXI3bDk1VkE4d3AyQU1QSTVwN21VRFFNWTVleEp1ZnNVY1U3NFBOeFRKOVZfRDdjMGxMckpqTjlyUWRVWmx2RDgzcGlmRnBlVkpYdHhrSzEtdFMySWtnd2ZneHjSAXNBVV95cUxNc3VpN1diMHI3X2lXRVk0dGtQRm1XXy1HTUM3M0dPdzF5WE9PTU9Yb0NHbXdfS3o3WWw2TlREWkJOSHlIV2NBWnRGb0hvcnNFWm9EMGtUQWpVbk1WYXZJckpVM29CUlpxUzREMzUxN2tPbEpN?oc=5",
+"score": 4,
+"pub": "12-03 10:10"
 },
 {
 "stage": "score",
@@ -6558,6 +7128,24 @@
 },
 {
 "stage": "score",
+"reason": "below_min",
+"title": "코스피, 美 기술주 약세에도 5400선 회복...반도체·2차전지주 강세 - 핀포인트뉴스",
+"source": "핀포인트뉴스",
+"link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9mWU1HT0xTbkJGd3VheWl6ZjlWLUtwc3BNczU0YUJndzV0ZFV4RnVoMGl6Nlo4QkRWNmg3TjBmSHhhQ3dNWEhtWGkxbnNiamh3WVlIYU93UVRyREVBVHZvX3d5UWRLeVFISmhmMndHamlvMDTSAXdBVV95cUxORFdVMTJNVndIb1k0V04zOV95YU4wcHVYdXliYS1LcG5SaVVmQi13WFEzOEluSzVFbWpNVE5HMXFRLTN1UFJiRkRYRjJ2YldYdVp0aHNfUXkyRl9Bd2F6ZVg1d2pRelJjd3FvZmZsb1p3N3UzTm0zTQ?oc=5",
+"score": 0,
+"pub": "12-03 09:29"
+},
+{
+"stage": "score",
+"reason": "below_min",
+"title": "Battery Fire Sparks at Oklahoma City Recycling Facility - Wisevoter",
+"source": "Wisevoter",
+"link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNRHppX2xOYU90ZU9aOXZ4WFdrdVN0QnRaNEtwZ2hGYlplanROWG5SYWZzUzdYdy1BSkw1a2NNWmlYaTl0bnQzV2J3dUtGUUx3dG1kSGEzazlvMy1OX0FKNDdFbDBuR0VfaEoxWGRNN1BPay1EVnpkWE01d1o5YkxuMFNINWRKS1dXWW5MN2trZGVzMUNDTng2QkVzYmZTbnlxVHFuMEF0RQ?oc=5",
+"score": 6,
+"pub": "12-03 09:29"
+},
+{
+"stage": "score",
 "reason": "body_target",
 "title": "Metals show mixed performance; LME and SHFE tin lead the gains, SHFE tin rises for six consecutive sessions, LME copper, gold, and silver post the largest increases, SHFE nickel leads the decline [Overnight Market] - Shanghai Metals Market",
 "source": "SMM Metal",
@@ -6613,15 +7201,6 @@
 {
 "stage": "score",
 "reason": "below_min",
-"title": "앤비티에스, 무음극 리튬메탈 배터리 상용화 속도…청주 생산시설 구축 - 전자신문",
-"source": "전자신문",
-"link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFAyNkxoTlBhSEtpOGw4U2JuNW1BbFJQLW1CRnBzQVdDdFIyUHl3bHNBeW1xX1NrXzVfR21oLUlQamxuRktHMHdFSHRzTDFqZw?oc=5",
-"score": 4,
-"pub": "12-03 09:14"
-},
-{
-"stage": "score",
-"reason": "below_min",
 "title": "코스피 5365선 강보합 출발·코스닥 740선 돌파…이차전지 관련주 강세 - 국제뉴스",
 "source": "국제뉴스",
 "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9jYW1mcVl5Tk5KakZ4VmhuMDNER1llcjRHOW5Hd2tVSE9rSG8xSWh4YTdsN0RWdHRQNkxxdnZjbmVoWEFudU5qN1J3b3JUMDV1OFZYNnVVSE9YVHJwREMtaDJfeWlOTXZaNFFPUTB3?oc=5",
@@ -6645,6 +7224,15 @@
 "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9BQV95TmhtQml0TTg3czYyMEg4UXJVTFZua3FSYnQ5OVFQaU1ZSWE5SjFrWTE1VjBaQW9mTUlXNVJIOUU4YWEtMU9DcGI1eEpzM1dUb3NMV2lqSTJrM2tsM2VQWHR1bEtKSS1id0pjUFA?oc=5",
 "score": 8,
 "pub": "12-03 09:04"
+},
+{
+"stage": "score",
+"reason": "below_min",
+"title": "LG엔솔, 美 2조 투자 연기…中에는 신규 법인 설립 - KB Think",
+"source": "KB Think",
+"link": "https://news.google.com/rss/articles/CBMickFVX3lxTFBxX0JLOV9yLTEwNVljY21EUHZfdFhjeUJFUTVmV2hsdzA0dE5udDkyY0tUcTZXTlZSUmlYX2hUSkhWUElRVjVRR3RHbDE1LXhfWkkzTElvcDcwVDRhc1lYNG5nY3JfMno5NUNYM0d0OEs4UQ?oc=5",
+"score": 4,
+"pub": "12-03 09:02"
 },
 {
 "stage": "score",
@@ -6676,20 +7264,29 @@
 {
 "stage": "score",
 "reason": "below_min",
+"title": "삼성SDI, 미국서 LFP 배터리 탑재 'SBB 2.0' 첫 출하 - 머니투데이",
+"source": "머니투데이",
+"link": "https://news.google.com/rss/articles/CBMickFVX3lxTE45TUpUZXI4ZXNnWThLWW54TkgxcmxJRzM2ZjVTcmJNTmpYN0VkZEV3Y3pLdmgtcnBqV1V4ZUI2QjJkWjNTQnE5OUNlblBlZU1WVTRVNk92YXh2SVNWV19YVVZKbmZEcm9zcDkyTzgxbG5fQdIBckFVX3lxTE45TUpUZXI4ZXNnWThLWW54TkgxcmxJRzM2ZjVTcmJNTmpYN0VkZEV3Y3pLdmgtcnBqV1V4ZUI2QjJkWjNTQnE5OUNlblBlZU1WVTRVNk92YXh2SVNWV19YVVZKbmZEcm9zcDkyTzgxbG5fQQ?oc=5",
+"score": 8,
+"pub": "12-03 08:40"
+},
+{
+"stage": "score",
+"reason": "below_min",
+"title": "삼성전자·SK하이닉스 프리마켓서 동반 하락…배터리주는 상승세 - 직썰",
+"source": "직썰",
+"link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE14b05KeUR4dGxMSlp3eVI3ODgxZ3h4eUJMcFVqX3VKVGp3SVlyV3BVc2p0N05HUC1tLTRlNnh3TklaRXZYOUlNVEtaa1dwc1lDdDRZTFdfRmtWVFlRak1jRFp6a1d1c29ENDRVR9IBbEFVX3lxTE14b05KeUR4dGxMSlp3eVI3ODgxZ3h4eUJMcFVqX3VKVGp3SVlyV3BVc2p0N05HUC1tLTRlNnh3TklaRXZYOUlNVEtaa1dwc1lDdDRZTFdfRmtWVFlRak1jRFp6a1d1c29ENDRVRw?oc=5",
+"score": 0,
+"pub": "12-03 08:40"
+},
+{
+"stage": "score",
+"reason": "below_min",
 "title": "X-ray technique tracks nickel catalyst activation during water splitting - Interesting Engineering",
 "source": "Interesting Engineering",
 "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOTEhmbVJwell1VjZDYUQ2Z0FDVkdTZlRXZUZqS0JqYWl0WUJvSTZ5ZmhFVFpINU5mMVBMWHUxNWdfWXEyMFhBNHRNU2c2UU5LQ21rbUJtOTJScVZhcDAzUW1EOUEtRXF0UzJJUF9HQmFBdDZkS0lrU0xFRjk3R3E3X2JES2pWQlI0a0pLQ3V3YzgyNTdFbElvMno4NA?oc=5",
 "score": 4,
 "pub": "12-03 08:35"
-},
-{
-"stage": "score",
-"reason": "below_min",
-"title": "Innovación científica: El litio circular - El Submarino Jujuy",
-"source": "El Submarino Jujuy",
-"link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1JRjlsS2E4RWw5UFVXMWJNc1ViQ2JmX3E0cTlfc2sxdXJlVHQ4Rld0djk4SEhtLTBISkl4eWdFQ1ZRU1dLMEd3anFjaVl3UGg3WXI1c3N1aHFKQkZaUDdEbGJYaW5LTFVWQkZPSjBITGJoQnB1VzZzYXFKM0nSAYIBQVVfeXFMUGp3RlR5bXBvM1hCNy1jUUhCNkMzM2JGTUhhdVp2WTlvWlJiaWR6WXFLWUszWTdTUlJVak9nc0hNc2o0bG9Ud0hOU3lEa1ppX0o2Q2J1TjJmVnUtVjVnLWNpZVUtRVhvNk9XWC0yZUNUelppc1pRRXZ1dl8zaFZ1dGtaZw?oc=5",
-"score": 4,
-"pub": "12-03 08:30"
 },
 {
 "stage": "score",
@@ -6708,6 +7305,15 @@
 "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQS3Z4UGRpeExDTHZKSlRadS1mXzV6S3N6MnFURVhwYTFLRGFUYjlsNzRCSndpYklHbDAtZzJIVDNUSzMyNzN5Sl9wODdIUWJ3ZEdiWFpKd3YtY0IwUm5KeGNHNm1QQWpiMENwbGNuZTVJV3ZocnVId2xWMXBwRVJIWXRIVG5HNTdWWGxpVDJJVjNqd1prNjF1X0loVFcteU1xdzVUWmo0OW82T0V2LUkxdHFSOHVrX2tzN3VOMmNlb0RZb1BlVE5HcFJCRmMyaDlOVWdCQlZYc0xVVjQ?oc=5",
 "score": 4,
 "pub": "12-03 08:15"
+},
+{
+"stage": "score",
+"reason": "below_min",
+"title": "Early Warning Notice Regarding NOA Lithium Brines Inc. - Clean Elements Announces Decrease in Holdings of Common Shares And Exercise of Certain Warrants of NOA Lithium Brines - Yahoo Finance Singapore",
+"source": "Yahoo Finance Singapore",
+"link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNN0ZPZkFqcW90Vk1kVHMzN2U5MHBYWl92NEl0cDhNZ0xfOWFfUkJzLUV3ZFJ0NGNYSGJia1EzYUh2YzhqNjBJbGY5cTM3MHo0WFhzbUlYeGRmXzh4SHBPNFlnR2FBTkNEckxvMjB0d25LZF82N3ZUbDUwbXJhSXRWb0hJb3VOQnZEWVNv?oc=5",
+"score": 4,
+"pub": "12-03 08:14"
 },
 {
 "stage": "score",
@@ -6820,6 +7426,15 @@
 {
 "stage": "score",
 "reason": "below_min",
+"title": "Vinland Lithium Inc. (VLD) Raises $714K in Flow-Through Financing - TradingView",
+"source": "TradingView",
+"link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQNWxtZ1VnU2wzd0c0UWF5aDFMRkxSamVFZm1qZk9vdkM2T0VwU2sxb1VjMnplSW1IWUZvenFOQTVoMEVIZGdabm01ODI4Y2RFX2t2VGlGZ1hFM2lYY184bTk0SmRRZnJmQUxOV0s5V3NtekVFb1N0QUpfYWctWnlUNHlxMzYtQ09MUHR5WWVvVTJBWDFsOEdCRlMzS0F2Q21RdWR5T2hIR0hxcmZkZG5xd2tqVFg2V1ZXdXQwYzJFQUQ?oc=5",
+"score": 4,
+"pub": "12-03 06:30"
+},
+{
+"stage": "score",
+"reason": "below_min",
 "title": "Woodstock’s South Gate Centre seeks board members - London Free Press",
 "source": "London Free Press",
 "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOdHk5YzhMMWh6Q2hUUV9PQUhkR1hSUkx2NEJWSFVnNFRxNFB5UklfenRqTlZwQjVxMVVUV296dFF1aDRyYlNRNzU3U2Z0Q19XZHUtR3VBZFZCUkd0SHVfYkwtX1l0WkZYbHFiaXFfRHk0LXZ4YmRWWEllVU9abXhTNjEtaE5NQQ?oc=5",
@@ -6865,11 +7480,29 @@
 {
 "stage": "score",
 "reason": "below_min",
+"title": "토요타, 내년부터 전기 SUV ‘하이랜더 EV’에 첫 미국산 자체 배터리 탑재 - 글로벌이코노믹",
+"source": "글로벌이코노믹",
+"link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPTnJvVkhLS3JfMVdUd1FVQy1IS090Zl9CZzRuSVY1OVRkNzdGVWp1UEVoWFROcHp2SUxJdXZuSUJWbGF0ajk4cVpnVnVKNTNKTzNKUFloZ1V5cGV3MndvVW00a0ZubVdUNWJqeGR6YW5vSTdIV1RWQS1BeUhNMHBGWTRMOTFjcVgz?oc=5",
+"score": 0,
+"pub": "12-03 05:45"
+},
+{
+"stage": "score",
+"reason": "below_min",
 "title": "Lithium Tantalate Transmitter Supports 128 Gbps Fiber Transmission - Quantum Zeitgeist",
 "source": "Quantum Zeitgeist",
 "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9ZNjhWNmR6OTVYV2RKRFZ0R3ZhVUNZcDJzZE5TelpWeVVpVVk0SUNZMGEzNHZGNzJBUTNJZGZnaXBrNkhfVDBqY09USDJVUlBkbXYwQmlDanhwTWV4MTlvMTVHRVJCZlBQMXVHZGNlMjNLRFVTV011RFZHRWhjUQ?oc=5",
 "score": 4,
 "pub": "12-03 05:42"
+},
+{
+"stage": "score",
+"reason": "below_min",
+"title": "PHOTOS: CCH vs. St. Thomas Aquinas, Golden Puck high school hockey game - London Free Press",
+"source": "London Free Press",
+"link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNSWFHWGFsTXhjcVVlOUVfOGhkdWhQYThIUEFwWHNOajZrRzFCLThLZ3k2aGNhb3Rkb1FrcldSS2dtb0F1SWVkTDRvanhWZ2xWczliTW9mbjRTN2N1RHg0Y2t5T1M4YkNzZUdLRHFlNmRHZENqV2VDZFlKNzJMbTF2ZGhkRWp4STlyVzFCdlpzZTBza0VvSjNycWdELWE?oc=5",
+"score": 0,
+"pub": "12-03 05:33"
 },
 {
 "stage": "score",
@@ -6883,38 +7516,11 @@
 {
 "stage": "score",
 "reason": "below_min",
-"title": "La UE activa apoyo a litio y cobre argentinos, pero aún no define dónde llegará - Revista Digital Minera REDIMIN",
-"source": "Revista Digital Minera REDIMIN",
-"link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOYnF2ZXRoTVZabTB6Y2UydV9VN2hWV2FsM3dpV2o1VWdSUjJjbWFwUEVXdkxXS2l0TlNMVDMxX3JJNlhvc3VLWHRXT2lNX0hSN01tZl83T2ROMkltMVVkdG1zYVlSVDhMSzZaWkVFSzFNOGV3LWlKYS1kQjlCYnplUHJlUFBTQzdXcGFkRHVCUjNkZ0Vfck43d0JCeVpBUW53RmRv?oc=5",
-"score": 4,
-"pub": "12-03 05:09"
-},
-{
-"stage": "score",
-"reason": "below_min",
 "title": "Direct Lithium Extraction in Latam Enters a More Commercial Phase - Battery Technology",
 "source": "Battery Technology",
 "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOd2JNaEpoYUdxMmFCbkNvSmVVMDBKSnRBT0NVeExTX1d6YndzSWdLRmhkVU9Xdk1TZ0VoU3BWbmRHQm1lM01iem9Gc2dOSExZUlZWbXN3bWlOZWVka3kxdHEyNEVzOXNwRm9qVEh2QmxnLUUxc2Y1S25qRXB1Mm9HdTBYay1VT0RfWFhHMTNCNHByRm5OVkJJaVU4WlNIRm56VFg4RkkwQW5yLVh0SnRxdTROUGNobnRiZUNTb2Zn?oc=5",
 "score": 4,
 "pub": "12-03 05:02"
-},
-{
-"stage": "score",
-"reason": "below_min",
-"title": "Cold-Chain Material Handling: Equipment Challenges and the Role of Lithium Batteries - Forkliftaction",
-"source": "Forkliftaction",
-"link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPVVpzRHdsX2d2QkVIdmpsd00tQ1VqWnFPeGVvR2pIaDNaZEVGOTJWSXc4Ql96UE5VZnJxeG85QXEzVlJOTzEzWHBJeXZRQWhiUWpucG1iVEsySE42YTVvTHp2Y0NZTG1QbmtyVS1Zb3N2OHVrYTd4QTdwcTl4Tllqay1zNmRLdnZLUEpjeGZ5dzBvcFh5M2d5cUNaMnNoUlZCclBQT1hrSlN4Y1dfa1EzTm1UZDQ0X255VzRhdzlFVTJXdk9sVk5CeGs5WWw?oc=5",
-"score": 4,
-"pub": "12-03 04:58"
-},
-{
-"stage": "score",
-"reason": "below_min",
-"title": "전기차 ‘배터리 구독’땐 초기 구입비 40% 싸진다 - 동아일보",
-"source": "동아일보",
-"link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5uc1FVMFZTSGVxUnJldlpmckZUY2txc0tFb0lMazhWNlN4SDg1OXRSS1huczdCMnZzOENXZDlQc3RRRm5VY2VDMmM1RTU2WFlQMG1PcGdvdnV3NjVVQ0czaG42bXlTblpaN3RmVkZTcWZhZ1ZkQ0HSAWZBVV95cUxOX1hGeWtXTXUtQ1Bva1NnZU5CbWdOaHZENy1VYl9zMUhVWkQxempKZzRyYkIxc2hsRFlYUll2Vm1hY1ZWR3J3UzJjV0ZIeEhEY2FpdHYtQmZYa2hjeHNIOURHSGVUX1E?oc=5",
-"score": 0,
-"pub": "12-03 04:30"
 },
 {
 "stage": "score",
@@ -6964,20 +7570,11 @@
 {
 "stage": "score",
 "reason": "below_min",
-"title": "BOOM del LITIO: cómo CRECIÓ el EMPLEO en el norte argentino - Flipr.news",
-"source": "Flipr.news",
-"link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNUlU5ZUIyS0JKbXRfRnZ3RzZLNEJDVjNkMnExbmRsMExCenZyNUFYQTZ2a1VYNzFFNEpxenV2NkhjZU9DTlRpNG92YjJZU1JCbDBmUkp4alU2Mm0tQ0ljRDlxSW42VTVRZ2xKSVpiWGlydFhzbF9jSTg5QjRfdHlpeDFseEswRmdacnlLSGdjZmdBb0tWZTFwYVUtZkhabGxCT3pjS0Z0VFdPY2xXR0E?oc=5",
+"title": "Cobalt AI Publishes The Judgment Gap: Why Physical Security Needs Fewer Alerts and Better Calls - The Journal News | lohud.com",
+"source": "The Journal News | lohud.com",
+"link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQX2Zhakh5djJWbkZ1Uk93MXBVN0lkZFZDdU9vNlZmM3l5NUJRcXl4bEJibVM0aWlDeXBaSkhRVDhGQUVVTU5tUGxtN1Z4bFhWRnR4emhoN2NUNjRld3dEVzJzVEVVQzRPS3phbzFXSjNVTWlmeHJ5ai1EWHZjNEM0cEF2dHdmcnFydkJ5dnNMYmZQWnZ1MTVQNUFRSFVtUFZSUGtTdDZfMTNPRnpkZkt4UjB1bFQ2YkRYeUJIMlh3SGVIdWtUdkRfUi1xckdZbjV5U29sOFhDVTE0NEFX?oc=5",
 "score": 4,
-"pub": "12-03 03:35"
-},
-{
-"stage": "score",
-"reason": "below_min",
-"title": "Cobalt AI Publishes The Judgment Gap: Why Physical Security Needs Fewer Alerts and Better Calls - Bergen Record",
-"source": "Bergen Record",
-"link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPTlFPdEZXRVA5SGsxR1RZWVhVMUw5TWVpdW9SeDVXY2lmanVNQ1hhT2ptQm9WQmcxbGxqYjUzT1JNdmNtQkM4Qzh6bXU2ZTZKUk5OU3NiaWN6ZVZveVFVTUNVMm1iRlA2dzNpaEhDT3ZGSWxKZUtKOGdYRXlmYkIyLTc5Nm5NWG81ZVhDSTN3NUZpUTBKcTZ2UDMta21vLTctc1pBQkUtNVdmN0JLNlUwTUNxTkc1ZDI4VjFvWU94YTdocGp6YS1jV09JTUhFWV9WM3RoVGQxZnZrSnJoRG5rZU1ValQ?oc=5",
-"score": 4,
-"pub": "12-03 03:35"
+"pub": "12-03 03:26"
 },
 {
 "stage": "score",
@@ -7005,6 +7602,15 @@
 "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5UbGJ6SUpXTkVISmVEenNMSUtMOWpDd3JPZ1lkTllEYlpkcGI0S1kwMXNsd3czamVoZ0FSUktmaWh0dEZYOWdpLXY0Ql9HSy1URlBTVi1YMFpnMU5lYmlSOWcwdmlZZkZINjBEX0l2UDdPdHliNFk4YWtXeFQtYzQ?oc=5",
 "score": 0,
 "pub": "12-03 03:14"
+},
+{
+"stage": "score",
+"reason": "below_min",
+"title": "LionVolt raises €31m for battery scale-up - www.bestmag.co.uk",
+"source": "www.bestmag.co.uk",
+"link": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBpclVmQnJXalhjamFCQWFEY1dOZDdnSGZhRzFTNHhORWhvb2dIYko2cEI2Nm1SVDJ6OWtLa29qbFl1MUU4UFU5eUxQVEhhOXpaa2FGZmk4MFFwQVptS3J2RGVyTERnenZydFNBQVZDUFNHMndmcVhv?oc=5",
+"score": 0,
+"pub": "12-03 03:01"
 },
 {
 "stage": "score",
@@ -7071,30 +7677,12 @@
 },
 {
 "stage": "score",
-"reason": "below_min",
-"title": "Lead market watches battery demand and recycling flows as LME prices stabilise - kalkine.ca",
-"source": "kalkine.ca",
-"link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPMTcxcktCQUNXSURvM2VRMjZqSVhhMFE2QnAtMmF1WmswYXBka1pEd212dkRMQUo2SFl4QmVRalJVaFlaTWcwbXdSQnlwMzlFRGlOaEd4OU9NYkcycU5pQURmeDJpRU9rV09aamhoZUpDdUxNYkpnUzNWS3p5RGJqakxyYl9oY1IxeXNUX0J3YW1CZkxNUzVyVTJUVWFKcDlwS0djZ2dwTEtuQWZqam9ZUnRvRWMtUQ?oc=5",
-"score": 6,
-"pub": "12-03 02:09"
-},
-{
-"stage": "score",
 "reason": "body_target",
 "title": "Lithium Ark hits 99.9% purity in lithium carbonate test - Canadian Mining Journal",
 "source": "Canadian Mining Journal",
 "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQVTZ0NXpHN2dSYVkzTm9lLWdTRXFhVUQ3bVBFV0hHN25pdzBCY1ZIRE5HNUZySk42ZDFtTUo1czBwRlRsOU5EcEZ4dExiTlFHbU82MTV3YXE4TkxtNFFuYnhFOEYwZFVPYjZPS2lyckFiUE4tZE9oSlBESS1GcGtSenpfU0NxSzdNYlNmWnVsZlFDcnBRR0JfV0lpNUNGblk?oc=5",
 "score": 12,
 "pub": "12-03 02:05"
-},
-{
-"stage": "score",
-"reason": "below_min",
-"title": "Sigma Lithium Repays $100M Debt, Secures Mining Rights Ahead of Expansion - ChemAnalyst",
-"source": "ChemAnalyst",
-"link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPcDhkNWNtSG5iYWZiblNVbVJKNnRtaDlKVTBBZnVDZkxuVm8xSkEyT0c3V2NQZk5HVjNYNzFGOTV6WUxpRkViS2JaZWZ4M2ZYandKVGNRLVhKcGE3MzM0VFU0VmU4dXRoZENkbThqVG92a2U4Sk91c3E0Q1ZBeW80bkRwVGpBLWlsY1hwc3NUWGhBR1k5SVlSNTF1LXFZR1lFRVJ4amc4NHY5Q1c5aTdYcQ?oc=5",
-"score": 4,
-"pub": "12-03 02:03"
 },
 {
 "stage": "score",
@@ -7113,6 +7701,15 @@
 "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQTnNwelVtbmd4T2ZHY29MMnJxd3pqTDRRWHNETWQ0THpGNmU2cks2OEpfOUhKRjRIZTNDR0s4QU5pTW9JS3FLWjVhRUstOWNSV0VkU2RUdXpIU0tJampOOV9tWEcxcVFjUHI4WUtHUjAwaGFWb2RKX1ZnYUNIZWFOdXFvXzNXU3J0VjhQTmRKVHBFTnBXVVJyMFZyZS1XRDcwX0FJYUV0c0xBenFXcUxpUEpSMklfdw?oc=5",
 "score": 4,
 "pub": "12-03 01:58"
+},
+{
+"stage": "score",
+"reason": "below_min",
+"title": "Should I Trade Alex Caruso for Tyler Nickel? | Fantasy Basketball - FantasyPros",
+"source": "FantasyPros",
+"link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE0tVnlBMUt2UHBoOUlmdXVzTW02cE1yNHpQMTIwTnVhWDhnTDU1d2t0UXA4dDVLamlNeUpJSUhBNWIzVzlnN2lPb1BQYjk1Qm1RdEFWY1ZicU9ET19ZM1Z4LTBCeG5mNjVUTjM1QlV6Unk5V0NT?oc=5",
+"score": 4,
+"pub": "12-03 01:56"
 },
 {
 "stage": "score",
@@ -7513,15 +8110,6 @@
 {
 "stage": "score",
 "reason": "below_min",
-"title": "Should I Trade Darius Garland for Tyler Nickel? | Fantasy Basketball - FantasyPros",
-"source": "FantasyPros",
-"link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBtTkE3UEd6MlVaN0hXd1E3T1BnQzloUF9OVk0wTDhZXzlUcktLXzhCTU5tY2t6NEM1MXpDalNYSjZtSlVXbDJJam1lamdMa2NZYmVpcVlLVUZQYS0wc2E5QVBUVVdXc0o0dFBhWEc1bGlvckVjbHBPTg?oc=5",
-"score": 4,
-"pub": "12-02 22:13"
-},
-{
-"stage": "score",
-"reason": "below_min",
 "title": "BYD soll Werk Hambach vor allem zur Hybrid-Produktion vorsehen",
 "source": "electrive",
 "link": "https://www.electrive.net/2026/12/02/byd-soll-werk-hambach-vor-allem-zur-hybrid-produktion-vorsehen/",
@@ -7584,6 +8172,15 @@
 },
 {
 "stage": "score",
+"reason": "body_target",
+"title": "Haryana LFP Battery Recycling Plant Targets Q4 FY27 Start - Urban Acres",
+"source": "Urban Acres",
+"link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE8wMlFQWjNLNnVVVFB3NTdabnE3QnNpUTZQbGN4cFNjLVRKXzJEWXdzMnBBTlNvQWtmcmppckJZLW1yQU9MYnBrQnZyai11cWZoOVljcGtwelVtME5yOE9BOG5oRXJ5bW0ta1U1VXdiVjVWc19QU1ZZUGZB?oc=5",
+"score": 27,
+"pub": "12-02 20:52"
+},
+{
+"stage": "score",
 "reason": "over_target",
 "title": "Geothermal Berpotensi Dukung Kebutuhan Energi Industri Pertambangan - Media Nikel Indonesia",
 "source": "Media Nikel Indonesia",
@@ -7617,6 +8214,24 @@
 "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPX3h3NXNGWVlCWjdjbjJaVTBkSEU4NmtFMDBlSDNNU0t6dFViXzZkS1RXYndRbUoyNWlXOUJEUXNPLTVzaVpXa1daUm1BeklRTFU1QmpodlVXUXJCenlzT19fWEg0amJNaHFQVlpiWE0xQ3R1Z0h2ZjJ3ZFZHS2tGR1dTRFN0SkJHQmc2TWlYX2ZXRkF5LTgzRjEyS1FpX01H?oc=5",
 "score": 11,
 "pub": "12-02 20:35"
+},
+{
+"stage": "score",
+"reason": "below_min",
+"title": "China Solar PV News Snippets: JA ESS Launches In-House Battery Passport Platform & More - TaiyangNews",
+"source": "TaiyangNews",
+"link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQODBiQ0RuZzc4Qkw2dkVTVy1PYU1nd1pOb1dSTWxiekZNTXhST2JELWp2WHA1cUgyTm1SdkE1aUhkQ3FzV0JILTE0OUtES2pwaG9vcmFkSjltdVltTEFBb0h1R2ZRaDlJSzJEYzd2cl9nNGpBWWJ1U3VtSGlJRkdzZmFLYw?oc=5",
+"score": -3,
+"pub": "12-02 20:34"
+},
+{
+"stage": "score",
+"reason": "below_min",
+"title": "Lithium X2 Mining Inc. (NILIF) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+"source": "Yahoo! Finance Canada",
+"link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBvZkpIZ1A0MWhOVkQtLWUzRFYxVE05c1p3SDJSVWtLRVJNOGdJalowVHJfbmpLWXh3ZUhKY3dvNW1WVGs5dnNUcVM0UVF0V1kzeDcw?oc=5",
+"score": 4,
+"pub": "12-02 20:33"
 },
 {
 "stage": "score",
@@ -7657,11 +8272,11 @@
 {
 "stage": "score",
 "reason": "below_min",
-"title": "영암군, 2027 배터리 관광사업 공모 최종 선정 - https://www.theleader.co.kr/",
-"source": "https://www.theleader.co.kr/",
-"link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9wWWJ3OXlUMk5Ub2JBSWYtV3plbm54RHBBM0hUWXlhTFg3S3lfTU13LTZuVV96Nl9VdnY3ZzJEZUxmNzRsTWcxb3BrMHdja1Vxa0JBOGFabmlud01Gbzc4emhCM3R2RmJiLXdMSFN3?oc=5",
+"title": "국산 전기차 살리기… 세제 혜택에 배터리 구독 - 세계일보",
+"source": "세계일보",
+"link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9jOXdBUk14SUo4d29RV1pLbFMyZUNOTDNWQlF1Y1RSSHJrdk1JSnVWMHlzdFpTZVpOVnlMRHdvVW5zWHZGSEtZY0lmYWlRUnBwQ2M5SnhuRWLSAVRBVV95cUxQNWczV1B6TWNKV3JQU2ZNdFVPemVHMGtSRWhNYzhrZ21LLXRLWGZFeFItVnJGclRnTGRpNEVNT3A5cEg1bHd4dTRpV1dDUk55S0hCWGM?oc=5",
 "score": 0,
-"pub": "12-02 20:08"
+"pub": "12-02 20:10"
 },
 {
 "stage": "score",
@@ -7671,6 +8286,24 @@
 "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOd25Ua0ZVYXdQTE1KY2lRcXZfQmJrWmdKN25uazhkYmZDU200dDludl9GcjVvWXlXbVBqU2J5c0laQW5ZTWc0c19tMVQ1MWcwWWFVMU44bHR2X0tteGRiZi0wUTFVbk1pVEhPY3Q3dmVvQVplRHpWVFVIZEdwOXdYOE5PUjFwQzVMNHNHWlVDWnprM2dLaXRXT1VjMA?oc=5",
 "score": 18,
 "pub": "12-02 20:03"
+},
+{
+"stage": "score",
+"reason": "body_target",
+"title": "从冲破20万到重回过剩，碳酸锂成本防线还能守得住吗？ | 金十期货热图-市场参考 - 金十数据",
+"source": "金十数据",
+"link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5CNWNUcVNWS0t6Z2lIUWxvbzdleDZ2dV9BUTJiLTBuSGMwZDlzSEZ2cS1PLU0yOUt6Ulh5S0lld2Jxd1AxVXE5SEhxSFlPZjg?oc=5",
+"score": 12,
+"pub": "12-02 20:02"
+},
+{
+"stage": "score",
+"reason": "below_min",
+"title": "Crews battle 2-alarm building fire with lithium-ion batteries inside - FOX40",
+"source": "FOX40",
+"link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNYWRXWTl3UHExaHZnWXZJaF9SZTRsTHJYcjNoN0hSZFQ4djRVNHZ6ZklVWjZNWFZFYTFBU2QzRjVwcWxwZkY5amVhdklSOS1SOG1aZC1venpLYTJKTk4tSlg4UUdCZFNYbG41TEVkdjJsXzFfZ3E4MTFzR2dMZzRKXzg2SjF5WjNHYlRkNXU5QUY4SUVoMVozZWZWTlRENmdRQ1E5Wg?oc=5",
+"score": 4,
+"pub": "12-02 20:01"
 },
 {
 "stage": "score",
@@ -7688,6 +8321,15 @@
 "source": "Fastmarkets",
 "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNeXNrR1Q3dER6b2dmaHpDM0hyRGlLc0I2VTlwZmp1VVBaTGhLdHBGMjRYMVhzMVRxVHNSZ3B1OTBoemRjbkx4MW5STUYzYTM1b3dINGFjNkM5bUprSHJkOWJhbC04d1BrTVNtcFBVSmxVSmMybHc4QTZOdWZfaGF1aWxMVlloWVMyTko0RFNldTJSSGxEX0pQTklmRU0yWGZXYlJFa3FHMjFQd19aQWJOVGhRYmxZeG4wd0R0eVN4Y2ZIS3J5MmdtUVY4M1lyeHFlVS1PazJsZjFKRzdKQjRiQTRzdlJhOEtOSlVoZg?oc=5",
 "score": 4,
+"pub": "12-02 19:30"
+},
+{
+"stage": "score",
+"reason": "body_target",
+"title": "Microcap Stock in the E-Waste, Lithium-Ion Battery and Critical Minerals Recycling Business to Add to Your Watchlist - Trade Brains",
+"source": "Trade Brains",
+"link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxOTnpHTWxQcDgzUjc1aXo5ZHRGb1dtNUlDWU9URzRRa0p1Sm5JdkpBYzE3MTFacUw2S2lqTkV3TlRiYnFLR3dHS3FQVmVKa3BVTE9fb0JoZE1Pbk4yV1E2OXJPRHI3Nm1YUzA2bURsVVJNaHhMeTBSSUpWN3p6UG84T1ZpMDdMVlZobXFCSTRZaEd1N3h3V1dYY2FvenBocF8wbUlXX3FqTFBSaW9SRUJFTnhSLUx1YXN0eC1RQnYxMWlnaVhKdTM4RU1kUEtDdDF2NWRqQ2M5YThYZEM0Q20zRGFFZTRGcXVxcDdZ?oc=5",
+"score": 17,
 "pub": "12-02 19:30"
 },
 {
@@ -7760,15 +8402,6 @@
 "source": "PressReader",
 "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQbkFQSXg5N2swU2V3cTBtN1J3UzlWTlktRVRPWUoxVlRXSndRX2pZY1hzNE45cmNXZlY1LXJ0Nk9QdnJVZVRYT0tCNktoaEtmbldGMnF3c0NYblZtSGhZbUJlREl6bFdjMDlDTlQtODR3TXJSbEMtUjFveDBxM3lLTjN4cEhqeElG?oc=5",
 "score": 0,
-"pub": "12-02 18:46"
-},
-{
-"stage": "score",
-"reason": "below_min",
-"title": "LionVolt raises €31 million to scale up lithium-metal battery production - Evertiq",
-"source": "Evertiq",
-"link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNYmpCRVk2TngzbFZGaHhIaGUyNm9FWjh5Y3YzbmNWS1R4VlRvRU4wdFBqQXNxQ19ucnB6dVg5MlVTM1ZJb2lJamp5bWRSLW93OEpCQURvQXBYajJ0eEl3TTVZUHA0U3ZueE1TQms2emtjbTVWbEdocGszWUpfU0FmNUZ1Wk1qMUdOb2l0VWVPeDhQME1NTEhpdEN4OEtNZzEtRFlWenhjUDhWdVk?oc=5",
-"score": 4,
 "pub": "12-02 18:46"
 },
 {
@@ -7926,15 +8559,6 @@
 },
 {
 "stage": "score",
-"reason": "below_min",
-"title": "정부 \"2030년 전기차 200만대\"…생산세액공제·배터리 리스 시범 - 투데이에너지",
-"source": "투데이에너지",
-"link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE4ySUtHeGhKbjVTaW1EaGxPTW9KTkZ5UGo4TGg0ZkEzSVBmODRUbU95cmFYSDJDNXhTX2hyVEF6NklMUFRfUVNFRV9EQ2FRaXA5YjhpaFhZdEUtMi02eHRmc1NkQUdGSTROQVluelhB?oc=5",
-"score": 0,
-"pub": "12-02 17:39"
-},
-{
-"stage": "score",
 "reason": "over_target",
 "title": "Surplus Nikel Olahan Masih Membayangi Pasar Global - Media Nikel Indonesia",
 "source": "Media Nikel Indonesia",
@@ -7950,15 +8574,6 @@
 "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPQ3pUY2xCZEUxWEVTTXFHSlVMc1BWZHgwVjRFWnB5ZnN4TkoydkZmcE14dWstamR5NVpVekg3eGxQYlIzNHpmRTdIVVZXVEo2ZVZkU08zcHZUcUE1b3MzZFMyNTYzNHBjd3ZiRTRjZ0FHWUtWYU9FckNyLXJoaFQzV1BhLUo0c3hyOTgzNEhhRnowRWw1SEU3QWRBSHNpRHl0WUVB?oc=5",
 "score": 11,
 "pub": "12-02 17:29"
-},
-{
-"stage": "score",
-"reason": "below_min",
-"title": "Lionvolt raises €31M to commercialize 3D lithium-metal batteries - Bits&Chips",
-"source": "Bits&Chips",
-"link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQQzFnNm50Si1fOHlLNjk1bXVwVlZPeTc5UmZmcVAxWTdBWWtjaWZTanpxbEI4cldsM2p5OUhLZ2VuZ0p3V3R1YWFpN1lUbldCMHk1cnhWNmtqZmxTX3VQS29FRDRPUExyaHNtd2VXTEVHcUVnRHBvd1NNeFRvNjlHRC1XM1RmSHo3LWZMQjV6Z0RoWExydjZWZXE5NTE?oc=5",
-"score": 4,
-"pub": "12-02 17:22"
 },
 {
 "stage": "score",
@@ -7989,15 +8604,6 @@
 },
 {
 "stage": "score",
-"reason": "below_min",
-"title": "전기차 값 40% 뚝 ‘배터리 구독’…내년 1월 2천대 실증 - 파인드비",
-"source": "파인드비",
-"link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5GOHRmT2N5eUJ1ODdJckxiZDNqVDBtYnlXdDlRZmFoQUlPMmtmSG01NnNLSnRiNExkVGUwQUVFbVMzZXJQMEhuczFONEVtUmVURkViWUVwYjBjdERScnhHaW9zb21GcG1DbnfSAWpBVV95cUxORjh0Zk9jeXlCdTg3SXJMYmQzalQwbWJ5V3Q5UWZhaEFJTzJrZkhtNTZzS0p0YjRMZFRlMEFFRW1TM2VyUDBIbnMxTjRFbVJlVEZFYllFcGIwY3REUnJ4R2lvc29tRnBtQ253?oc=5",
-"score": 0,
-"pub": "12-02 17:01"
-},
-{
-"stage": "score",
 "reason": "over_target",
 "title": "APNI: Kuota Nikel 2027 Harus Berbasis Neraca, Saatnya Mengejar Nilai, Bukan Volume - Media Nikel Indonesia",
 "source": "Media Nikel Indonesia",
@@ -8019,7 +8625,7 @@
 "reason": "below_min",
 "title": "APNI Ingatkan Dampak Pembatasan Produksi Nikel terhadap Penambang Lokal - kontan.co.id",
 "source": "kontan.co.id",
-"link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNQmpNNlFHbmtWMEZPeEdhU0U1MVVwQVlxVzNKVmJLcExnTTA5TVdUM0c4RzB2X2ZiN3FucGowbTVyelVWLW5CcUtNblpZQ0l4eF9MOGQ2RTc2MVRjUVI0OFh2Y2xEa0VYM19rSV9CZFJUT3A4VzlZMDUtMW1uX2NrenZXYXR4dGxtelBfQmNHeDdYZHZXN0lkeVVlM21nRU5oYnctTlNjTnZ2TTZLYS14X2liR0JzXzBFajZJWXllTW9LRFBS0gGjAUFVX3lxTE1KMy1PRnR4cDlvNjNHbi15cGpvenR3UHJJOFZUbGpTaXUza0VSTlJTZlRsd2cyU0lSa25UUEtTTnlQX0FzNUxsWXZvSUpOR2FMS3dlQnl6NFpFQlVtUE0xUzNVV0FneEh0VlBmSnpUOFFnWmtvTlEybk81Wm1fYUlBWmpUaWZEOXVEYm84XzBXUDZQRlpIdEV4REdBbC14SURJVDA?oc=5",
+"link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOZEM0OEdYNWJzN1V6S0RQeFhuanBSLU1iaU5DS2kxVl94WEFtYkJLQ0FPY3N4NHBtZHlDZTFkUzBnVEJJUTJtdUEwVGxwd3lneXlhbk9XUlFfWVExN3doOHROcF9LVFZMaE54NUFWQnBUd2RpYWxQcnc4eFJwUTdzX0hfWlVlbVNMQzZ1Y1FKX3l6cHlzeTBRZ0dtNTIyLVpIYVh6dnRIY1lpZ9IBowFBVV95cUxNSjMtT0Z0eHA5bzYzR24teXBqb3p0d1BySThWVGxqU2l1M2tFUk5SU2ZUbHdnMlNJUmtuVFBLU055UF9BczVMbFl2b0lKTkdhTEt3ZUJ5ejRaRUJVbVBNMVMzVVdBZ3hIdFZQZkp6VDhRZ1prb05RMm5PNVptX2FJQVpqVGlmRDl1RGJvOF8wV1A2UEZaSHRFeERHQWwteElESVQw?oc=5",
 "score": 4,
 "pub": "12-02 16:56"
 },
@@ -8031,6 +8637,24 @@
 "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9fcWJOZnFmcDVfbnlOOW5SNHFaLVRDWlhhYUJkWmZlSGFVMDNLYkNsNkJXWEFRUFpiR3Vjc0wxSzU5S2p6UmZKZmlEbVdRTWwzOW5wZ1hrek1VS3FWaFZHWXFjMHM1X1g5RzU4?oc=5",
 "score": 4,
 "pub": "12-02 16:41"
+},
+{
+"stage": "score",
+"reason": "body_target",
+"title": "416 Perusahaan Nikel Ajukan RKAB 2027, Total Permohonan Produksi Capai 750 Juta Ton - kontan.co.id",
+"source": "kontan.co.id",
+"link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPcFF3R1h5YW8xeTRKWGM5eGdkTGdUYzNiMDVicm1nZDhodEMtM0habzJ5Z19ZRTVyWWV6OTVxZUp1ODlEblJsRkU1VVI3MlBfdGFYVVljcTBQbXZ6dERTTzRVdThGLUlsZy1zVFJLSHltaG9QbTlaVUc2WXJrNHVTU1ljMDhOY0ljNzlIZVBjUEw1bkVWNlVSaF9tSlozQ0h0RUtOcHdrMTdGeWNTTkxZLWZoWmZGZU9i0gGyAUFVX3lxTE9xOXQzMDBtUFdBUEtIb0VJbmdlRzltMXlIUFdkYndrakhBTXByT2pLNlpVeGpTYzJQMWRhb0Fxa3RWOVF2eFBNMzI1V1k4RGVib0dVSzJWZWRiUEQwLWcwUnp4NDVIMEJhWDVpc3FTMjNiUHN2eWZpSkZFcUlvc0JhXzJkbDl2QVhodXZncmlEeWxhRzRlb0pnOHEyaXQ5V3NBQi03Zzd5OWxTTk9pYTNlUHc?oc=5",
+"score": 12,
+"pub": "12-02 16:38"
+},
+{
+"stage": "score",
+"reason": "below_min",
+"title": "‘배터리 리스제’ 2년 허용…내년부터 국산 전기차 40% 싸진다 - 헤럴드경제",
+"source": "헤럴드경제",
+"link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5MV2wxcFFveElBZEk1YUVHdGNDVnFNcUhqdUxjRnBKQmM5dFFoS0RGd3N0RXN6a0JrRHJhTTBhdkZFanFLSjY2SVAzaWZwUHI0b2VRS0NR?oc=5",
+"score": 0,
+"pub": "12-02 16:35"
 },
 {
 "stage": "score",
@@ -8089,6 +8713,15 @@
 {
 "stage": "score",
 "reason": "below_min",
+"title": "Andhika Dorong Kemandirian Baterai Nikel pada Produk Pindad - RRI.co.id",
+"source": "RRI.co.id",
+"link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQNEhxMmlIY1FocGpjYXlDdmNHaUZHYzBHQmREZGNXSUR6aERxQzJDWFNMR0Y3S0g4LVhzem5zYW9GU0JSblhsVG02WnZFRDN5aUh2NzVYSlJUSkQtc1I2WnVFc01YcjRQbDZSSmRhcnJTbm1hellCTG96dTZUZzVYdzVyN201ekdDME1kcWJLdDVfdXVJZ0w2eDhPSkJLamdqYnJvTw?oc=5",
+"score": 7,
+"pub": "12-02 15:56"
+},
+{
+"stage": "score",
+"reason": "below_min",
 "title": "글로벌 점유율 반토막 난 2차전지...증권가가 꼽은 반등 재료는 - 한국경제",
 "source": "한국경제",
 "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1YVVhKWllhUC1FU1psRVR4UVJSMFRoWUpLWHRiNzJQZ0VkTFgyRThLa1c0RndnMFliRm8xWVFGUmxSNHEtSm9IdFc2M3pqTmxzdDQwVk9vMlEzQQ?oc=5",
@@ -8103,6 +8736,15 @@
 "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBKMEJ4WURwUHo4Ym53NDVramE0d1AxTkFrbkZaOXdfMWZhbDQ5NVdya1BJYkxlcFk2akpqNEpiMEZ6SEdVcEZWN0xfV0c1LTlPX093QVM1eVRjNW16QmFXQ2dEYktja1pmaXBj?oc=5",
 "score": 8,
 "pub": "12-02 15:53"
+},
+{
+"stage": "score",
+"reason": "below_min",
+"title": "一份锂积蓄新能源产业发展势能 - 中国青年网",
+"source": "中国青年网",
+"link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9LUmpTWG5VZ1B2MkEyU2ZmYUhJWDJYTC00TS01UHd2TnZlQldlUmwtd0pLLVpNalZ3SUI3VGVuZEliSXRmUE10a3g0RDdfb3A1R2ZESERPSllUTUs1b1JtYTZEWmk?oc=5",
+"score": 4,
+"pub": "12-02 15:47"
 },
 {
 "stage": "score",
@@ -8130,15 +8772,6 @@
 "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNQkFtVGdHMXFabkEzb05PNEgxQlpxVmhBQU1RUlpFZjM2eEhfR181bDQ3aGo5bHdPeC1lWldNNk9VTzVpNXF6bnNxYU80WGFBc1Y0Tnl0UEJta0kteFZraE1CSlRNOUwteXQ4Qi1uT3pGRHEtRkUwanJ6UFRJMVFpNEJwUnI4Q1A3TERfNA?oc=5",
 "score": 4,
 "pub": "12-02 15:31"
-},
-{
-"stage": "score",
-"reason": "below_min",
-"title": "LG에너지솔루션, 2조원 규모 美 배터리 법인 출자 2년 연기 - 메디컬투데이",
-"source": "메디컬투데이",
-"link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5NQUp6SmRDR2J0ekZhalNPYjV4eDM3cGh3UWJoTUgxak9OdTZ3U3R1TnpBTnY5NHR3Q1NvY3BCdTJ0cFR3QXZUT1NiN1pDVXNJT1c5b1NTT1RibE5kSlRSZjRhX0t6bmsya21lOQ?oc=5",
-"score": 4,
-"pub": "12-02 15:28"
 },
 {
 "stage": "score",
@@ -8188,15 +8821,6 @@
 {
 "stage": "score",
 "reason": "over_target",
-"title": "APNI Ungkap Persetujuan RKAB Nikel 2026 Capai 372 Juta Ton - Media Nikel Indonesia",
-"source": "Media Nikel Indonesia",
-"link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNWnItbTNqbDk5VHJTalVoMFQ5dU1GeUtHU2tqNEhKMEtuX2VvXzB4d21hM0o5NVowWUNFQ0JNUjEzSzIzUi1YSjdieXRISEkwOEs4SmxIblY4TXpZaS15bTF1Tkctb0FnM1pZWFZpSUhOb0xxb0pIUnNuVkl5cFpuZTRCZ3R3S0dVMzdjQmFtWUFLbkVK?oc=5",
-"score": 19,
-"pub": "12-02 15:00"
-},
-{
-"stage": "score",
-"reason": "over_target",
 "title": "APNI: Tata Kelola dan Pengawasan Jadi Kunci Pencegahan Korupsi Pertambangan - Media Nikel Indonesia",
 "source": "Media Nikel Indonesia",
 "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQbE51TzYta3VVOTRWRWlJQUowMDlHTnNPOUNRd2lHcGJBdWRhNFAtNThlOXNqUlVDaVRsOVJDQlBENExxNGdqTmtRRUtNemdGZ3lwdXFGTVNBWjFrMXNxSk9qVGozVTdqb0dhTHhZZ2Z1dGllUVBCaFU5YjR3MGkxcjZTQzBwbGExc0ktMkR2bk1MMUV6R1I2Wk41UVJZT0FyRWpkUlBKVUJOZw?oc=5",
@@ -8220,15 +8844,6 @@
 "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE96TExyX29sOVYzUDc3eC1WQUdRT3ZSODRsbDNZTXJvcXBQaG52ZXRwVUh3eWdCXzZQaGVuS2NZS3oxYy1GU3k0dnZhVFJCUUIyZnZyRlNJaEQzaGZ6T01qNVVjSmo?oc=5",
 "score": 4,
 "pub": "12-02 14:31"
-},
-{
-"stage": "score",
-"reason": "below_min",
-"title": "욕창 위험, 배터리 없는 얇은 패치로 미리 살핀다 - 헬로티",
-"source": "헬로티",
-"link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1pSU5CZEJKendMYzRLdlBLT3ZqTnoyWGNaT0lHMWt1WGliZjYtak1ieGNlUXhYeGRPXy1DOGpmZk81Smpyc0hSMll3THRnYzBMQjY0SFFKbGpYcWxWclFF?oc=5",
-"score": 0,
-"pub": "12-02 14:18"
 },
 {
 "stage": "score",
@@ -8282,7 +8897,7 @@
 "source": "SMM Metal",
 "link": "https://news.metal.com/en/newscontent/ZIYKXGWFL7JQ2BULFA2FVXJGPNP66PY6NGZNTCY-smm-weekly-review-cobalt-salts-continue-to-rise-precursor-prices-rebound",
 "score": 15,
-"pub": "12-03 12:45"
+"pub": "12-03 12:52"
 },
 {
 "stage": "score",
@@ -8291,7 +8906,7 @@
 "source": "SMM Metal",
 "link": "https://news.metal.com/en/newscontent/A4XQ53JSE2HMQ4QFYD2T75MYZW44LEJTFBATY4A-smm-lithium-flash-core-lithium-restarts-finniss-on-leaner-plan-as-asx-developers-turn-to-low-cost-dso-routes",
 "score": 10,
-"pub": "12-03 11:45"
+"pub": "12-03 11:52"
 },
 {
 "stage": "score",
@@ -8300,7 +8915,7 @@
 "source": "SMM Metal",
 "link": "https://news.metal.com/en/newscontent/T72TZXDP2GBKY2EYOHYKFGTGGCGGC4KGU65UU4Y-smm-lithium-flash-lithium-africas-1416-km2-springbok-mining-right-application-accepted-in-south-africa",
 "score": 10,
-"pub": "12-03 11:45"
+"pub": "12-03 11:52"
 },
 {
 "stage": "score",
@@ -8309,7 +8924,7 @@
 "source": "SMM Metal",
 "link": "https://news.metal.com/en/newscontent/76FY53I2M6M4DGXS3Y5ZBZW5V4P6N4CWYNZ3GEI-benchmark-raises-minimum-cobalt-content-to-30-for-cif-asia-cobalt-hydroxide-assessment",
 "score": 18,
-"pub": "12-03 10:45"
+"pub": "12-03 10:52"
 },
 {
 "stage": "score",
@@ -8318,7 +8933,7 @@
 "source": "SMM Metal",
 "link": "https://news.metal.com/en/newscontent/JTU5AGMQKCMU4US6WJ6HR3Y7562UL5JQQCH5R5I-kensington-shareholders-approve-merger-with-us-nickel-cobalt-recycler-nth-cycle",
 "score": 32,
-"pub": "12-03 10:45"
+"pub": "12-03 10:52"
 },
 {
 "stage": "triage",
@@ -8327,10 +8942,10 @@
 "source": "SMM Metal",
 "link": "https://news.metal.com/en/newscontent/JTU5AGMQKCMU4US6WJ6HR3Y7562UL5JQQCH5R5I-kensington-shareholders-approve-merger-with-us-nickel-cobalt-recycler-nth-cycle",
 "score": 32,
-"pub": "12-03 10:45",
+"pub": "12-03 10:52",
 "tag": "투자 및 M&A",
 "chain": "재활용",
-"why": "미국 재활용 기업의 기업결합 및 M&A 확정으로 공급망 내 플레이어 변화에 직접 영향 미침 (점수 4점). 체인 단계는 재활용(7단계). 본문에 금액 등 세부 수치가 없으나 합병 승인이라는 명확한 실행 단계 이벤트임."
+"why": "재활용 기업의 M&A 및 자금 조달에 관한 구체적인 실행 단계 뉴스임."
 },
 {
 "stage": "triage",
@@ -8339,10 +8954,10 @@
 "source": "SMM Metal",
 "link": "https://news.metal.com/en/newscontent/76FY53I2M6M4DGXS3Y5ZBZW5V4P6N4CWYNZ3GEI-benchmark-raises-minimum-cobalt-content-to-30-for-cif-asia-cobalt-hydroxide-assessment",
 "score": 18,
-"pub": "12-03 10:45",
+"pub": "12-03 10:52",
 "tag": "원재료 및 시황",
 "chain": "제련·중간재",
-"why": "코발트 중간재 시황 및 가격 평가 기준 변경으로 원재료 시장에 의미 있는 동향 (점수 3점). 체인 단계는 제련·중간재(2단계)."
+"why": "코발트 중간재 시장의 가격 평가 기준 변경으로 시황 분석에 의미가 있음."
 },
 {
 "stage": "triage",
@@ -8354,7 +8969,7 @@
 "pub": "12-03 11:07",
 "tag": "정책 및 규제",
 "chain": "광물·채굴",
-"why": "주요 니켈 채굴국의 자원 정책 변화로 공급망 전반에 영향 (점수 4점). 체인 단계는 광물·채굴(1단계)."
+"why": "주요 원료 공급국의 핵심광물 지정 및 규제 제도 변화로 가치가 높음."
 },
 {
 "stage": "triage",
@@ -8366,7 +8981,7 @@
 "pub": "12-02 14:17",
 "tag": "원재료 및 시황",
 "chain": "사용후배터리·스크랩",
-"why": "스크랩 및 블랙매스 시장의 단기 시황과 가격 동향을 파악할 수 있는 정기 리포트 (점수 3점). 체인 단계는 사용후배터리·스크랩(6단계)."
+"why": "스크랩 및 블랙매스 시장의 일일 가격 및 거래 통계를 제공함."
 },
 {
 "stage": "triage",
@@ -8378,7 +8993,7 @@
 "pub": "12-03 20:54",
 "tag": "공급망 및 파트너십",
 "chain": "전기차·ESS 수요",
-"why": "셀·배터리 및 ESS 제조사의 대규모 현지 양산·출하 개시로 시장에 직결되는 주요 이벤트 (점수 5점). 체인 단계는 전기차·ESS 수요(5단계)."
+"why": "id=15와 같은 사건이며, 본문 수치가 명확한 한국어 원본 기사임."
 },
 {
 "stage": "triage",
@@ -8390,7 +9005,7 @@
 "pub": "12-03 20:15",
 "tag": "투자 및 M&A",
 "chain": "전구체·양극재·소재",
-"why": "소재 기업의 경영 전략 방향성으로 배경 정보 성격이 강함 (점수 2점). 체인 단계는 전구체·양극재·소재(3단계)."
+"why": "기업의 경영 전략 방향을 다룬 내용으로 신규 사실이나 구체적 수치보다는 맥락 위주임."
 },
 {
 "stage": "triage",
@@ -8402,19 +9017,31 @@
 "pub": "12-02 18:22",
 "tag": "기술 및 공정",
 "chain": "재활용",
-"why": "재활용 업체의 구체적인 친환경 신공법 기술 공개 및 실증 단계 소식 (점수 4점). 체인 단계는 재활용(7단계)."
+"why": "재활용 업체의 신기술 공개 및 에너지 절감 공정 성과를 상세히 다룸."
 },
 {
 "stage": "triage",
-"reason": "score0",
+"reason": "score4",
 "title": "Nupur Recyclers Builds ₹70 Crore LFP Battery Recycling Plant - Discovery Alert",
 "source": "Discovery Alert",
 "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQb25GNnJ5ZnhLajFmSFNzbXJaMHo5dlFLZ25LV0ZCbl9EblkwZHRCeTRqazdJWTZrcEQ1NTlFa3hTcFFBZkVxZzNRanJyVjdLczY0d0ZhUUZ1aUpEemh0VUNkTWdGb1Z4VGVmOUxHLUcyRVFMZ25XVGlTdzJzX1NnaDAzVGRTcGhNaW9EMw?oc=5",
 "score": 27,
 "pub": "12-02 23:56",
-"tag": "원재료 및 시황",
-"chain": "전기차·ESS 수요",
-"why": "본문이 정상적으로 로드되지 않고 광고 링크로 연결되어 정보 활용 불가 (점수 0점)."
+"tag": "투자 및 M&A",
+"chain": "재활용",
+"why": "중견 재활용 업체의 구체적인 증설 투자 및 가동 일정이 포함됨."
+},
+{
+"stage": "triage",
+"reason": "score2",
+"title": "Haryana LFP Battery Recycling Plant Targets Q4 FY27 Start - Urban Acres",
+"source": "Urban Acres",
+"link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE8wMlFQWjNLNnVVVFB3NTdabnE3QnNpUTZQbGN4cFNjLVRKXzJEWXdzMnBBTlNvQWtmcmppckJZLW1yQU9MYnBrQnZyai11cWZoOVljcGtwelVtME5yOE9BOG5oRXJ5bW0ta1U1VXdiVjVWc19QU1ZZUGZB?oc=5",
+"score": 27,
+"pub": "12-02 20:52",
+"tag": "투자 및 M&A",
+"chain": "재활용",
+"why": "id=7과 동일한 사건을 다룬 중복 기사로 정보량이 적어 낮게 평가함."
 },
 {
 "stage": "triage",
@@ -8426,11 +9053,11 @@
 "pub": "12-03 18:00",
 "tag": "정책 및 규제",
 "chain": "셀·배터리 제조",
-"why": "해외 진출 배터리 공장의 정책 및 규제 리스크를 다룬 의미 있는 업계 동향 (점수 3점). 체인 단계는 정책·거시(8단계) 또는 셀·배터리 제조(4단계)."
+"why": "해외 진출 배터리 공장의 규제 및 정책적 리스크를 다룬 업계 동향임."
 },
 {
 "stage": "triage",
-"reason": "score3",
+"reason": "score4",
 "title": "LG엔솔, 日 혼다용 각형 배터리 투자 본격화",
 "source": "디일렉",
 "link": "https://www.thelec.kr/news/articleView.html?idxno=66249",
@@ -8438,7 +9065,7 @@
 "pub": "12-03 02:22",
 "tag": "투자 및 M&A",
 "chain": "셀·배터리 제조",
-"why": "대형 셀 업체의 구체적 투자 본격화 발표로 공급망에 파급 효과 (점수 3점). 체인 단계는 셀·배터리 제조(4단계)."
+"why": "셀 업체의 구체적인 투자 및 폼팩터 생산 개시 뉴스로 공급망에 영향이 큼."
 },
 {
 "stage": "triage",
@@ -8450,7 +9077,7 @@
 "pub": "12-03 03:22",
 "tag": "공급망 및 파트너십",
 "chain": "전기차·ESS 수요",
-"why": "국내 ESS 부품 공급 계약 체결로 관련 밸류체인에 의미 있는 동향 (점수 3점). 체인 단계는 전기차·ESS 수요(5단계)."
+"why": "국내 ESS 공급망 관련 부품 계약 소식으로 업계 동향에 해당함."
 },
 {
 "stage": "triage",
@@ -8462,7 +9089,7 @@
 "pub": "12-03 00:38",
 "tag": "정책 및 규제",
 "chain": "광물·채굴",
-"why": "세계 코발트 채굴량의 대다수를 차지하는 DRC의 전면 수출 중단/금지 조치 시행으로 원료 시장을 즉각 흔드는 대형 이슈 (점수 5점). 체인 단계는 광물·채굴(1단계)."
+"why": "세계 최대 코발트 산원지인 DRC의 전격적인 수출 중단 규제로 시장 영향력이 매우 큼."
 },
 {
 "stage": "triage",
@@ -8474,23 +9101,23 @@
 "pub": "12-02 20:03",
 "tag": "투자 및 M&A",
 "chain": "재활용",
-"why": "유럽 주요 재활용 업체의 사업 인수 및 설비 유지 확정으로 M&A 및 공급망 재편에 큰 영향 (점수 4점). 체인 단계는 재활용(7단계)."
+"why": "유럽 주요 재활용 기업 간의 대형 M&A 및 시설 승계 건으로 중요함."
 },
 {
 "stage": "triage",
-"reason": "score2",
+"reason": "score3",
 "title": "電池リサイクル市場は、2026年から2036年の予測期間において年平均成長率（CAGR）9.67%で推移し、2036年には835億5000万米ドルに達する見通しである。 - ドリームニュース",
 "source": "ドリームニュース",
 "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5kak53ZzlWX2h5bW12a3pyV3dzN21hZTlCc1F0b2QzUk5iTHBISFJOemtDcFdLcS1tOU16OTAxQ1pZSUxZVnRTTTRDOG43OE1teHZV?oc=5",
 "score": 18,
 "pub": "12-02 16:30",
 "tag": "원재료 및 시황",
-"chain": "사용후배터리·스크랩",
-"why": "시장 성장성에 관한 거시적 전망 및 통계 수치로 배경 정보 수준 (점수 2점). 체인 단계는 사용후배터리·스크랩(6단계)."
+"chain": "재활용",
+"why": "재활용 산업의 장기 시장 전망 및 통계 데이터를 다룬 리포트임."
 },
 {
 "stage": "triage",
-"reason": "score5",
+"reason": "score3",
 "title": "Samsung SDI begins first U.S. shipments of LFP ESS SBB 2.0 - 디지털투데이",
 "source": "디지털투데이",
 "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPVHdJd0lDVFVLWGpqbFRGWGhWMjh4Y0JhNDRCM19nTjRienhUY3JNUmRzR3lETHNYMl9OQVlpUmdCV0N6ZEROYjJncWFDYlVZbXRHdml2anJwaktMRDBMU2JXamlUMWVpNnhjc3U2NHZxU0xjUmZsTXdoazdId0EtN1RoTExrS0tBMmp2bVNQUEdQSFhZRHIzWDFUVXNUVjZUQy1pRw?oc=5",
@@ -8498,7 +9125,19 @@
 "pub": "12-03 10:15",
 "tag": "공급망 및 파트너십",
 "chain": "전기차·ESS 수요",
-"why": "id=4와 동일한 이슈의 영문 보도로 셀·배터리 제조 및 ESS 공급의 대형 실현 이벤트 (점수 5점). 체인 단계는 전기차·ESS 수요(5단계)."
+"why": "id=4와 같은 사건을 다룬 영어 기사이나, 동일 사건으로 정보량이 겹쳐 3점으로 조정함."
+},
+{
+"stage": "triage",
+"reason": "score1",
+"title": "Microcap Stock in the E-Waste, Lithium-Ion Battery and Critical Minerals Recycling Business to Add to Your Watchlist - Trade Brains",
+"source": "Trade Brains",
+"link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxOTnpHTWxQcDgzUjc1aXo5ZHRGb1dtNUlDWU9URzRRa0p1Sm5JdkpBYzE3MTFacUw2S2lqTkV3TlRiYnFLR3dHS3FQVmVKa3BVTE9fb0JoZE1Pbk4yV1E2OXJPRHI3Nm1YUzA2bURsVVJNaHhMeTBSSUpWN3p6UG84T1ZpMDdMVlZobXFCSTRZaEd1N3h3V1dYY2FvenBocF8wbUlXX3FqTFBSaW9SRUJFTnhSLUx1YXN0eC1RQnYxMWlnaVhKdTM4RU1kUEtDdDF2NWRqQ2M5YThYZEM0Q20zRGFFZTRGcXVxcDdZ?oc=5",
+"score": 17,
+"pub": "12-02 19:30",
+"tag": "투자 및 M&A",
+"chain": "재활용",
+"why": "투자 종목 소개 및 주식 리포트 성격의 기사로 밸류체인 연계성이 낮음."
 },
 {
 "stage": "triage",
@@ -8510,7 +9149,7 @@
 "pub": "12-02 17:06",
 "tag": "정책 및 규제",
 "chain": "사용후배터리·스크랩",
-"why": "블랙매스 역외 유출 차단 및 수출 제한·수출세 검토라는 강력한 무역 규제 움직임으로 국내 재활용 산업에 즉각적이고 지대한 영향 (점수 5점). 체인 단계는 정책·거시(8단계) 및 사용후배터리·스크랩(6단계)."
+"why": "유럽의 블랙매스 수출 제한 검토는 국내 재활용 업계 원료 수급을 흔드는 중대 규제 이슈임."
 },
 {
 "stage": "triage",
@@ -8522,11 +9161,11 @@
 "pub": "12-03 13:03",
 "tag": "기술 및 공정",
 "chain": "제련·중간재",
-"why": "제련소 환경 설비 및 탄소 감축 기술로 배터리 재활용 및 원료 밸류체인과의 직접적 연결고리가 약함 (점수 1점)."
+"why": "제련 부문의 친환경 공정 도입 관련 일반적인 논의로 재활용 공급망에 미치는 직접적 영향이 약함"
 },
 {
 "stage": "triage",
-"reason": "score5",
+"reason": "score4",
 "title": "Nickel ore quota 2027: Indonesia announces another cut - Steel and Stainless Steel News",
 "source": "Steel and Stainless Steel News",
 "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE13SWhpZVczWmxqVlVDb291N2RTQWZDSTBqXzZOd1J3M3QyZTB1V1JELVExRUlCSUVoRVdERGM4ejRyLV9BOE9NaS1RVDlBYkhmbXNrVlU1bmxSRjFvUTVwak9CQzQ0MWtodC1vazBaU1BXcmdmVWRj?oc=5",
@@ -8534,7 +9173,7 @@
 "pub": "12-02 18:24",
 "tag": "정책 및 규제",
 "chain": "광물·채굴",
-"why": "글로벌 니켈 수급을 좌우하는 인도네시아의 쿼터 추가 감축 확정으로 시장 전체를 흔드는 초대형 규제·시황 이슈 (점수 5점). 체인 단계는 광물·채굴(1단계)."
+"why": "원재료 1차 공급망의 핵심인 인도네시아 쿼터 축소로 시장 파급력이 큼"
 },
 {
 "stage": "triage",
@@ -8546,7 +9185,7 @@
 "pub": "12-03 13:30",
 "tag": "정책 및 규제",
 "chain": "정책·거시",
-"why": "사용후배터리 급증에 따른 국내 제도적 공백을 지적하는 의미 있는 업계 동향이다. 같은 이슈 보도가 다수 존재함(id=1, 3, 4, 5). 같은 이슈 보도 N건이 포함된 중복성 높은 기사로 3점 부여함."
+"why": "id=6 기사와 동일한 이슈를 다룬 중복 기사로 점수를 낮춤"
 },
 {
 "stage": "triage",
@@ -8558,7 +9197,7 @@
 "pub": "12-03 13:10",
 "tag": "정책 및 규제",
 "chain": "정책·거시",
-"why": "폐배터리 10만개 시대 진입에 따른 제조사 회수 의무화 필요성을 다룬 정책 제언 기사로, 업계 방향성에 시사점을 준다."
+"why": "id=6 기사와 동일한 이슈를 다룬 중복 기사로 점수를 낮춤"
 },
 {
 "stage": "triage",
@@ -8567,14 +9206,14 @@
 "source": "SMM Metal",
 "link": "https://news.metal.com/en/newscontent/ZIYKXGWFL7JQ2BULFA2FVXJGPNP66PY6NGZNTCY-smm-weekly-review-cobalt-salts-continue-to-rise-precursor-prices-rebound",
 "score": 15,
-"pub": "12-03 12:45",
+"pub": "12-03 12:52",
 "tag": "원재료 및 시황",
 "chain": "전구체·양극재·소재",
-"why": "코발트 및 전구체 시장의 가격 변동 추이를 구체적으로 다룬 시황 정보로 원료 구매 부서에 실질적 참고가 된다."
+"why": "주요 배터리 소재인 코발트와 전구체의 주간 시황 변동을 구체적으로 다룸"
 },
 {
 "stage": "triage",
-"reason": "score3",
+"reason": "score2",
 "title": "전기차 폐배터리 연간 10만개 전망...제조사 회수 책임은 없어 - 팩트공감",
 "source": "팩트공감",
 "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBoLURLWE9KYTB2RHNWNmhIcHJTNGllRFVrT0Y2VFBsRDE3VXRScXJXWW5xblVndnNHTkdIeWd6SjdXa2JqRWlyVWFZNGF2WkpnMzY2enBXdkRkNGl2b3NjXzA1TTh6SGRt?oc=5",
@@ -8582,7 +9221,7 @@
 "pub": "12-03 12:45",
 "tag": "정책 및 규제",
 "chain": "정책·거시",
-"why": "폐배터리 발생량 증가와 제도적 미비점을 짚어보는 업계 동향으로 활용 가치가 있다."
+"why": "id=6 기사와 동일한 이슈를 다룬 중복 기사로 점수를 낮춤"
 },
 {
 "stage": "triage",
@@ -8594,11 +9233,11 @@
 "pub": "12-03 11:10",
 "tag": "정책 및 규제",
 "chain": "정책·거시",
-"why": "2030년 폐배터리 10만개 전망 및 거점수거센터 적체 현황 등 구체적 수치와 정책 대안을 담은 중요 보고서 내용이다."
+"why": "국내 사용후배터리 회수 체계의 제도적 공백과 정책 개선 방향을 구체적으로 분석함"
 },
 {
 "stage": "triage",
-"reason": "score4",
+"reason": "score3",
 "title": "전기차 폐배터리 급증 대비, 제조사 회수 의무화 골든타임 임박 - AI경기방송",
 "source": "AI경기방송",
 "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5GZDgxeWVON1hHcENLMzF4RzV6c2ItcmVJMGQ2c3pQLV9tNkpWSHJVUVFfeXdSWnNfQ0JwS2w5QXhQUDFaclZfVVZnLUgtNm5MTFE?oc=5",
@@ -8606,7 +9245,7 @@
 "pub": "12-03 10:33",
 "tag": "정책 및 규제",
 "chain": "정책·거시",
-"why": "폐배터리 회수 책임 관련 제도 개선 시점과 구체적 대안을 제시하여 정책적 파급력이 있다."
+"why": "id=6 기사와 동일한 이슈를 다룬 중복 기사로 점수를 낮춤"
 },
 {
 "stage": "triage",
@@ -8618,11 +9257,11 @@
 "pub": "12-03 07:00",
 "tag": "투자 및 M&A",
 "chain": "재활용",
-"why": "국내 대기업의 폐배터리 자회사 파산 신청 및 신사업 철수라는 시장의 중대 사건으로 재활용 업계 생태계에 큰 충격을 주는 5점짜리 기사이다."
+"why": "국내 주요 대기업의 재활용 자회사 파산 및 사업 철수라는 대형 이벤트로 업계에 큰 충격을 줌"
 },
 {
 "stage": "triage",
-"reason": "score2",
+"reason": "score3",
 "title": "아이에스동서, 환경사업 반등...폐배터리가 끌고 폐기물이 받쳤다 - 뉴스웨이",
 "source": "뉴스웨이",
 "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1uUkxhemZjVjdaQV9PVVk2NDBUanlTMGw5bUNFMk12bGJidXNJNXVESzh1N0tVYTZLbERPRXB5UzRVNlVSVnJoQUVxRWNsU0NWeThnTi0tMkpTNS1mYmxBXzg1azN0Y3pET3c?oc=5",
@@ -8630,7 +9269,7 @@
 "pub": "12-02 15:17",
 "tag": "투자 및 M&A",
 "chain": "재활용",
-"why": "상세한 수치나 신규 계약 내용 없이 기업 실적 흐름을 다룬 배경 정보 수준이다."
+"why": "국내 주요 재활용 업체의 실적 및 사업 현황을 다룸"
 },
 {
 "stage": "triage",
@@ -8642,11 +9281,59 @@
 "pub": "12-02 14:05",
 "tag": "투자 및 M&A",
 "chain": "재활용",
-"why": "앞선 GS건설 관련 파산 기사의 맥락을 반복하는 수준으로 새로운 팩트가 적다."
+"why": "id=8 기사와 동일한 이슈를 다룬 중복 기사로 점수를 낮춤"
+},
+{
+"stage": "triage",
+"reason": "score4",
+"title": "金属普跌 碳酸锂、沪铜沪锡、多晶硅涨幅居前 钯、铂、沪银暴力拉升【SMM午评】 - 上海有色金属网",
+"source": "上海有色金属网",
+"link": "https://news.google.com/rss/articles/CBMickFVX3lxTE92cUhIa21rVUsyWHdnUmIxazVLRE8zZnRhb2xZQ1NMYU83akJtdzVtVUpoUGpxUVBCM0tqUTJrZm5LV1h0VjJWOUN0QXdFYVplcnBlNmo0dHhTRHFzS3FwbHlXV284bFNIMDRCbTJzTk5Qdw?oc=5",
+"score": 12,
+"pub": "12-03 12:58",
+"tag": "원재료 및 시황",
+"chain": "광물·채굴",
+"why": "리튬 등 주요 배터리 원료의 선물 가격 변동을 실시간으로 전달함"
 },
 {
 "stage": "triage",
 "reason": "score3",
+"title": "碳酸锂主力合约日内大涨5.00% - 东方财富",
+"source": "东方财富",
+"link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBNTUtFVEVKLW15dGdOZ2FXaG15VVNvd0xmRldNUVJfUi1HWWhHYWhjNThyVFBwNEQ4cHNKWHpXTFYtNUNXMmlzd3ZMdE00bnpDUjFiLXlFUUEwSldJUnVDVi1RRQ?oc=5",
+"score": 12,
+"pub": "12-03 12:27",
+"tag": "원재료 및 시황",
+"chain": "광물·채굴",
+"why": "id=14 기사와 동일한 이슈를 다룬 중복 기사로 점수를 낮춤"
+},
+{
+"stage": "triage",
+"reason": "score4",
+"title": "碳酸锂主力合约大涨超4%，锂矿股全线走强，雅化集团涨超7% - Sohu",
+"source": "Sohu",
+"link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNOUZGNGNsbUZuOFYyRW8yZlhzYmZIaW5yZlFNakxYSTdqLVptZWVYVGRteWpBYjhrR0pTUFJ1UGxlZW8tM0xNZFpRTjl2VWdNNHo1OVFyWmVEeHI4bnYxeE1oU0tMVWpJb0pyZnVTZS1IVkVaWExVZW1PMmVvQ3poek1pTXJSYkdUU2Z5VA?oc=5",
+"score": 12,
+"pub": "12-03 12:21",
+"tag": "원재료 및 시황",
+"chain": "광물·채굴",
+"why": "탄산리튬 선물 가격 급등 및 관련 광산주 동향을 구체적인 수치와 함께 보도함"
+},
+{
+"stage": "triage",
+"reason": "score3",
+"title": "碳酸锂期货主力合约日内涨幅达4% 报89780元/吨 - 东方财富",
+"source": "东方财富",
+"link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE0tWVktRnpNMTNDdGhwSndfT29uX08xSVdXYjJid21GbHBkbW0xS21aZXcyZjRTQWxka2dhTTdneUFIT1ljQnNocVotQlMzVXE4WFY4dlhtMWFEeGlMcUJUVGJMalBFdw?oc=5",
+"score": 12,
+"pub": "12-03 12:12",
+"tag": "원재료 및 시황",
+"chain": "광물·채굴",
+"why": "id=13 기사와 동일한 이슈를 다룬 중복 기사로 점수를 낮춤"
+},
+{
+"stage": "triage",
+"reason": "score2",
 "title": "K-GX 시대, ‘핵심광물’ 공급망 리스크 관리 시급 - 한국경제",
 "source": "한국경제",
 "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5aN3Flb1FTZlhuWVdRM1ZMWUU0a1RSZGFvSXZzb19kUGxBdzdUVVhBT01oRUJIblNZNkRNMUFNU04tWmdjVUR1Y0c0MlBtemNpeHpfYi12ejAwZw?oc=5",
@@ -8654,7 +9341,7 @@
 "pub": "12-03 06:01",
 "tag": "정책 및 규제",
 "chain": "정책·거시",
-"why": "국내 핵심광물 수입 통계와 녹색전환에 따른 공급망 ESG 리스크를 다룬 의미 있는 분석 기사다."
+"why": "공급망 ESG 리스크에 대한 거시적 배경 설명으로 새로운 팩트가 적음"
 },
 {
 "stage": "triage",
@@ -8665,8 +9352,8 @@
 "score": 12,
 "pub": "12-03 02:53",
 "tag": "원재료 및 시황",
-"chain": "제련·중간재",
-"why": "남미 지역 리튬 가격 지표 신설로 원재료 및 시황 투명성에 영향을 주는 유의미한 시장 뉴스다."
+"chain": "광물·채굴",
+"why": "남미 리튬 공급망의 가격 투명성 제고를 위한 새로운 가격 지표 도입 소식"
 },
 {
 "stage": "triage",
@@ -8678,7 +9365,19 @@
 "pub": "12-03 02:05",
 "tag": "기술 및 공정",
 "chain": "광물·채굴",
-"why": "신규 리튬 프로젝트의 기술적 진척을 보여주는 단신으로 재활용 및 제련 공정에 시사하는 바가 있다."
+"why": "리튬 정제 및 가공 기술 관련 의미 있는 테스트 결과 발표"
+},
+{
+"stage": "triage",
+"reason": "score3",
+"title": "从冲破20万到重回过剩，碳酸锂成本防线还能守得住吗？ | 金十期货热图-市场参考 - 金十数据",
+"source": "金十数据",
+"link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5CNWNUcVNWS0t6Z2lIUWxvbzdleDZ2dV9BUTJiLTBuSGMwZDlzSEZ2cS1PLU0yOUt6Ulh5S0lld2Jxd1AxVXE5SEhxSFlPZjg?oc=5",
+"score": 12,
+"pub": "12-02 20:02",
+"tag": "원재료 및 시황",
+"chain": "광물·채굴",
+"why": "2027년 리튬 수급 전망 및 과잉 전환 우려를 다룬 시황 분석 기사임."
 },
 {
 "stage": "triage",
@@ -8690,11 +9389,11 @@
 "pub": "12-02 19:00",
 "tag": "정책 및 규제",
 "chain": "광물·채굴",
-"why": "글로벌 니켈 1위 공급국의 공식 생산량 상한선 설정으로 원재료 시장을 즉각 움직이는 대형 규제 이슈다."
+"why": "인도네시아 정부의 2027년 니켈 생산 쿼터 및 공급 제한 확정으로 시장에 즉각적인 영향을 미치는 핵심 규제 이슈임."
 },
 {
 "stage": "triage",
-"reason": "score0",
+"reason": "score2",
 "title": "FINI Dukung Pengendalian Produksi Nikel Lewat Persetujuan RKAB - kontan.co.id",
 "source": "kontan.co.id",
 "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNYVMyYWlJeXo0MVo3N0E0Q1FjQjVvSXFWNXZqeDhwTG9abmFnb0UxX1pVVGNYMTh2MEJmYkFyempSYW5ENE9tRjdmVEtFdE9qcTFGalVxRkVnRnNCRGZTa3NwU1I5VmJ2NnBpVGx3ZUZ4TG85Wk8ydXZmVlpjdENTSmVsWHFvRkhybUk5YzQ3bjFSMkdxdXlMaG90MlpiQdIBlwFBVV95cUxQN3NMeERnaWJMRmZqYmlNamFLOEpVdlFEZHBnVm14cDU5X2tyWnY2SnFqR3VqRDZ6WWo0U0wyTm55Wk5iS3B0X3JqRzVqVzdrSm9qMjB5RnVDUm15NjB3a200Ymtzd3VoLXpGRU10akFMNFNiTzZrbmpMUngzaGs1RVRRRHh2b244emJhcFVzeXhJZGhJMGRB?oc=5",
@@ -8702,7 +9401,19 @@
 "pub": "12-02 18:23",
 "tag": "정책 및 규제",
 "chain": "광물·채굴",
-"why": "접속 차단으로 본문 파악이 불가능하여 무효 처리함."
+"why": "id=1과 같은 인도네시아 니켈 RKAB 쿼터 이슈를 다룬 후속 보도임."
+},
+{
+"stage": "triage",
+"reason": "score2",
+"title": "416 Perusahaan Nikel Ajukan RKAB 2027, Total Permohonan Produksi Capai 750 Juta Ton - kontan.co.id",
+"source": "kontan.co.id",
+"link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPcFF3R1h5YW8xeTRKWGM5eGdkTGdUYzNiMDVicm1nZDhodEMtM0habzJ5Z19ZRTVyWWV6OTVxZUp1ODlEblJsRkU1VVI3MlBfdGFYVVljcTBQbXZ6dERTTzRVdThGLUlsZy1zVFJLSHltaG9QbTlaVUc2WXJrNHVTU1ljMDhOY0ljNzlIZVBjUEw1bkVWNlVSaF9tSlozQ0h0RUtOcHdrMTdGeWNTTkxZLWZoWmZGZU9i0gGyAUFVX3lxTE9xOXQzMDBtUFdBUEtIb0VJbmdlRzltMXlIUFdkYndrakhBTXByT2pLNlpVeGpTYzJQMWRhb0Fxa3RWOVF2eFBNMzI1V1k4RGVib0dVSzJWZWRiUEQwLWcwUnp4NDVIMEJhWDVpc3FTMjNiUHN2eWZpSkZFcUlvc0JhXzJkbDl2QVhodXZncmlEeWxhRzRlb0pnOHEyaXQ5V3NBQi03Zzd5OWxTTk9pYTNlUHc?oc=5",
+"score": 12,
+"pub": "12-02 16:38",
+"tag": "정책 및 규제",
+"chain": "광물·채굴",
+"why": "id=1의 쿼터 정책과 관련된 업계 신청 현황을 보여주는 배경 정보성 기사임."
 },
 {
 "stage": "triage",
@@ -8714,7 +9425,7 @@
 "pub": "12-02 14:32",
 "tag": "정책 및 규제",
 "chain": "정책·거시",
-"why": "EU의 CBAM 품목 대폭 확대 및 배터리 여권 시범 도입 등 배터리 및 부품 수출입 공급망에 막대한 영향을 주는 규제 확정 뉴스다."
+"why": "EU의 CBAM 확대 및 배터리 여권 도입 등 구체적인 규제 시행 일정이 확정된 중요 사안임."
 },
 {
 "stage": "triage",
@@ -8726,43 +9437,43 @@
 "pub": "12-03 13:15",
 "tag": "정책 및 규제",
 "chain": "광물·채굴",
-"why": "광산 전력원 전망에 관한 내용으로 배터리 밸류체인과의 직접적 연계성이 낮다."
+"why": "배터리 재활용 및 원료 공급망과의 직접적인 연계성이 다소 약한 에너지 정책 일반 동향임."
 },
 {
 "stage": "triage",
-"reason": "score5",
+"reason": "score2",
 "title": "Indonesia projects 2027 nickel ore output at 225-250 million tons to curb oversupply - Yieh Corp.",
 "source": "Yieh Corp.",
 "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNcktSdll5d25aUHRqbFRvWVVmMXJ6Z3VUSUN1WEtfUGlKaS1LeFBVa3ozam8xMm1DcDRSdkttVU9YRzJ4Q1NtbXdKRkw5U1RWSGtqdGY3WHhQN0VUY3JUOGZuYkw1c2R4MW05bHctM3dVdlJRVzR2LXRWNWxpQ0lHU1ZTUWR3RU1RaHJ2bEI4RmJWdVMxdFBycUd4NzJXcEljNHNyQ1ctRjk4cVQzN3JPSlpzdWlXb1U?oc=5",
 "score": 11,
 "pub": "12-03 12:53",
-"tag": "원재료 및 시황",
+"tag": "정책 및 규제",
 "chain": "광물·채굴",
-"why": "인도네시아의 공식 니켈 생산량 제한 목표치 확정은 글로벌 니켈 시황과 제련·중간재 원료 수급을 직접 흔드는 강력한 이벤트다."
+"why": "id=1과 같은 사건을 다룬 외신 보도로, 정보가 중복되어 점수를 낮춤."
 },
 {
 "stage": "triage",
-"reason": "score4",
+"reason": "score3",
 "title": "HMA Nikel Naik 0,73%, HPM Bijih Nikel Periode 1 Desember 2026 Menguat - Media Nikel Indonesia",
 "source": "Media Nikel Indonesia",
 "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPZllFaGQyaTdBeXlIYUNoRnNTdDFLVGFnN0tCU05KUXVTUUpPRkU4cFFHNkFoajBUU3lmTEJmVHMzWHpnNnRZMXA3VUJXdmlTZVJqWGhsTW1EeWFac3d4OUN6cEJoQzhtdi1oMzI3RTI0enBQbFdjRUhhUldMQzhJMlYwMERiOVZIanZfV1lZUnA0VlVVLWc2NVNpc25TTzA?oc=5",
 "score": 11,
 "pub": "12-03 11:10",
 "tag": "원재료 및 시황",
-"chain": "제련·중간재",
-"why": "니켈 기준가격 및 HPM 상승은 제련·중간재 및 전구체 원가에 직결되는 중요 시황 지표다."
+"chain": "광물·채굴",
+"why": "인도네시아 니켈 광석 공식 가격(HPM)의 구체적인 변동 수치를 제공하는 시황 정보임."
 },
 {
 "stage": "triage",
-"reason": "score3",
+"reason": "score2",
 "title": "SMM Gelar Seminar di Jakarta, Bahas Arah Kebijakan Mineral Indonesia dan Prospek Logam 2027 - Media Nikel Indonesia",
 "source": "Media Nikel Indonesia",
 "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQUEtnM2Z2akhoX1ZhdnVIWkFHRnBzZ3J3WWRmY2s5TVp0dlgxeU5ESlRJdGVlMVQ3TE5Qem1NTlJ4Slc0eFNKaTB3bzJ5Z0l2T3VBYnBJblI0eWFOanlfTzBsVUF2b0VWMGxYNWExSEpHS0FGek5wSjZQNl9UYUFUd0dMMm5qX2VqV3RiX3dKdEoxZS04NmpORTlzNVY0R2I5OEw4QVJRajljVE1ZQ2NQRWFWem42UjQ2cGtBdTFkdw?oc=5",
 "score": 11,
 "pub": "12-02 23:29",
 "tag": "정책 및 규제",
-"chain": "정책·거시",
-"why": "인도네시아의 주요 광물 정책 및 시장 전망을 다루는 업계 세미나 소식으로 정책 및 거시 단계의 중요 동향임."
+"chain": "광물·채굴",
+"why": "시장 전망 세미나 개최 사실을 알리는 행사성 기사로 신규 사실이 적음."
 },
 {
 "stage": "triage",
@@ -8774,7 +9485,7 @@
 "pub": "12-02 20:39",
 "tag": "원재료 및 시황",
 "chain": "전기차·ESS 수요",
-"why": "이탈리아 ESS 시장의 오프테이크 구조 변화를 다룬 업계 동향으로 전기차 및 ESS 수요 단계에 해당함."
+"why": "유럽 주요국의 ESS 시장 구조 변화 및 사업 모델 트렌드를 다룬 유의미한 업계 동향임."
 },
 {
 "stage": "triage",
@@ -8786,11 +9497,11 @@
 "pub": "12-02 18:23",
 "tag": "투자 및 M&A",
 "chain": "제련·중간재",
-"why": "대규모 HPAL 제련 프로젝트 지분 인수 완료 및 금액·일정이 명시된 구체적인 투자 건임."
+"why": "주요 플레이어의 구체적인 투자 금액과 지분 인수가 확정된 M&A 사안임."
 },
 {
 "stage": "triage",
-"reason": "score2",
+"reason": "score3",
 "title": "Jindalee Lithium Discovers Magnesium Byproduct Potential at Oregon Project, Reducing Costs and Emissions - Shanghai Metals Market",
 "source": "SMM Metal",
 "link": "https://news.google.com/rss/articles/CBMiigJBVV95cUxOUkxKejE0YWR6SzRqY1ZvdlROY1ctMjhGSHcwTWVRQ3E1NkJIdkJPUWNGRWdoQjc1cHVnNjhtbXZsa1ZlaURWM2xiaDZHOTNmX0hjY1FIQ1g5SmZWY2VnczZyQzE1T1oyR1paVkdsdVM2Y2l5QUN5TVc2OVN4cHdVMlFlQmUyVGVEV1EzVV94SHFEQlo4Rzc2SVVUR25CMDFRWEctSFZUNmZWRXJrVy1MUVRnNEhGZWJWbnlEQ0ZXcmRVaXZOZFFXYTEtcTI1TWVRb2VoUzlYMFhIcnNRT1Z5b1VWMFhTWmNjdXBPdWRTbmc4c0pCRmJwcEFqbUtHY0NCcEpXREFpTG5aQQ?oc=5",
@@ -8798,7 +9509,7 @@
 "pub": "12-03 11:55",
 "tag": "기술 및 공정",
 "chain": "광물·채굴",
-"why": "초기 프로젝트 단계에서의 부산물 관련 발견으로 맥락 정보 수준에 해당함."
+"why": "중견 광산 개발업체의 신규 공정 및 부산물 활용 가능성을 다룬 기술 동향임."
 },
 {
 "stage": "triage",
@@ -8807,10 +9518,10 @@
 "source": "SMM Metal",
 "link": "https://news.metal.com/en/newscontent/A4XQ53JSE2HMQ4QFYD2T75MYZW44LEJTFBATY4A-smm-lithium-flash-core-lithium-restarts-finniss-on-leaner-plan-as-asx-developers-turn-to-low-cost-dso-routes",
 "score": 10,
-"pub": "12-03 11:45",
+"pub": "12-03 11:52",
 "tag": "원재료 및 시황",
 "chain": "광물·채굴",
-"why": "호주 리튬 광산의 재가동 및 운영 방식 변경을 다룬 의미 있는 시황 동향임."
+"why": "호주 리튬 광산의 가동 재개 및 비용 절감 전략 변화를 다룬 원료 시황 기사임."
 },
 {
 "stage": "triage",
@@ -8822,7 +9533,7 @@
 "pub": "12-03 09:46",
 "tag": "투자 및 M&A",
 "chain": "제련·중간재",
-"why": "핵심광물 정제 기술을 보유한 스타트업의 구체적인 투자 유치 금액과 사업 다각화 실행을 다룸."
+"why": "기후테크 기업의 핵심광물(리튬) 정제 분야 진출 및 구체적인 대규모 투자 유치 건임."
 },
 {
 "stage": "triage",
@@ -8833,8 +9544,8 @@
 "score": 10,
 "pub": "12-03 09:33",
 "tag": "기술 및 공정",
-"chain": "사용후배터리·스크랩",
-"why": "재활용 공장 내 안전사고로 사용후배터리·스크랩 처리 시설의 현장 동향을 파악할 수 있음."
+"chain": "재활용",
+"why": "재활용 공장의 안전 사고 및 리스크 요인을 보여주는 업계 사건임."
 },
 {
 "stage": "triage",
@@ -8845,8 +9556,8 @@
 "score": 10,
 "pub": "12-03 09:29",
 "tag": "원재료 및 시황",
-"chain": "정책·거시",
-"why": "일일 메탈 가격 등락을 다룬 단기 시황 정보로 배경 맥락에 가까움."
+"chain": "광물·채굴",
+"why": "전반적인 메탈 가격 등락을 다룬 단기 시황 브리프임."
 },
 {
 "stage": "triage",
@@ -8858,20 +9569,28 @@
 "pub": "12-02 17:48",
 "tag": "기술 및 공정",
 "chain": "재활용",
-"why": "국내 재활용 업체의 구체적인 신공법 기술 적용 및 전시 계획을 다룬 중요 동향임."
+"why": "국내 재활용 업체의 신기술 개발 및 글로벌 전시회 참가 계획을 다룬 구체적인 공정/기술 뉴스임."
 },
 {
 "stage": "final",
 "reason": "selected",
-"title": "인도네시아, 과잉 공급 억제 위해 2027년 니켈 광석 생산량 2억 2,500만~2억 5,000만 톤으로 전망",
-"source": "Yieh Corp.",
-"link": "https://yieh.com/en/News/indonesia-projects-2027-nickel-ore-output-at-225-250-million-tons-to-curb-oversupply/163695",
-"score": 5
+"title": "탄산리튬 주력 계약 4% 이상 급등, 리튬광산 주가 전면 강세… 야화그룹 7% 이상 상승",
+"source": "Sohu",
+"link": "https://m.sohu.com/a/1109749312_121157270?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334",
+"score": 4
 },
 {
 "stage": "final",
 "reason": "selected",
-"title": "SMM 주간 리뷰: 코발트염 가격 지속 상승 및 전구체 반등",
+"title": "금속 시장 약세 속 탄소대여·탄산리튬 상승 주도, 귀금속 급등 [SMM 오전에] 외",
+"source": "上海有色金属网",
+"link": "https://news.smm.cn/news/6EMGXRBZRCSBRAPW65TSFUHYASH2LBTFXKTU2EA",
+"score": 4
+},
+{
+"stage": "final",
+"reason": "selected",
+"title": "[SMM 주간 리뷰] 코발트염 가격 상승 지속, 전구체 가격 반등",
 "source": "SMM Metal",
 "link": "https://news.metal.com/en/newscontent/ZIYKXGWFL7JQ2BULFA2FVXJGPNP66PY6NGZNTCY-smm-weekly-review-cobalt-salts-continue-to-rise-precursor-prices-rebound",
 "score": 4
@@ -8879,15 +9598,23 @@
 {
 "stage": "final",
 "reason": "selected",
-"title": "인도네시아, 2026년 12월 1일 기준 HMA 니켈 0.73% 상승 및 니켈 광석 HPM 강세",
-"source": "Media Nikel Indonesia",
-"link": "https://nikel.co.id/2026/12/03/hma-nikel-naik-073-hpm-bijih-nikel-periode-1-desember-2026-menguat/",
-"score": 4
+"title": "탄탄한 리튬 주력 계약 일일 5.00% 급등",
+"source": "东方财富",
+"link": "https://finance.eastmoney.com/a/202612033946379610.html",
+"score": 3
 },
 {
 "stage": "final",
 "reason": "selected",
-"title": "코어 리튬, 저비용 DSO 방식으로 피니스 광산 재가동 추진",
+"title": "탄산리튬 선물 주력 계약 일일 상승률 4% 도달, 톤당 89,780위안 기록",
+"source": "东方财富",
+"link": "https://finance.eastmoney.com/a/202612033946328431.html",
+"score": 3
+},
+{
+"stage": "final",
+"reason": "selected",
+"title": "코어 리튬, 저비용 DSO 방식으로 전환하여 피니스 광산 재가동 추진",
 "source": "SMM Metal",
 "link": "https://news.metal.com/en/newscontent/A4XQ53JSE2HMQ4QFYD2T75MYZW44LEJTFBATY4A-smm-lithium-flash-core-lithium-restarts-finniss-on-leaner-plan-as-asx-developers-turn-to-low-cost-dso-routes",
 "score": 3
@@ -8895,7 +9622,15 @@
 {
 "stage": "final",
 "reason": "selected",
-"title": "벤치마크, 아시아 CIF 수산화코발트 평가 기준 최소 코발트 함량 30%로 상향",
+"title": "인도네시아, 2026년 12월 1일 기준 니켈 HMA 및 니켈 광석 HPM 가격 상승",
+"source": "Media Nikel Indonesia",
+"link": "https://nikel.co.id/2026/12/03/hma-nikel-naik-073-hpm-bijih-nikel-periode-1-desember-2026-menguat/",
+"score": 3
+},
+{
+"stage": "final",
+"reason": "selected",
+"title": "벤치마크, 아시아 CIF 코발트 수산화물 평가 시 최소 코발트 함량을 30%로 상향",
 "source": "SMM Metal",
 "link": "https://news.metal.com/en/newscontent/76FY53I2M6M4DGXS3Y5ZBZW5V4P6N4CWYNZ3GEI-benchmark-raises-minimum-cobalt-content-to-30-for-cif-asia-cobalt-hydroxide-assessment",
 "score": 3
@@ -8903,7 +9638,7 @@
 {
 "stage": "final",
 "reason": "selected",
-"title": "패스트마켓, 남미 FOB 기준 탄산·수산화리튬 가격 산정 지표 신설",
+"title": "패스트마켓, 남미 FOB 기준 탄산·수산화리튬 가격 산출 서비스 출시 예정",
 "source": "Fastmarkets",
 "link": "https://www.fastmarkets.com/insights/fastmarkets-to-launch-calculated-fob-south-america-lithium-carbonate-hydroxide-prices/",
 "score": 3
@@ -8911,7 +9646,7 @@
 {
 "stage": "final",
 "reason": "selected",
-"title": "이탈리아의 낮은 BESS 가격 하한선과 톨링 수준으로 장기적 머스크(Merchant) 모델 주목",
+"title": "이탈리아의 낮은 ESS 가격 하한선, 장기적으로 머스크(Merchant) 모델 선호 전망",
 "source": "Energy Storage News",
 "link": "https://www.energy-storage.news/italy-low-bess-floor-toll-levels-mean-merchant-popular-long-term-play/",
 "score": 3
@@ -8919,7 +9654,23 @@
 {
 "stage": "final",
 "reason": "selected",
-"title": "12월 2일 스크랩 배터리 시장 거래 동향 [SMM 일일 리포트]",
+"title": "2027년 글로벌 리튬 수요와 공급전망 및 가격 하방 압력",
+"source": "金十数据",
+"link": "https://xnews.jin10.com/details/236677",
+"score": 3
+},
+{
+"stage": "final",
+"reason": "selected",
+"title": "글로벌 배터리 재활용 시장, 2036년까지 연평균 9.67% 성장 전망",
+"source": "ドリームニュース",
+"link": "https://www.dreamnews.jp/press/0000370702",
+"score": 3
+},
+{
+"stage": "final",
+"reason": "selected",
+"title": "12월 2일 폐배터리 시장 거래 동향 [SMM 일일 리포트]",
 "source": "SMM Metal",
 "link": "https://news.metal.com/newscontent/DRY5ZDW3Y3WHLIJJPY2GG7UT2UEHLQ3KFYJ53NQ-december-2-scrap-battery-market-transaction-summary-smm-daily-review",
 "score": 3
@@ -8927,17 +9678,9 @@
 {
 "stage": "final",
 "reason": "selected",
-"title": "글로벌 금속 시장 혼조세 속 상하이·런던 주석 상승, 상하이 니켈은 하락",
+"title": "글로벌 금속 시장 혼조세… LME 주석·구리 상승, SHFE 니켈 하락",
 "source": "SMM Metal",
 "link": "https://news.metal.com/newscontent/BED24FDA475UWQMXCWWHFSFBGK6VF3DP7HP2MVY-metals-show-mixed-performance-lme-and-shfe-tin-lead-the-gains-shfe-tin-rises-for-six-consecutive-sessions-lme-copper-gold-and-silver-post-the-largest-increases-shfe-nickel-leads-the-decline-overnight-market",
-"score": 2
-},
-{
-"stage": "final",
-"reason": "selected",
-"title": "세계 배터리 재활용 시장, 2036년 835억 5000만 달러 규모 전망",
-"source": "ドリームニュース",
-"link": "https://www.dreamnews.jp/press/0000370702",
 "score": 2
 },
 {
@@ -8951,10 +9694,10 @@
 {
 "stage": "final",
 "reason": "selected",
-"title": "삼성SDI, 미국서 LFP ESS 'SBB 2.0' 첫 양산 출하 개시",
+"title": "삼성SDI, 미국서 LFP ESS 'SBB 2.0' 첫 선적 개시",
 "source": "디지털투데이",
 "link": "https://www.digitaltoday.co.kr/en/view/134417/samsung-sdi-begins-first-us-shipments-of-lfp-ess-sbb-2-0",
-"score": 5
+"score": 3
 },
 {
 "stage": "final",
@@ -8967,7 +9710,7 @@
 {
 "stage": "final",
 "reason": "selected",
-"title": "GS건설, 폐배터리 사업 접고 AI데이터센터로…신사업 축 이동",
+"title": "GS건설, 폐배터리 사업 접고 AI데이터센터로… 신사업 축 이동",
 "source": "CEO스코어데일리",
 "link": "https://m.ceoscoredaily.com/page/view/2026120215464588191",
 "score": 5
@@ -8975,7 +9718,7 @@
 {
 "stage": "final",
 "reason": "selected",
-"title": "미국 니켈·코발트 재활용 기업 Nth 사이클, 켄싱턴과 합병 승인",
+"title": "켄싱턴 주주들, 미국 니켈·코발트 재활용 기업 Nth 사이클과의 합병 승인",
 "source": "SMM Metal",
 "link": "https://news.metal.com/en/newscontent/JTU5AGMQKCMU4US6WJ6HR3Y7562UL5JQQCH5R5I-kensington-shareholders-approve-merger-with-us-nickel-cobalt-recycler-nth-cycle",
 "score": 4
@@ -8983,9 +9726,25 @@
 {
 "stage": "final",
 "reason": "selected",
-"title": "탄소제거 시장 위축에 리튬 정제로 눈 돌린 캡투라, 에퀴노르 주도 시리즈B서 2,000만 달러 이상 조달",
+"title": "해양 탄소제거 스타트업 캡투라, 에퀴노르 주도 시리즈B서 2,000만 달러 이상 조달… 리튬 정제로 사업 다각화",
 "source": "임팩트온",
 "link": "https://www.impacton.net/news/articleView.html?idxno=30945",
+"score": 4
+},
+{
+"stage": "final",
+"reason": "selected",
+"title": "LG에너지솔루션, 일본 혼다용 각형 배터리 투자 본격화",
+"source": "디일렉",
+"link": "https://www.thelec.kr/news/articleView.html?idxno=66249",
+"score": 4
+},
+{
+"stage": "final",
+"reason": "selected",
+"title": "누푸르 리사이클러스, 7,000만 루피 규모 LFP 배터리 재활용 공장 건설",
+"source": "Discovery Alert",
+"link": "https://discoveryalert.com/news/lfp-battery-recycling-nupur-recyclers-december-2026/",
 "score": 4
 },
 {
@@ -8999,7 +9758,7 @@
 {
 "stage": "final",
 "reason": "selected",
-"title": "니켈 인더스트리즈, 1억 6,900만 달러 규모 텔룩 메탈 인더스트리 지분 인수 완료",
+"title": "니켈 인더스트리스, 1억 6,900만 달러 규모 인도네시아 텔룩 메탈 지분 인수 완료",
 "source": "Indonesia Business Post",
 "link": "https://indonesiabusinesspost.com/7966/corporate-affairs/nickel-industries-completes-us-169m-teluk-metal-industry-stake-purchase",
 "score": 4
@@ -9007,9 +9766,9 @@
 {
 "stage": "final",
 "reason": "selected",
-"title": "LG에너지솔루션, 일본 혼다용 각형 배터리 투자 본격화",
-"source": "디일렉",
-"link": "https://www.thelec.kr/news/articleView.html?idxno=66249",
+"title": "아이에스동서, 환경사업 반등... 폐배터리가 끌고 폐기물이 받쳤다",
+"source": "뉴스웨이",
+"link": "https://www.newsway.co.kr/news/view?ud=2026120211000424327",
 "score": 3
 },
 {
@@ -9023,15 +9782,15 @@
 {
 "stage": "final",
 "reason": "selected",
-"title": "아이에스동서, 환경사업 반등...폐배터리가 끌고 폐기물이 받쳤다",
-"source": "뉴스웨이",
-"link": "https://www.newsway.co.kr/news/view?ud=2026120211000424327",
+"title": "하리아나주 LFP 배터리 재활용 공장, 2027년 4분기 가동 목표",
+"source": "Urban Acres",
+"link": "https://urbanacres.in/haryana-lfp-battery-recyclin-ua8803c3df7b752788/",
 "score": 2
 },
 {
 "stage": "final",
 "reason": "selected",
-"title": "“폐배터리 털고 GS이니마 파는 GS건설…동해 AI 데이터센터가 구원투수 될까”",
+"title": "“폐배터리 털고 GS이니마 파는 GS건설… 동해 AI 데이터센터가 구원투수 될까”",
 "source": "뉴스퀘스트",
 "link": "https://www.newsquest.co.kr/news/articleView.html?idxno=306377",
 "score": 2
@@ -9039,7 +9798,7 @@
 {
 "stage": "final",
 "reason": "selected",
-"title": "콩고민주공화국(DRC) 수공업 코발트 광부들, 수출 금지 조치로 심각한 타격 우려",
+"title": "DRC 소규모 코발트 광부들, 수출 금지 조치 시행으로 심화된 생계난 우려",
 "source": "Business Day",
 "link": "https://www.businessday.co.za/world/africa/2026-12-02-drc-artisanal-cobalt-miners-fear-deeper-hardship-as-export-ban-takes-effect/",
 "score": 5
@@ -9047,23 +9806,15 @@
 {
 "stage": "final",
 "reason": "selected",
-"title": "인도네시아 에너지광물자원부(ESDM), 2027년 니켈 생산 제한… 최대 목표치 2억 5,000만 톤",
+"title": "인도네시아 에너지광물자원부(ESDM), 2027년 니켈 생산 제한… 최대 목표치 2억 5,000만 톤 설정",
 "source": "IDNFinancials",
-"link": "https://news.google.com/rss/articles/CBMiqgJBVV95cUxPUzNmOWRnMzk4V2dGZEVIZTRKNUVocVAyLTBWV2JsRUNoSnYxdGJuNFg2d18tUkMwemc5ZC1yQjczQnFJMWhEcE9KNGUyQXhQdmFqX1BBcGRsRWJZLWNWcXBPcEJMUWhfbGJJVV9WN2lKRTlZdzVjZV9iVWw1NGJxMVBMLUlnWXJTYk1VRXRSRHlOMHlyLTRQN19LNko3X1dHN2hVVFFJYlk0ckxhckptRTcxZTdmNHlsSE5fUklMSngzVS1rZXRzS3lic01TTk5CbzRZNGk1VHFGMVVFSS1ZRDJScm5VclhUVDFiN3hWeWxMSlBZcTZ4OTB6YnF5UWs4Um9XTThHdi1YRzVkTzkxNVMxTVVub1lsejNwQkVQa2hkaUpvMTdMeWpn?oc=5",
+"link": "https://www.idnfinancials.com/kr/news/72606/esdm-2027%EB%85%84-%EB%8B%88%EC%BC%88-%EC%83%9D%EC%82%B0-%EC%A0%9C%ED%95%9C-%EC%B5%9C%EB%8C%80-%EB%AA%A9%ED%91%9C%EC%B9%98-2%EC%96%B5-5-000%EB%A7%8C-%ED%86%A4",
 "score": 5
 },
 {
 "stage": "final",
 "reason": "selected",
-"title": "2027년 인도네시아 니켈 원광 쿼터 추가 감축 발표",
-"source": "Steel and Stainless Steel News",
-"link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE13SWhpZVczWmxqVlVDb291N2RTQWZDSTBqXzZOd1J3M3QyZTB1V1JELVExRUlCSUVoRVdERGM4ejRyLV9BOE9NaS1RVDlBYkhmbXNrVlU1bmxSRjFvUTVwak9CQzQ0MWtodC1vazBaU1BXcmdmVWRj?oc=5",
-"score": 5
-},
-{
-"stage": "final",
-"reason": "selected",
-"title": "EU, 블랙매스 역외 유출 차단 추진…한국 수출 제한 및 수출세 부과 검토",
+"title": "EU, 블랙매스 역외 유출 차단 추진…한국 수출 제한·수출세 부과 검토",
 "source": "임팩트온",
 "link": "https://www.impacton.net/news/articleView.html?idxno=30948",
 "score": 5
@@ -9071,7 +9822,7 @@
 {
 "stage": "final",
 "reason": "selected",
-"title": "경기연구원 ‘폐배터리 10만 개 시대, 회수 책임은 없다’ 보고서 발표",
+"title": "경기연구원 ‘폐배터리 10만 개 시대, 회수 책임’ 보고서 발표",
 "source": "세이프투데이",
 "link": "http://www.safetoday.kr/news/articleViewAmp.html?idxno=112104",
 "score": 4
@@ -9087,15 +9838,15 @@
 {
 "stage": "final",
 "reason": "selected",
-"title": "전기차 폐배터리 급증 대비, 제조사 회수 의무화 골든타임 임박",
-"source": "AI경기방송",
-"link": "https://www.kfm.co.kr/news/2026120373868",
+"title": "2027년 인도네시아 니켈 원광 쿼터 추가 감축 발표",
+"source": "Steel and Stainless Steel News",
+"link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE13SWhpZVczWmxqVlVDb291N2RTQWZDSTBqXzZOd1J3M3QyZTB1V1JELVExRUlCSUVoRVdERGM4ejRyLV9BOE9NaS1RVDlBYkhmbXNrVlU1bmxSRjFvUTVwak9CQzQ0MWtodC1vazBaU1BXcmdmVWRj?oc=5",
 "score": 4
 },
 {
 "stage": "final",
 "reason": "selected",
-"title": "미쉐린 EUDR 전 세계 공급망 적용 및 에코플로 ESS 배터리 여권 시범 발급",
+"title": "[규제트래커] EU 탄소국경조정제도(CBAM) 적용 범위 확대 및 배터리 여권 시범 도입",
 "source": "임팩트온",
 "link": "https://www.impacton.net/news/articleView.html?idxno=30947",
 "score": 4
@@ -9103,25 +9854,9 @@
 {
 "stage": "final",
 "reason": "selected",
-"title": "2030년까지 전기차 폐배터리 10만개···“제조사에 회수 책임 부여해야”",
+"title": "2030년까지 전기차 폐배터리 10만 개… 제조사에 회수 책임 부여해야",
 "source": "경향신문",
 "link": "https://www.khan.co.kr/article/202612031310011/?utm_source=khan_rss&utm_medium=rss&utm_campaign=total_news",
-"score": 3
-},
-{
-"stage": "final",
-"reason": "selected",
-"title": "전기차 폐배터리 연간 10만개 전망...제조사 회수 책임은 없어",
-"source": "팩트공감",
-"link": "https://www.facton.co.kr/news/articleView.html?idxno=2817",
-"score": 3
-},
-{
-"stage": "final",
-"reason": "selected",
-"title": "SMM, 자카르타서 인도네시아 광물 정책 방향 및 2027년 금속 전망 세미나 개최",
-"source": "Media Nikel Indonesia",
-"link": "https://nikel.co.id/2026/12/02/smm-gelar-seminar-di-jakarta-bahas-arah-kebijakan-mineral-indonesia-dan-prospek-logam-2027/",
 "score": 3
 },
 {
@@ -9135,7 +9870,7 @@
 {
 "stage": "final",
 "reason": "selected",
-"title": "전기차 105만대의 그늘…경기연구원, 폐배터리 책임 공백에 경고",
+"title": "전기차 105만 대 시대, 경기연구원 폐배터리 책임 공백 경고",
 "source": "주간한국",
 "link": "chrome-error://chromewebdata/",
 "score": 3
@@ -9143,10 +9878,58 @@
 {
 "stage": "final",
 "reason": "selected",
+"title": "전기차 폐배터리 급증 대비, 제조사 회수 의무화 골든타임 임박",
+"source": "AI경기방송",
+"link": "https://www.kfm.co.kr/news/2026120373868",
+"score": 3
+},
+{
+"stage": "final",
+"reason": "selected",
+"title": "전기차 폐배터리 연간 10만개 전망... 제조사 회수 책임은 없어",
+"source": "팩트공감",
+"link": "https://www.facton.co.kr/news/articleView.html?idxno=2817",
+"score": 2
+},
+{
+"stage": "final",
+"reason": "selected",
+"title": "FINI, RKAB 승인을 통한 니켈 생산 통제 지지",
+"source": "kontan.co.id",
+"link": "https://industri.kontan.co.id/news/fini-dukung-pengendalian-produksi-nikel-lewat-persetujuan-rkab",
+"score": 2
+},
+{
+"stage": "final",
+"reason": "selected",
+"title": "416개 니켈 기업, 2027년 RKAB 신청… 총 생산 신청량 7억 5,000만 톤 도달",
+"source": "kontan.co.id",
+"link": "https://industri.kontan.co.id/news/416-perusahaan-nikel-ajukan-rkab-2027-total-permohonan-produksi-capai-750-juta-ton",
+"score": 2
+},
+{
+"stage": "final",
+"reason": "selected",
+"title": "인도네시아, 과잉 공급 억제 위해 2027년 니켈 광석 생산량 2억 2,500만~2억 5,000만 톤 전망",
+"source": "Yieh Corp.",
+"link": "https://yieh.com/en/News/indonesia-projects-2027-nickel-ore-output-at-225-250-million-tons-to-curb-oversupply/163695",
+"score": 2
+},
+{
+"stage": "final",
+"reason": "selected",
 "title": "K-GX 시대, ‘핵심광물’ 공급망 리스크 관리 시급",
 "source": "한국경제",
 "link": "https://www.hankyung.com/article/202610166036G",
-"score": 3
+"score": 2
+},
+{
+"stage": "final",
+"reason": "selected",
+"title": "상하이색색망(SMM), 자카르타서 인도네시아 광물 정책 및 2027년 금속 전망 세미나 개최",
+"source": "Media Nikel Indonesia",
+"link": "https://nikel.co.id/2026/12/02/smm-gelar-seminar-di-jakarta-bahas-arah-kebijakan-mineral-indonesia-dan-prospek-logam-2027/",
+"score": 2
 },
 {
 "stage": "final",
@@ -9159,7 +9942,7 @@
 {
 "stage": "final",
 "reason": "selected",
-"title": "코솔러스, CES 2027서 유도가열 기술 활용한 폐배터리 흑연 재생 기술 공개 예정",
+"title": "코솔러스, CES 2027서 유도가열 기술 활용한 폐배터리 음극재 흑연 재활용 기술 공개 예정",
 "source": "에이빙",
 "link": "https://kr.aving.net/news/articleView.html?idxno=1817702",
 "score": 4
@@ -9167,7 +9950,15 @@
 {
 "stage": "final",
 "reason": "selected",
-"title": "오클라호마시티 리튬이온배터리 재활용 공장에서 합선으로 화재 발생",
+"title": "진달리 리튬, 오리건 프로젝트서 마그네슘 부산물 회수 가능성 확인… 비용 및 배출 저감 기대",
+"source": "SMM Metal",
+"link": "https://news.metal.com/newscontent/ZBFDFIWI3ZDNYG3SZQ5FX7MVE6KQTWLGWAHNZHQ-jindalee-lithium-discovers-magnesium-byproduct-potential-at-oregon-project-reducing-costs-and-emissions",
+"score": 3
+},
+{
+"stage": "final",
+"reason": "selected",
+"title": "미국 오클라호마시티 리튬이온 배터리 재활용 공장에서 단락으로 인한 화재 발생",
 "source": "KOKH",
 "link": "https://okcfox.com/news/local/short-circuit-sparks-lithium-ion-battery-fire-at-okc-recycling-plant-wednesday-afternoon",
 "score": 3
@@ -9179,14 +9970,6 @@
 "source": "Canadian Mining Journal",
 "link": "https://www.canadianminingjournal.com/news/lithium-ark-hits-99-9-purity-in-lithium-carbonate-test/",
 "score": 3
-},
-{
-"stage": "final",
-"reason": "selected",
-"title": "진달리 리튬, 오리건 프로젝트서 마그네슘 부산물 회수 가능성 발견… 비용 및 배출 저감",
-"source": "SMM Metal",
-"link": "https://news.metal.com/newscontent/ZBFDFIWI3ZDNYG3SZQ5FX7MVE6KQTWLGWAHNZHQ-jindalee-lithium-discovers-magnesium-byproduct-potential-at-oregon-project-reducing-costs-and-emissions",
-"score": 2
 }
 ]
 }
