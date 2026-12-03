@@ -127,7 +127,7 @@ GOOGLE_FEEDS = [
     # 헝가리·폴란드(해외법인 소재지) / 칠레(리튬) / 독일(EU 재활용)
     {"q": "nikel smelter OR RKAB nikel OR hilirisasi nikel", "lang": "id", "gl": "ID", "ceid": "ID:id"},
     {"q": "daur ulang baterai OR baterai kendaraan listrik", "lang": "id", "gl": "ID", "ceid": "ID:id"},
-    {"q": "电池回收 OR 黑粉 OR 退役电池",            "lang": "zh", "gl": "CN", "ceid": "CN:zh-Hans"},
+    {"q": "电池回收 OR 退役动力电池 OR 锂电池回收",  "lang": "zh", "gl": "CN", "ceid": "CN:zh-Hans"},
     {"q": "碳酸锂 OR 硫酸镍 OR 硫酸钴",              "lang": "zh", "gl": "CN", "ceid": "CN:zh-Hans"},
     {"q": "電池 リサイクル OR ブラックマス",          "lang": "ja", "gl": "JP", "ceid": "JP:ja"},
     {"q": "akkumulátor gyár OR akkumulátor újrahasznosítás", "lang": "hu", "gl": "HU", "ceid": "HU:hu"},
@@ -297,7 +297,7 @@ WHITELIST = [
     "电池", "回收", "锂", "镍", "钴", "宁德时代", "比亚迪",
     "リサイクル", "電池", "リチウム", "ニッケル", "コバルト",
     # 2026-12 현지어 검색 대응
-    "黑粉", "退役电池", "碳酸锂", "硫酸镍", "硫酸钴", "前驱体", "正极",
+    "退役电池", "碳酸锂", "硫酸镍", "硫酸钴", "前驱体", "正极",
     "ブラックマス", "硫酸ニッケル", "硫酸コバルト", "炭酸リチウム", "正極材",
     "baterai", "daur ulang", "smelter", "kuota",
     "akkumulátor", "lítium", "újrahasznosít",
@@ -364,7 +364,8 @@ _SCORE_COMPANY = [
 # 2026-12 추가: 현지어 검색 결과도 영어·한국어 기사와 같은 기준으로 점수를 받도록
 _SCORE_LOCAL = [
     # 중국어
-    ("电池回收", 12), ("黑粉", 12), ("退役电池", 10), ("梯次利用", 6), ("回收", 6),
+    ("电池回收", 12), ("退役电池", 10), ("退役动力电池", 10), ("梯次利用", 6), ("回收", 6),
+    # "黑粉"은 중국어 속어로 '안티팬' 뜻도 있어 제외 (2026-12 IT 기사 오유입 사례)
     ("碳酸锂", 8), ("氢氧化锂", 8), ("硫酸镍", 8), ("硫酸钴", 8),
     ("锂", 4), ("镍", 4), ("钴", 4), ("前驱体", 5), ("正极", 5), ("出口", 4),
     # 일본어
@@ -1596,9 +1597,17 @@ MIN_SCORE    = 10   # 이 점수 미만은 제외
 _KO_PARTICLE = re.compile(r"(으로|에서|에게|까지|부터|이다|이며|하는|한다|했다|은|는|이|가|을|를|에|의|도|로|과|와|만)$")
 
 
+_CJK_RUN = re.compile(r"[\u3040-\u30ff\u4e00-\u9fff]{2,}")
+
+
 def _issue_tokens(title: str) -> set:
     out = set()
     for w in _sig_words(title):
+        if re.search(r"[\u3040-\u30ff\u4e00-\u9fff]", w):
+            # 중국어·일본어는 띄어쓰기가 없어 제목 전체가 한 단어가 된다 → 2글자 단위로 쪼갬
+            for run in _CJK_RUN.findall(w):
+                out.update(run[i:i + 2] for i in range(len(run) - 1))
+            continue
         if re.search(r"[가-힣]", w):
             w = _KO_PARTICLE.sub("", w)
         if len(w) >= 2:
@@ -1670,6 +1679,9 @@ async def _page_body(page, url: str) -> str:
         return ""
 
 
+MAX_PER_SOURCE = 4
+
+
 async def enrich_articles(articles):
     for a in articles:
         a["score"] = relevance_score(a)
@@ -1686,6 +1698,20 @@ async def enrich_articles(articles):
     pool = [a for a in articles if a not in smm and a not in sungeel]
     pool = [a for a in pool if a["score"] >= MIN_SCORE]
     pool = _cluster_issues(pool)
+    # 같은 매체가 본문 추출 자리를 독점하지 않게 매체당 상한 (현지어 검색 추가 후
+    # 'Media Nikel Indonesia' 한 곳이 18자리를 차지한 사례). 전문 매체 피드는 제외.
+    per_src, capped = {}, []
+    for a in pool:
+        src = (a.get("source") or "").strip().lower()
+        if not a.get("priority") and src:
+            per_src[src] = per_src.get(src, 0) + 1
+            if per_src[src] > MAX_PER_SOURCE:
+                _audit("score", "source_cap", a)
+                continue
+        capped.append(a)
+    if len(capped) < len(pool):
+        print(f"  매체당 상한({MAX_PER_SOURCE}건): {len(pool) - len(capped)}건 제외")
+    pool = capped
     pool.sort(key=lambda x: (-x["score"],
                              -(x.get("pub_date") or datetime.min).timestamp()))
 
