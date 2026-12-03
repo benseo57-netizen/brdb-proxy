@@ -3216,36 +3216,24 @@ def build_email(data, price_data=None, usd_cny=7.25, web_url=""):
     today = now_kst().strftime("%Y년 %m월 %d일")
     wd    = "월화수목금토일"[now_kst().weekday()]
     arts  = data.get("articles", [])
-    top   = _email_top_articles(arts)
 
     # 받은편지함 미리보기 문구 (본문에는 안 보임)
-    preheader = " · ".join(a.get("title", "") for a in top[:3])[:140]
+    preheader = " · ".join(t.get("title", "") for t in data.get("trends", [])[:3])[:140]
 
-    # 1) 주요 기사
-    top_html = ""
-    for i, a in enumerate(top):
-        fg, bg = _TAG_CHIP.get(a.get("tag", ""), (_E_INK2, "#eef2f7"))
-        also   = a.get("also") or []
-        meta   = " · ".join(x for x in [a.get("source", ""), a.get("date", ""),
-                                         a.get("region", "")] if x)
-        if also:
-            meta += f" · 외 {len(also)}개 매체 보도"
+    # 1) 오늘의 산업 흐름
+    tr_html = ""
+    for i, t in enumerate(data.get("trends", [])):
         sep = f"border-top:1px solid {_E_LINE};" if i else ""
-        top_html += f"""
-    <tr><td style="{sep}padding:16px 0;">
-      <span style="display:inline-block;padding:2px 8px;border-radius:4px;background-color:{bg};
-            color:{fg};font-size:11px;font-weight:700;{_EF}">{esc(a.get('tag', ''))}</span>
-      <a href="{esc(a.get('link', ''))}" target="_blank"
-         style="display:block;margin:8px 0 6px;font-size:16px;font-weight:700;line-height:1.45;
-                color:{_E_INK};text-decoration:none;{_EF}">{esc(a.get('title', ''))}</a>
-      <p style="margin:0 0 6px;font-size:14px;line-height:1.65;color:{_E_INK2};{_EF}">{esc(a.get('summary', ''))}</p>
-      <p style="margin:0;font-size:12px;color:{_E_INK3};{_EF}">{esc(meta)}</p>
+        tr_html += f"""
+    <tr><td style="{sep}padding:14px 0;">
+      <p style="margin:0 0 6px;font-size:15px;font-weight:700;line-height:1.5;color:{_E_INK};{_EF}">{esc(t.get('title', ''))}</p>
+      <p style="margin:0;font-size:14px;line-height:1.7;color:{_E_INK2};{_EF}">{esc(t.get('body', ''))}</p>
     </td></tr>"""
-    top_sec = ""
-    if top_html:
-        top_sec = _email_sec("오늘의 주요 기사", f"{len(top)}건") + f"""
+    tr_sec = ""
+    if tr_html:
+        tr_sec = _email_sec("오늘의 산업 흐름") + f"""
   <tr><td style="padding:0 30px;">
-    <table width="100%" cellpadding="0" cellspacing="0" border="0">{top_html}</table>
+    <table width="100%" cellpadding="0" cellspacing="0" border="0">{tr_html}</table>
   </td></tr>"""
 
     # 2) 시사점
@@ -3275,21 +3263,29 @@ def build_email(data, price_data=None, usd_cny=7.25, web_url=""):
     by_tag = {}
     for a in arts:
         by_tag[a.get("tag", "")] = by_tag.get(a.get("tag", ""), 0) + 1
-    tag_line = " &nbsp;·&nbsp; ".join(f"{esc(t)} <b>{by_tag[t]}</b>" for t in TAG_ORDER if by_tag.get(t))
+    tag_line = " &nbsp;·&nbsp; ".join(f'{esc(t)} <b style="color:#ffffff;">{by_tag[t]}</b>'
+                                      for t in TAG_ORDER if by_tag.get(t))
     n_trend  = len(data.get("trends", []))
     cta = f"""
-  <tr><td style="padding:34px 30px 10px;text-align:center;">
-    <p style="margin:0 0 6px;font-size:15px;font-weight:700;color:{_E_INK};{_EF}">
-      전체 기사 {len(arts)}건 · 산업 흐름 {n_trend}건은 웹에서</p>
-    <p style="margin:0 0 18px;font-size:12px;line-height:1.7;color:{_E_INK3};{_EF}">{tag_line}</p>
-    <table cellpadding="0" cellspacing="0" border="0" align="center"><tr>
-      <td bgcolor="{_E_ACC}" style="background-color:{_E_ACC};border-radius:8px;">
-        <a href="{web_url}" target="_blank"
-           style="display:inline-block;padding:15px 34px;font-size:15px;font-weight:700;
-                  color:#ffffff;text-decoration:none;{_EF}">전체 브리프 열기 &rarr;</a>
-      </td></tr></table>
-    <p style="margin:14px 0 0;font-size:12px;color:{_E_INK3};{_EF}">
-      주제별 상위 3건 + 나머지 펼쳐보기 · 30일 시세 추이 · CSV 내려받기</p>
+  <tr><td style="padding:34px 30px 8px;">
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="{_E_INK}"
+           style="background-color:{_E_INK};border-radius:12px;">
+      <tr><td style="padding:30px 26px 28px;text-align:center;">
+        <p style="margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:2px;color:#8fb3ff;{_EF}">
+          TODAY'S FULL BRIEF</p>
+        <p style="margin:0 0 6px;font-size:19px;font-weight:700;line-height:1.45;color:#ffffff;{_EF}">
+          오늘 선별된 기사 {len(arts)}건은 웹에서 확인하세요</p>
+        <p style="margin:0 0 22px;font-size:12px;line-height:1.7;color:#a9b6c8;{_EF}">{tag_line}</p>
+        <table width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+          <td align="center" bgcolor="#ffd43b" style="background-color:#ffd43b;border-radius:10px;">
+            <a href="{web_url}" target="_blank"
+               style="display:block;padding:20px 12px;font-size:19px;font-weight:800;
+                      color:{_E_INK};text-decoration:none;{_EF}">전체 브리프 열기 &rarr;</a>
+          </td></tr></table>
+        <p style="margin:16px 0 0;font-size:12px;color:#a9b6c8;{_EF}">
+          주제별 기사 · 원문 링크 · 30일 시세 추이 · CSV 내려받기</p>
+      </td></tr>
+    </table>
   </td></tr>"""
 
     return f"""<!DOCTYPE html>
@@ -3326,13 +3322,13 @@ def build_email(data, price_data=None, usd_cny=7.25, web_url=""):
         BATTERY RECYCLING DAILY BRIEF</p>
       <p style="margin:0;font-size:24px;font-weight:700;color:#ffffff;{_EF}">{today} ({wd})</p>
       <p style="margin:10px 0 0;font-size:13px;color:#a9b6c8;{_EF}">
-        기사 {len(arts)}건 중 주요 {len(top)}건 · 시사점 {len(data.get('insights', []))}개</p>
+        선별 기사 {len(arts)}건 · 산업 흐름 {len(data.get('trends', []))}건 · 시사점 {len(data.get('insights', []))}개</p>
     </td>
   </tr>
 
-  {top_sec}
-  {ins_sec}
   {price_sec}
+  {tr_sec}
+  {ins_sec}
   {cta}
 
   <tr>
