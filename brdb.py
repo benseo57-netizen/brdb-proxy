@@ -1476,7 +1476,7 @@ async def _page_body(page, url: str) -> str:
         await page.wait_for_timeout(2500)
         txt = await page.evaluate("() => (document.querySelector('main')||document.body).innerText")
         txt = re.split(r"\n(?:Related News|Register to Continue Reading)\n", txt)[0]
-        return txt.strip()[:3000] if len(txt.strip()) > 200 else ""
+        return txt.strip()[:3000] if len(txt.strip()) > 100 else ""
     except Exception as e:
         print(f"  페이지 직접 읽기 실패: {str(e)[:80]}")
         return ""
