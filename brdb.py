@@ -585,6 +585,88 @@ def save_last_run():
                   f, ensure_ascii=False, indent=1)
     print(f"  실행 기록 저장: {LAST_RUN_JSON}")
 
+
+# ------------------------------------------------------------
+# 이미 보낸 기사 기록 (실행 간 중복 방지)
+#   수집 창은 '최소 24시간'이라, 하루에 두 번 돌리거나 정기 실행과
+#   수동 실행이 겹치면 같은 기사가 다시 실린다. 실제 발송한 기사의
+#   링크·제목을 5일간 기록하고, 다음 실행에서 판정 전에 뺀다.
+#   TEST 모드는 읽기만 하고 기록하지 않는다.
+# ------------------------------------------------------------
+SENT_JSON      = "docs/data/sent.json"
+SENT_KEEP_DAYS = 5
+
+
+def _link_norm(u: str) -> str:
+    u = (u or "").strip().lower()
+    u = re.sub(r"^https?://(www\.|m\.)?", "", u)
+    u = re.sub(r"[?&](utm_[^=&]+|fbclid|gclid|ref)=[^&]*", "", u)
+    return u.rstrip("/?&")
+
+
+def _title_norm(t: str) -> str:
+    return re.sub(r"[\W_]+", "", _strip_source_suffix(t or "").lower())
+
+
+def load_sent() -> dict:
+    sent = {"links": {}, "titles": {}, "recent": []}
+    try:
+        with open(SENT_JSON, encoding="utf-8") as f:
+            d = json.load(f)
+        for k in sent:
+            sent[k] = d.get(k, sent[k])
+        return sent
+    except FileNotFoundError:
+        pass
+    except Exception as ex:
+        print(f"  W 발송 기록 읽기 실패({ex}) - 빈 기록으로 진행")
+        return sent
+    # 첫 실행: 마지막으로 발송한 웹 페이지의 기사 링크로 기록을 시작한다
+    try:
+        h = open("docs/index.html", encoding="utf-8").read()
+        day = now_kst().strftime("%Y-%m-%d")
+        for href, title in re.findall(r'class="ttl" href="([^"]+)"[^>]*>(.*?)</a>', h, re.S):
+            sent["links"][_link_norm(html_lib.unescape(href))] = day
+            sent["recent"].append({"date": day, "title": html_lib.unescape(title).strip()})
+        print(f"  발송 기록 없음 - 직전 웹 페이지에서 {len(sent['links'])}건으로 시작")
+    except Exception:
+        pass
+    return sent
+
+
+def save_sent(sent: dict, arts: list):
+    day = now_kst().strftime("%Y-%m-%d")
+    for a in arts:
+        for u in [a.get("link")] + [x.get("link") for x in a.get("also", [])]:
+            if u:
+                sent["links"][_link_norm(u)] = day
+        if a.get("orig_title"):
+            sent["titles"][_title_norm(a["orig_title"])] = day
+        sent["recent"].append({"date": day, "title": a.get("title", "")})
+    old = (now_kst() - timedelta(days=SENT_KEEP_DAYS)).strftime("%Y-%m-%d")
+    sent["links"]  = {k: v for k, v in sent["links"].items() if v >= old}
+    sent["titles"] = {k: v for k, v in sent["titles"].items() if v >= old}
+    sent["recent"] = [r for r in sent["recent"] if r.get("date", "") >= old]
+    os.makedirs(os.path.dirname(SENT_JSON), exist_ok=True)
+    with open(SENT_JSON, "w", encoding="utf-8") as f:
+        json.dump(sent, f, ensure_ascii=False, indent=0)
+    print(f"  발송 기록 저장: 링크 {len(sent['links'])}건 (최근 {SENT_KEEP_DAYS}일)")
+
+
+def drop_already_sent(articles: list, sent: dict) -> list:
+    out, n = [], 0
+    for a in articles:
+        keys = [_link_norm(a.get("real_url") or ""), _link_norm(a.get("link") or "")]
+        if any(k and k in sent["links"] for k in keys) or \
+           _title_norm(a["title"]) in sent["titles"]:
+            n += 1
+            _audit("history", "already_sent", a)
+            continue
+        out.append(a)
+    if n:
+        print(f"  이전 브리프에 이미 실린 기사 {n}건 제외")
+    return out
+
 def _fmt(val, prefix="") -> str:
     if val is None:
         return "—"
@@ -2088,9 +2170,89 @@ def _synthesize(kept: list, price_data, usd_cny) -> dict:
         return {"trends": [], "insights": []}
 
 
-def analyze(articles, price_data: dict = None, usd_cny: float = 7.25):
+DEDUP_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "groups":  {"type": "array", "items": {
+            "type": "object",
+            "properties": {"ids": {"type": "array", "items": {"type": "integer"}}},
+            "required": ["ids"]}},
+        "repeats": {"type": "array", "items": {
+            "type": "object",
+            "properties": {"id": {"type": "integer"}, "reason": {"type": "string"}},
+            "required": ["id", "reason"]}},
+    },
+    "required": ["groups", "repeats"],
+}
+
+
+def _dedup(kept: list, recent: list) -> list:
+    """배치를 넘나드는 같은 사건 묶기 + 이전 브리프와 같은 사건 표시.
+
+    배치별 판정은 다른 배치의 기사를 못 보므로, 언어가 다른 같은 사건
+    (예: 코솔러스 한국어·영어 기사)이 둘 다 실렸다. 판정이 끝난 뒤
+    한국어 제목·요약만 모아 한 번 더 묻는다.
+      groups : 같은 사건 → 대표 1건만 카드로, 나머지는 '관련 보도' 링크로 붙인다.
+      repeats: 이전 브리프에 실린 사건과 같고 새 사실이 없음 → 점수 2로 낮춰 접힌 목록으로.
+    """
+    if len(kept) < 2:
+        return kept
+    listing = "\n".join(f"[id={i}] {a['_t']['title_ko']} ({a.get('source','')}) - "
+                        f"{a['_t']['summary'][:160]}" for i, a in enumerate(kept))
+    prev = "\n".join(f"- {r['title']}" for r in recent[-60:]) or "없음"
+    prompt = f"""배터리 산업 뉴스 편집자입니다. JSON만 출력하세요.
+
+[오늘 기사]
+{listing}
+
+[최근 며칠 브리프에 이미 실린 기사 제목]
+{prev}
+
+1) groups: 오늘 기사 중 같은 사건(같은 회사의 같은 발표, 같은 정책 결정, 같은 보고서)을 다룬
+   기사끼리 id를 묶을 것. 언어·매체가 달라도 같은 사건이면 묶음. 2건 이상인 묶음만.
+   같은 주제라도 사건이 다르면(예: 니켈 쿼터 발표 vs 니켈 기준가 발표) 묶지 말 것.
+2) repeats: 이미 실린 기사와 같은 사건이고 오늘 기사에 새 사실(새 수치·결정·진행)이 없는 id.
+   새 진행이 있으면 넣지 말 것."""
+    try:
+        res = _gemini_json(prompt, DEDUP_SCHEMA)
+    except Exception as ex:
+        print(f"  W 중복 정리 실패: {ex} - 건너뜀")
+        return kept
+    drop = set()
+    for g in (res.get("groups") or []):
+        ids = sorted({i for i in (g.get("ids") or []) if isinstance(i, int) and 0 <= i < len(kept)} - drop)
+        if len(ids) < 2:
+            continue
+        # 대표: 점수 → 같은 이슈 보도 수 → 요약 길이
+        ids.sort(key=lambda i: (-kept[i]["_t"]["score"], -kept[i].get("issue_count", 1),
+                                -len(kept[i]["_t"].get("summary", ""))))
+        lead = kept[ids[0]]
+        lead.setdefault("_also", [])
+        for i in ids[1:]:
+            o = kept[i]
+            lead["_also"].append({"source": o.get("source", ""),
+                                  "link": o.get("real_url") or o.get("link", "")})
+            lead["_also"] += o.get("_also", [])
+            lead["_t"]["score"] = max(lead["_t"]["score"], o["_t"]["score"])
+            drop.add(i)
+            _audit("dedup2", "merged_into", o, lead=lead["title"])
+    for r in (res.get("repeats") or []):
+        i = r.get("id")
+        if isinstance(i, int) and 0 <= i < len(kept) and i not in drop:
+            kept[i]["_t"]["score"] = min(kept[i]["_t"]["score"], TRIAGE_KEEP)
+            kept[i]["_t"]["repeat"] = True
+            _audit("dedup2", "repeat", kept[i], why=r.get("reason", ""))
+    out = [a for i, a in enumerate(kept) if i not in drop]
+    n_rep = sum(1 for a in out if a["_t"].get("repeat"))
+    print(f"  중복 정리: 같은 사건 {len(drop)}건 통합, 이전 보도 반복 {n_rep}건 접기")
+    return out
+
+
+def analyze(articles, price_data: dict = None, usd_cny: float = 7.25, sent: dict = None):
+    sent = sent or {"links": {}, "titles": {}, "recent": []}
+    articles = drop_already_sent(list(articles), sent)
     print(f"\n[Gemini 판정] 후보 {len(articles)}건")
-    judged = _triage(list(articles))
+    judged = _triage(articles)
 
     sk = ("성일하이텍", "sungeel")
     kept = []
@@ -2102,6 +2264,9 @@ def analyze(articles, price_data: dict = None, usd_cny: float = 7.25):
                why=t.get("why", ""))
         if t["score"] >= TRIAGE_KEEP:
             kept.append(a)
+
+    time.sleep(4)
+    kept = _dedup(kept, sent.get("recent", []))
 
     tag_rank = {t: i for i, t in enumerate(TAG_ORDER)}
     kept.sort(key=lambda a: (tag_rank.get(a["_t"]["tag"], 99),
@@ -2124,6 +2289,8 @@ def analyze(articles, price_data: dict = None, usd_cny: float = 7.25):
         "stage":   a["_t"].get("stage", ""),
         "score":   a["_t"].get("score", 0),
         "orig_title": a["title"],
+        "repeat":  bool(a["_t"].get("repeat")),
+        "also":    a.get("_also", []),
     } for a in kept]
     return {"articles": arts,
             "trends":   (syn or {}).get("trends", []) if isinstance(syn, dict) else [],
@@ -2329,6 +2496,9 @@ _WEB_CSS = """
   .card.compact .ttl{font-size:15.5px}
   .ttl:hover{color:var(--accent)}
   .sum{margin:9px 0 0;font-size:14.5px;line-height:1.72;color:var(--ink-2)}
+  .also{margin:6px 0 0;font-size:12.5px;color:var(--ink-3)}
+  .also a{color:var(--ink-3);text-decoration:underline}
+  .region.rep{background:rgba(15,39,68,.06);color:var(--ink-3);margin-right:6px}
   .empty{color:var(--ink-3);font-size:14px}
 
   /* ---- 흐름 · 시사점 ---- */
@@ -2633,6 +2803,13 @@ def build_web(data, price_data=None, usd_cny=7.25, hist=None, in_archive=False):
                   if a.get("region") else "")
         summ   = (f'<p class="sum">{esc(a.get("summary", ""))}</p>'
                   if a.get("summary") else "")
+        also   = a.get("also") or []
+        if also:
+            links = ", ".join(f'<a href="{esc(x.get("link", ""))}" target="_blank" rel="noopener">'
+                              f'{esc(x.get("source", "") or "링크")}</a>' for x in also[:6])
+            summ += f'<p class="also">같은 소식: {links}</p>'
+        if a.get("repeat"):
+            region = '<span class="region rep">이전 보도 후속</span>' + region
         return f"""
         <article class="card glass{' compact' if compact else ''}">
           <div class="meta">{region}<span>{esc(a.get('source', ''))} · {esc(a.get('date', ''))}</span></div>
@@ -3238,7 +3415,8 @@ async def main():
         return
 
     articles = await enrich_articles(articles)
-    data     = _normalize_brief(analyze(articles, price_data=price_data, usd_cny=usd_cny))
+    sent     = load_sent()
+    data     = _normalize_brief(analyze(articles, price_data=price_data, usd_cny=usd_cny, sent=sent))
 
     from collections import Counter
     arts = data.get("articles", [])
@@ -3283,6 +3461,7 @@ async def main():
                            usd_cny=usd_cny, web_url=web_url))
     if not TEST_MODE:
         save_last_run()     # 발송까지 성공했을 때만 기록 → 실패 구간은 다음 실행이 덮음
+        save_sent(sent, data.get("articles", []))
     print("=== 완료 ===")
 
 
