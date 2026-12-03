@@ -3453,7 +3453,7 @@ def _skip_backup_schedule() -> bool:
     return False
 
 
-BACKUP_GAP = timedelta(hours=22)
+BACKUP_GAP = timedelta(hours=25)   # 외부 크론(매일 06시)이 성공했으면 다음 날 06시까지 최대 24시간이라 그보다 길 때만 백업 실행
 
 
 async def main():
