@@ -1721,8 +1721,11 @@ def _gemini_json(prompt: str) -> dict:
 def analyze(articles, price_data: dict = None, usd_cny: float = 7.25):
     today = now_kst().strftime("%Y년 %m월 %d일")
 
-    smm_articles = [a for a in articles if "SMM" in a.get("source", "")][:3]
-    gen_articles = [a for a in articles if "SMM" not in a.get("source", "")]
+    # SMM 기사는 우선 검토 칸에 최대 6건, 넘치는 것은 일반 뉴스로 보낸다.
+    # (2026-12 수정: 예전에는 앞 3건만 넣고 나머지 SMM 기사는 Gemini에 아예 전달되지 않았다)
+    smm_all      = [a for a in articles if "SMM" in a.get("source", "")]
+    smm_articles = smm_all[:6]
+    gen_articles = [a for a in articles if "SMM" not in a.get("source", "")] + smm_all[6:]
 
     def fmt_article(i, a):
         du   = a.get("real_url") or a["link"]
