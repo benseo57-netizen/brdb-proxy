@@ -1151,7 +1151,9 @@ def _parse_feed(url: str, source_fixed: str = None, lang: str = "en",
             else:
                 src_el = entry.find("source")
                 source = src_el.text.strip() if src_el is not None else ""
-                if "metal.com" in link.lower():
+                # 구글 뉴스 경유 SMM 기사는 매체명이 'Shanghai Metals Market'으로 온다.
+                # 'SMM'으로 맞춰야 점수 가산·프롬프트의 SMM 우선 규칙이 적용된다.
+                if "metal.com" in link.lower() or "shanghai metals market" in source.lower():
                     source = "SMM Metal"
 
             lt, ls, ll = title.lower(), source.lower(), link.lower()
@@ -1177,6 +1179,11 @@ def _parse_feed(url: str, source_fixed: str = None, lang: str = "en",
                     _audit("filter", "noise_source", _a, hit=hit, feed=_q); continue
                 if any(p in ll_chk for p in NOISE_URL_PATHS):
                     _audit("filter", "noise_url", _a, feed=_q); continue
+
+            # 구글 경유 SMM 기사도 SMM RSS·목록과 같은 품목 기준(SMM_KEYWORDS)을 적용
+            # (철강·알루미늄·주석 등 SMM 일반 시황 차단)
+            if source == "SMM Metal" and not any(k in combined for k in SMM_KEYWORDS):
+                _audit("filter", "smm_offtopic", _a, feed=_q); continue
 
             # electrive=EV충전, Energy Storage News=ESS 전문지라
             # 전문지도 화이트리스트를 통과해야 함
