@@ -2348,7 +2348,8 @@ def analyze(articles, price_data: dict = None, usd_cny: float = 7.25, sent: dict
             t["rel"] = 5                             # 메인 3건 우선순위도 최상
             t["sungeel"] = True
         _audit("triage", f"score{t['score']}", a, tag=t.get("tag"), chain=t.get("stage"),
-               why=t.get("why", ""))
+               why=t.get("why", ""), rel=t.get("rel"), focus=t.get("focus"),
+               title_ko=t.get("title_ko"), sungeel=bool(t.get("sungeel")))
         if t["score"] >= TRIAGE_KEEP:
             kept.append(a)
 
