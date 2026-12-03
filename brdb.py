@@ -259,6 +259,7 @@ WHITELIST = [
     "retriev", "battery resources", "interco", "princeton nuenergy",
     "is eco solution", "fortum", "stena",
     "sk온", "sk on", "lg에너지솔루션", "lg energy solution", "삼성sdi",
+    "lg엔솔", "엔솔", "lges", "삼성 sdi", "포퓨처엠",
     "catl", "byd", "panasonic", "northvolt",
     "에코프로비엠", "에코프로", "포스코퓨처엠", "엘앤에프", "성일하이텍",
     "albemarle", "sqm", "ganfeng", "tianqi",
@@ -275,6 +276,8 @@ WHITELIST = [
 _SCORE_CORE = [
     ("블랙매스", 12), ("black mass", 12), ("폐배터리", 10), ("사용후배터리", 10),
     ("배터리 재활용", 12), ("battery recycl", 12), ("스크랩", 8), ("battery scrap", 10),
+    ("scrap battery", 10), ("scrap batteries", 10), ("spent battery", 10), ("spent batteries", 10),
+    ("end-of-life batter", 8),
     ("습식제련", 10), ("hydrometallurg", 10), ("hydromet", 8), ("hpal", 8),
     ("건식제련", 8), ("pyrometallurg", 8), ("direct recycling", 10),
     ("회수율", 6), ("recovery rate", 6), ("지불률", 10), ("payable", 8),
@@ -303,6 +306,7 @@ _SCORE_POLICY = [
     ("핵심광물", 7), ("critical mineral", 7),
     ("battery regulation", 7), ("battery passport", 7), ("recycled content", 8),
     ("관세", 5), ("tariff", 5), ("ira", 5), ("rkab", 8), ("quota", 5),
+    ("생산 제한", 8), ("production cap", 8), ("export ban", 8), ("수출 금지", 8), ("수출 중단", 8),
     ("폐기물관리법", 10), ("환경부", 5), ("산업부", 5),
     ("공급망", 5), ("supply chain", 5), ("합작", 6), ("joint venture", 6),
     ("인수", 5), ("acquisition", 5), ("증설", 5), ("착공", 5),
@@ -316,6 +320,7 @@ _SCORE_COMPANY = [
     ("stena", 8), ("li-cycle", 10), ("altilium", 8), ("tozero", 8),
     ("brunp", 9), ("邦普", 9), ("格林美", 9),
     ("catl", 5), ("byd", 4), ("lg에너지솔루션", 4), ("sk온", 4), ("삼성sdi", 4),
+    ("lg엔솔", 4), ("lg energy solution", 4), ("sk on", 4), ("samsung sdi", 4),
     ("에코프로비엠", 4), ("포스코퓨처엠", 4), ("엘앤에프", 4),
 ]
 
@@ -436,9 +441,29 @@ def extract_real_url(url):
     return url
 
 
+# 제목 비교에서 빼는 공통어: 매체명·정기물 꼬리표·날짜 (2026-12 추가)
+# SMM 정기 기사들이 " - Shanghai Metals Market", "[SMM Daily Review]", "December"
+# 같은 공통어만으로 서로 중복 판정돼 '폐배터리 시장 일일 동향'이 빠진 사례가 있었다.
+_GENERIC_TITLE_WORDS = {
+    "smm", "shanghai", "metals", "metal", "market", "daily", "review", "data",
+    "summary", "flash", "analysis", "news", "update", "weekly", "morning",
+    "meeting", "midday", "report", "price", "prices",
+    "january", "february", "march", "april", "may", "june", "july", "august",
+    "september", "october", "november", "december",
+    "jan", "feb", "mar", "apr", "jun", "jul", "aug", "sep", "sept", "oct", "nov", "dec",
+    "단독", "속보", "종합", "기획", "인터뷰",
+}
+
+
+def _strip_source_suffix(title: str) -> str:
+    """구글 뉴스 제목 끝 ' - 매체명' / ' | 매체명' 제거."""
+    return re.sub(r"\s+[-|–]\s+[^-|–]{2,60}$", "", title.strip())
+
+
 def _sig_words(title: str) -> set:
-    ws = re.sub(r'[^\w\s]', ' ', title.lower()).split()
-    return {w for w in ws if len(w) >= 2 and w not in _STOPWORDS}
+    ws = re.sub(r'[^\w\s]', ' ', _strip_source_suffix(title).lower()).split()
+    return {w for w in ws if len(w) >= 2 and w not in _STOPWORDS
+            and w not in _GENERIC_TITLE_WORDS and not re.fullmatch(r"(19|20)\d\d", w)}
 
 
 LAST_RUN_JSON   = "docs/data/last_run.json"   # 직전 성공 실행 시각 (커밋됨)
@@ -1144,10 +1169,13 @@ def _parse_feed(url: str, source_fixed: str = None, lang: str = "en",
                 _audit("filter", "stock_regex", _a, feed=_q); continue
 
             if not is_special:
-                hit = [x for x in NOISE_SOURCES if x in ls or x in ll]
+                # 구글 뉴스 경유 링크는 무작위 코드라 짧은 매체명(msn 등)이 우연히
+                # 걸린다(2026-12 실측). 구글 링크는 검사하지 않고 매체명만 본다.
+                ll_chk = "" if "news.google.com" in ll else ll
+                hit = [x for x in NOISE_SOURCES if x in ls or x in ll_chk]
                 if hit:
                     _audit("filter", "noise_source", _a, hit=hit, feed=_q); continue
-                if any(p in ll for p in NOISE_URL_PATHS):
+                if any(p in ll_chk for p in NOISE_URL_PATHS):
                     _audit("filter", "noise_url", _a, feed=_q); continue
 
             # electrive=EV충전, Energy Storage News=ESS 전문지라
