@@ -1,0 +1,38 @@
+{
+ "_note": "테스트 재현용: 2026-12-04 06시 정규 발송과 같은 수집 범위·같은 '직전 브리프'로 다시 돌린다",
+ "cutoff": "2026-12-02T20:16:54+00:00",
+ "recent": [
+  {
+   "date": "2026-12-03",
+   "title": "Fastmarkets to launch calculated FOB South America lithium carbonate, hydroxide prices"
+  },
+  {
+   "date": "2026-12-03",
+   "title": "GS건설, 폐배터리 사업 접고 AI데이터센터로…신사업 축 이동"
+  },
+  {
+   "date": "2026-12-03",
+   "title": "Nickel Industries completes US$169M Teluk Metal Industry stake purchase"
+  },
+  {
+   "date": "2026-12-03",
+   "title": "Nupur Recyclers plans ₹70 crore investment in 6,000-tonne LFP battery recycling plant in Haryana"
+  },
+  {
+   "date": "2026-12-03",
+   "title": "EU, 블랙매스 역외 유출 차단 추진…한국 수출 제한·수출세 부과 검토"
+  },
+  {
+   "date": "2026-12-03",
+   "title": "Indonesia to slash nickel ore quota to 250 million tonnes next year"
+  },
+  {
+   "date": "2026-12-03",
+   "title": "DRC artisanal cobalt miners fear deeper hardship as export ban takes effect"
+  },
+  {
+   "date": "2026-12-03",
+   "title": "Practical direct recycling of lithium-ion batteries via the state of recoverability"
+  }
+ ]
+}

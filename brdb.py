@@ -539,6 +539,10 @@ RUN_STARTED_UTC = datetime.utcnow()
 #   · 웹은 docs/test/index.html 에만 저장. 실제 브리핑·아카이브는 그대로
 #   · 실행 기록(last_run.json)을 남기지 않음 → 정기 실행 수집 범위에 영향 없음
 TEST_MODE = os.environ.get("BRIEF_TEST", "").lower() == "true"
+# 재현 모드(테스트 전용): docs/data/replay.json의 수집 시작 시각과 '직전 브리프'로 돌린다.
+# 이미 보낸 기사 제외를 끄므로, 지난 정규 발송과 같은 후보로 선별 방식을 비교할 수 있다.
+REPLAY_MODE = TEST_MODE and os.environ.get("BRIEF_REPLAY", "").lower() == "true"
+REPLAY_JSON = "docs/data/replay.json"
 
 # 테스트 모드 전용 감사 기록: 수집된 기사 전부와 각 단계에서 빠진 이유를
 # docs/test/audit.json 으로 남긴다 (필터·검색어 점검용). 정기 실행에선 기록 안 함.
@@ -567,6 +571,14 @@ def get_cutoff_utc() -> datetime:
     실행이 7~21시간씩 밀리면서 창 길이가 25~90시간으로 들쭉날쭉했다.
     """
     now = RUN_STARTED_UTC
+    if REPLAY_MODE:
+        try:
+            with open(REPLAY_JSON, encoding="utf-8") as f:
+                c = datetime.fromisoformat(json.load(f)["cutoff"])
+            print(f"  [재현 모드] 수집 시작 {c:%Y-%m-%d %H:%M} UTC 고정")
+            return c
+        except Exception as ex:
+            print(f"  W 재현 설정 읽기 실패({ex}) - 평소 규칙으로 진행")
     cutoff = now - CUTOFF_MIN_WINDOW
     try:
         with open(LAST_RUN_JSON, encoding="utf-8") as f:
@@ -2271,8 +2283,11 @@ def _dedup(kept: list, recent: list) -> list:
    같은 주제라도 사건이 다르면(예: 니켈 쿼터 발표 vs 니켈 기준가 발표) 묶지 말 것.
    여러 금속·여러 품목을 함께 다루는 시황 종합 기사(일일·주간 리뷰, 午评·早评·收评,
    Daily/Weekly Review, 금속 시황 정리)는 어떤 묶음에도 넣지 말 것.
-2) repeats: 이미 실린 기사와 같은 사건이고 오늘 기사에 새 사실(새 수치·결정·진행)이 없는 id.
-   새 진행이 있으면 넣지 말 것."""
+2) repeats: 이미 실린 기사와 같은 사건을 다룬 오늘 기사의 id. 매체·언어·제목 표현이 달라도
+   같은 회사의 같은 발표·같은 출하·같은 계약·같은 보고서면 같은 사건이다.
+   (예: 어제 "삼성SDI, 美서 LFP ESS 첫 출하"가 실렸으면 오늘 다른 매체의 "삼성SDI SBB 2.0 미국 출하"도 repeats)
+   예외: 이미 실린 내용에 없던 새 수치·새 결정·다음 단계 진행이 기사의 중심이면 넣지 말 것.
+   repeats는 삭제가 아니라 접힌 목록으로 내리는 것이므로, 애매하면 넣을 것."""
     try:
         res = _gemini_json(prompt, DEDUP_SCHEMA)
     except Exception as ex:
@@ -3532,6 +3547,13 @@ async def main():
 
     articles = await enrich_articles(articles)
     sent     = load_sent()
+    if REPLAY_MODE:
+        try:
+            with open(REPLAY_JSON, encoding="utf-8") as f:
+                sent = {"links": {}, "titles": {}, "recent": json.load(f).get("recent", [])}
+            print(f"  [재현 모드] 발송 기록 제외 끔, 직전 브리프 {len(sent['recent'])}건 기준")
+        except Exception as ex:
+            print(f"  W 재현 설정 읽기 실패({ex})")
     data     = _normalize_brief(analyze(articles, price_data=price_data, usd_cny=usd_cny, sent=sent))
 
     from collections import Counter
