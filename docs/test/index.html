@@ -252,7 +252,7 @@
     <h2 class="sec-h">SMM · LME 배터리 소재 시세</h2>
     <p class="sec-s">2026.12.03 · SMM 증치세 제외 · 품목 옆 태그가 시세 기준 시점</p>
     <div class="row">
-      <div><span class="pill down">LC 콘탱고 -2.4%</span><span class="pill down">Ni 콘탱고 -1.0%</span></div>
+      <div><span class="pill down">LC 콘탱고 -3.0%</span><span class="pill down">Ni 콘탱고 -1.3%</span></div>
       <button class="btn glass" onclick="dlCsv()">CSV 받기</button>
     </div>
     <div class="tbl panel">
@@ -269,11 +269,11 @@
           <td class="r"><span class="chg up">▲ 3.04%</span></td>
         </tr>
         <tr>
-          <td><div class="nm">니켈<span class="tag">12.01 종가</span></div>
+          <td><div class="nm">니켈<span class="tag">12.02 종가</span></div>
               <div class="sub">LME Nickel</div></td>
-          <td class="r"><div class="num">$16,030</div>
-              <div class="sub">CNY 106,768</div></td>
-          <td class="r"><span class="chg up">▲ 1.97%</span></td>
+          <td class="r"><div class="num">$15,650</div>
+              <div class="sub">CNY 104,237</div></td>
+          <td class="r"><span class="chg down">▼ 2.37%</span></td>
         </tr>
         <tr>
           <td><div class="nm">TG 탄산리튬<span class="tag">12.02 고시</span></div>
@@ -290,18 +290,18 @@
           <td class="r"><span class="chg up">▲ 1.76%</span></td>
         </tr><tr class="grp"><td colspan="3">선물 · USD/CNY 6.66</td></tr>
         <tr>
-          <td><div class="nm">탄산리튬<span class="tag stale">12.02 08:04 KST 전일</span></div>
+          <td><div class="nm">탄산리튬<span class="tag">12.03 02:03 KST 장외</span></div>
               <div class="sub">LC 주력연속</div></td>
-          <td class="r"><div class="num">$11,411</div>
-              <div class="sub">CNY 76,000</div></td>
-          <td class="r"><span class="chg up">▲ 2.04%</span></td>
+          <td class="r"><div class="num">$11,477</div>
+              <div class="sub">CNY 76,442</div></td>
+          <td class="r"><span class="chg up">▲ 0.07%</span></td>
         </tr>
         <tr>
-          <td><div class="nm">니켈<span class="tag">12.01 종가</span></div>
+          <td><div class="nm">니켈<span class="tag">12.02 종가</span></div>
               <div class="sub">LME·3M</div></td>
-          <td class="r"><div class="num">$16,185</div>
-              <div class="sub">CNY 107,800</div></td>
-          <td class="r"><span class="chg up">▲ 2.11%</span></td>
+          <td class="r"><div class="num">$15,850</div>
+              <div class="sub">CNY 105,569</div></td>
+          <td class="r"><span class="chg down">▼ 2.07%</span></td>
         </tr></tbody>
       </table>
     </div>
@@ -331,7 +331,7 @@
       <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
       <script>
 (function() {
-  const D = {"labels": ["11-02", "11-03", "11-04", "11-05", "11-07", "11-08", "11-09", "11-10", "11-11", "11-12", "11-13", "11-14", "11-15", "11-16", "11-17", "11-18", "11-19", "11-20", "11-21", "11-22", "11-23", "11-24", "11-25", "11-26", "11-27", "11-28", "11-29", "11-30", "12-02", "12-03"], "ni": [15240.0, 15260.0, 15200.0, 15465.0, 16095.0, 16095.0, 16095.0, 16190.0, 15875.0, 15930.0, 16010.0, 16025.0, 16025.0, 16025.0, 15805.0, 15790.0, 15800.0, 15800.0, 15310.0, 15310.0, 15310.0, 15215.0, 15060.0, 15035.0, 15665.0, 15745.0, 15745.0, 15745.0, 15720.0, 16030.0], "ni_3m": [15425, 15500, 15375, 15675, 16280, 16280, 16280, 16400, 16075, 16140, 16215, 16230, 16230, 16230, 16000, 15990, 15985, 15985, 15490, 15490, 15490, 15380, 15295, 15210, 15770, 15845, 15845, 15845, 15850, 16185], "co": [5836.56, 5849.16, 5829.22, 5820.34, 5837.58, 5837.58, 6016.42, 6350.31, 6542.21, 6547.78, 6841.48, 6841.48, 6841.48, 6842.0, 6983.45, 6981.77, 6980.09, 6955.33, 6955.33, 6955.33, 6974.85, 7780.39, 8180.24, 8968.47, 9382.14, 9382.14, 9382.14, 9856.37, 9861.12, 10143.54], "co_metal": [28471, 28532, 28435, 28392, 28476, 28476, 29348, 30977, 31913, 31940, 33373, 33373, 33373, 33376, 34066, 34057, 34049, 33928, 33928, 33928, 34024, 37953, 39904, 43749, 45767, 45767, 45767, 48080, 48103, 49481], "li_ind": [11964.96, 12017.0, 11850.31, 11693.59, 11953.14, 11953.14, 11794.83, 11635.63, 11518.25, 11554.52, 11843.07, 11843.07, 11843.07, 11471.97, 11432.9, 11809.16, 11739.85, 11718.07, 11718.07, 11718.07, 11624.75, 11610.73, 11026.7, 11041.19, 10826.06, 10826.06, 10826.06, 10955.22, 10967.17, 11147.92], "li_bat": [12402.7, 12455.19, 12287.01, 12130.11, 12389.96, 12389.96, 12231.18, 12072.21, 11954.4, 11991.04, 12268.17, 12268.17, 12268.17, 11897.1, 11845.26, 12208.12, 12138.71, 12115.51, 12115.51, 12115.51, 12023.31, 12009.72, 11425.73, 11439.79, 11225.3, 11225.3, 11225.3, 11354.81, 11366.94, 11547.01]};
+  const D = {"labels": ["11-02", "11-03", "11-04", "11-05", "11-07", "11-08", "11-09", "11-10", "11-11", "11-12", "11-13", "11-14", "11-15", "11-16", "11-17", "11-18", "11-19", "11-20", "11-21", "11-22", "11-23", "11-24", "11-25", "11-26", "11-27", "11-28", "11-29", "11-30", "12-02", "12-03"], "ni": [15240.0, 15260.0, 15200.0, 15465.0, 16095.0, 16095.0, 16095.0, 16190.0, 15875.0, 15930.0, 16010.0, 16025.0, 16025.0, 16025.0, 15805.0, 15790.0, 15800.0, 15800.0, 15310.0, 15310.0, 15310.0, 15215.0, 15060.0, 15035.0, 15665.0, 15745.0, 15745.0, 15745.0, 15720.0, 15650.0], "ni_3m": [15425, 15500, 15375, 15675, 16280, 16280, 16280, 16400, 16075, 16140, 16215, 16230, 16230, 16230, 16000, 15990, 15985, 15985, 15490, 15490, 15490, 15380, 15295, 15210, 15770, 15845, 15845, 15845, 15850, 15850], "co": [5836.56, 5849.16, 5829.22, 5820.34, 5837.58, 5837.58, 6016.42, 6350.31, 6542.21, 6547.78, 6841.48, 6841.48, 6841.48, 6842.0, 6983.45, 6981.77, 6980.09, 6955.33, 6955.33, 6955.33, 6974.85, 7780.39, 8180.24, 8968.47, 9382.14, 9382.14, 9382.14, 9856.37, 9861.12, 10143.54], "co_metal": [28471, 28532, 28435, 28392, 28476, 28476, 29348, 30977, 31913, 31940, 33373, 33373, 33373, 33376, 34066, 34057, 34049, 33928, 33928, 33928, 34024, 37953, 39904, 43749, 45767, 45767, 45767, 48080, 48103, 49481], "li_ind": [11964.96, 12017.0, 11850.31, 11693.59, 11953.14, 11953.14, 11794.83, 11635.63, 11518.25, 11554.52, 11843.07, 11843.07, 11843.07, 11471.97, 11432.9, 11809.16, 11739.85, 11718.07, 11718.07, 11718.07, 11624.75, 11610.73, 11026.7, 11041.19, 10826.06, 10826.06, 10826.06, 10955.22, 10967.17, 11147.92], "li_bat": [12402.7, 12455.19, 12287.01, 12130.11, 12389.96, 12389.96, 12231.18, 12072.21, 11954.4, 11991.04, 12268.17, 12268.17, 12268.17, 11897.1, 11845.26, 12208.12, 12138.71, 12115.51, 12115.51, 12115.51, 12023.31, 12009.72, 11425.73, 11439.79, 11225.3, 11225.3, 11225.3, 11354.81, 11366.94, 11547.01]};
   const css = getComputedStyle(document.documentElement);
   Chart.defaults.font.family = css.getPropertyValue('--font').trim();
   Chart.defaults.color = css.getPropertyValue('--ink-3').trim();
@@ -404,48 +404,65 @@ function dlCsv() {
     <h2 class="sec-h">분야별 기사</h2>
     <p class="sec-s">분야별 상위 3건 표시 · 4번째부터는 펼쳐서 확인</p>
     
-        <h3 class="grp-h">원재료 및 시황<em>2</em></h3>
+        <h3 class="grp-h">원재료 및 시황<em>1</em></h3>
         
         <article class="card glass">
-          <div class="meta"><span class="region">인도네시아</span><span>The Jakarta Post / Steel and Stainless Steel News · 2026-12-02</span></div>
-          <a class="ttl" href="https://news.google.com/rss/articles/CBMid0FVX3lxTE13SWhpZVczWmxqVlVDb291N2RTQWZDSTBqXzZOd1J3M3QyZTB1V1JELVExRUlCSUVoRVdERGM4ejRyLV9BOE9NaS1RVDlBYkhmbXNrVlU1bmxSRjFvUTVwak9CQzQ0MWtodC1vazBaU1BXcmdmVWRj?oc=5" target="_blank" rel="noopener">Nickel ore quota 2027: Indonesia announces another cut 외 복수 보도</a>
-          <p class="sum">인도네시아 정부가 2027년 니켈 광산 생산 쿼터를 대폭 삭감하여 2억 5000만 톤 수준으로 관리하겠다고 공식 발표했다. 글로벌 니켈 가격을 톤당 1만 9000달러 수준으로 끌어올리기 위한 감산 기조가 이어지면서, 런던금속거래소(LME) 니켈 가격 및 원료 수급에 강력한 상방 압력으로 작용하고 있다.</p>
+          <div class="meta"><span class="region">중국</span><span>SMM Metal · 2026-12-02</span></div>
+          <a class="ttl" href="https://news.metal.com/en/newscontent/EEDM4W3G5TN4C7JXQJHMFSMHVYDOGBO3ZLVSOSA-smm-lithium-carbonate-daily-review-on-december-2-the-average-spot-price-of-lithium-carbonate-rose-by-1,500-yuanmt-and-the-most-traded-futures-contract-retreated-after-a-rapid-rise-before-closing-higher" target="_blank" rel="noopener">On December 2, the average spot price of lithium carbonate rose by 1,500 yuan/mt, and the most-traded futures contract retreated after a rapid rise before closing higher.</a>
+          <p class="sum">12월 2일 기준 공업용 탄산리튬 현물 평균가는 83,800위안/t, 배터리용은 86,800위안/t으로 전일 대비 각 1,500위안/t 상승했다. 하류 업체의 구매 의향은 여전히 낮아 관망세를 보였으며, 거래는 주로 실수요 위주로 체결되었다. 단기적으로 현선물 가격은 변동성이 클 것으로 예상된다.</p>
+        </article>
+        <h3 class="grp-h">공급망 및 파트너십<em>2</em></h3>
+        
+        <article class="card glass">
+          <div class="meta"><span class="region">미국</span><span>디일렉 · 2026-12-02</span></div>
+          <a class="ttl" href="https://www.thelec.kr/news/articleView.html?idxno=66249" target="_blank" rel="noopener">LG에너지솔루션, 일본 혼다용 각형 배터리 투자 본격화</a>
+          <p class="sum">LG에너지솔루션이 미국 오하이오 공장에서 혼다 하이브리드차(HEV)용 각형 배터리 양산을 위한 장비 입찰을 개시했다. 2028년 공급 예정인 이 사업의 수주 규모는 수조 원대에 달한다. 북미 지역 내 대규모 셀 생산 확대로 향후 파생될 스크랩 물량 증가가 기대된다.</p>
         </article>
         <article class="card glass">
-          <div class="meta"><span class="region">일본</span><span>스틸데일리 · 2026-12-02</span></div>
-          <a class="ttl" href="https://www.steeldaily.co.kr/news/articleViewAmp.html?idxno=204874" target="_blank" rel="noopener">日 스테인리스스크랩 가격, 5개월 만에 하락</a>
-          <p class="sum">일본 관동지역의 300계 스테인리스스크랩 가격이 제품 수요 부진 및 페로니켈 공급 개선 전망의 영향으로 약 5개월 만에 톤당 5000엔 인하되었다. LME 니켈 가격이 약세를 보이는 가운데 제강사들이 생산 계획을 하향 조정하면서 스크랩 수급 완화 흐름이 뚜렷해졌다.</p>
+          <div class="meta"><span class="region">한국</span><span>디일렉 · 2026-12-02</span></div>
+          <a class="ttl" href="https://www.thelec.kr/news/articleView.html?idxno=66259" target="_blank" rel="noopener">SK온 국내 ESS 납품 시동…서진시스템과 부품 계약</a>
+          <p class="sum">SK온이 내년부터 국내에 에너지저장장치(ESS)를 공급하기 위해 생산 체제 구축에 돌입했다. 협력사인 서진시스템과 1,303억 원(지난해 매출의 12.22%) 규모의 ESS용 컨테이너 외함 공급 계약을 체결했다. 북미에 이어 국내 ESS 시장 확대는 중장기 대형 원료 발생원 확보 측면에서 의미가 크다.</p>
         </article>
         <h3 class="grp-h">투자 및 M&amp;A<em>2</em></h3>
         
         <article class="card glass">
-          <div class="meta"><span class="region">인도</span><span>ET Manufacturing · 2026-12-02</span></div>
-          <a class="ttl" href="https://manufacturing.economictimes.indiatimes.com/news/industry/nupur-recyclers-plans-70-crore-investment-in-6000-tonne-lfp-battery-recycling-plant-in-haryana/136378385" target="_blank" rel="noopener">Nupur Recyclers plans ₹70 crore investment in 6,000-tonne LFP battery recycling plant in Haryana</a>
-          <p class="sum">인도의 누푸르 리사이클러스(Nupur Recyclers)가 하르야나주에 70크로루(약 110억 원)를 투자하여 연간 6000톤 규모의 LFP 배터리 재활용 공장을 신설할 계획이다. 급증하는 인도 내 폐배터리 처리 수요에 대응하고 LFP 재활용 역량을 선점하기 위한 투자 행보로 분석된다.</p>
+          <div class="meta"><span class="region">중국</span><span>SMM Metal · 2026-12-03</span></div>
+          <a class="ttl" href="https://news.metal.com/en/newscontent/HQUCPUFTCDGKFD5QTVHGQU4MXNMLQ35BLIUMAVY-smm-flash-wangneng-environment-injects-capital-into-four-subsidiaries-including-power-battery-recycling-unit" target="_blank" rel="noopener">Wangneng Environment Injects Capital into Four Subsidiaries, Including Power Battery Recycling Unit</a>
+          <p class="sum">왕넝 인바이런먼트(Wangneng Environment)가 동력배터리 재활용 사업 부문을 포함한 4개 자회사에 대한 자본 확충을 단행했다. 이는 중국 내 배터리 리사이클링 역량 강화 및 자회사 재정 건전성 확보를 위한 조치다. 관련 시설 투자가 가속화될 전망이다.</p>
         </article>
         <article class="card glass">
           <div class="meta"><span class="region">한국</span><span>CEO스코어데일리 · 2026-12-02</span></div>
           <a class="ttl" href="https://m.ceoscoredaily.com/page/view/2026120215464588191" target="_blank" rel="noopener">GS건설, 폐배터리 사업 접고 AI데이터센터로…신사업 축 이동</a>
-          <p class="sum">GS건설은 전기차 캐즘 및 핵심 광물 가격 하락 장기화로 자생력 확보에 실패한 폐배터리 자회사 '에너지머티리얼즈'의 대구회생법원 파산 신청을 의결했다. 회사는 배터리 리사이클링 사업에서 철수하고, 1.2GW 규모의 동해 AI데이터센터 개발 등 인프라 신사업으로 역량을 집중한다.</p>
+          <p class="sum">GS건설이 수익성 중심의 포트폴리오 재편을 위해 기존 추진하던 폐배터리 리사이클링 사업을 정리하고 AI 데이터센터 및 수처리 사업 중심으로 신사업 축을 전면 이동한다. 국내 건설사들의 친환경 신사업 전략 변화 흐름을 보여주는 대표적 사례다.</p>
         </article>
-        <h3 class="grp-h">정책 및 규제<em>1</em></h3>
+        <h3 class="grp-h">정책 및 규제<em>3</em></h3>
         
         <article class="card glass">
           <div class="meta"><span class="region">EU</span><span>임팩트온 · 2026-12-02</span></div>
           <a class="ttl" href="https://www.impacton.net/news/articleView.html?idxno=30948" target="_blank" rel="noopener">EU, 블랙매스 역외 유출 차단 추진…한국 수출 제한·수출세 부과 검토</a>
-          <p class="sum">유럽연합(EU)은 배터리 재활용 원료인 블랙매스의 역외 유출을 막기 위해 한국 등 주요 수출국에 대한 수출 제한 및 수출세 부과 검토에 착수했다. 이는 유럽 내 배터리 공급망 자립화와 재활용 원료 확보를 위한 조치로, 국내 재활용 업계의 원료 수급에 직접적인 타격이 우려된다.</p>
+          <p class="sum">유럽연합(EU)이 핵심 원자재 역내 확보를 위해 배터리 재활용 중간재인 블랙매스의 역외 유출 차단을 추진하고 있다. 한국으로의 수출 제한 및 수출세 부과 방안이 검토됨에 따라 국내 리사이클링 업체의 원료 수급 타격이 우려된다. 이에 대한 공급망 다변화 대책 마련이 시급하다.</p>
+        </article>
+        <article class="card glass">
+          <div class="meta"><span class="region">유럽</span><span>더구루 · 2026-12-03</span></div>
+          <a class="ttl" href="https://www.theguru.co.kr/news/article.html?no=110534" target="_blank" rel="noopener">“한국 배터리 업체, 헝가리 新정부 압박 지속으로 이전 가능성” 현지 우려 커져</a>
+          <p class="sum">헝가리의 16년 만의 정권 교체 이후 신정부가 배터리 공장을 겨냥한 환경 및 안전 규제를 대폭 강화했다. 총 80억 달러(약 10조6000억 원) 이상을 투자한 한국 기업들의 증설 위축 및 공장 이전 가능성까지 제기되고 있다. 현지 진출한 배터리 및 소재 공급망 전반의 리스크 관리 필요성이 대두된다.</p>
+        </article>
+        <article class="card glass">
+          <div class="meta"><span class="region">인도네시아</span><span>The Jakarta Post · 2026-12-02</span></div>
+          <a class="ttl" href="https://news.google.com/rss/articles/CBMid0FVX3lxTE13SWhpZVczWmxqVlVDb291N2RTQWZDSTBqXzZOd1J3M3QyZTB1V1JELVExRUlCSUVoRVdERGM4ejRyLV9BOE9NaS1RVDlBYkhmbXNrVlU1bmxSRjFvUTVwak9CQzQ0MWtodC1vazBaU1BXcmdmVWRj?oc=5" target="_blank" rel="noopener">Indonesia to slash nickel ore quota to 250 million tonnes next year</a>
+          <p class="sum">인도네시아 정부가 내년 니켈 원광 채굴 할당량(RKAB)을 2억 5,000만 톤으로 대폭 감축한다고 공식 발표했다. 지속적인 공급 과잉 기조를 조절하기 위한 조치로 LME 니켈 가격 하방을 지지하는 요인으로 작용하고 있다. 글로벌 니켈 제련 가동률 및 원료 수급 환경에 직접적인 영향을 미친다.</p>
         </article>
         <h3 class="grp-h">기술 및 공정<em>2</em></h3>
         
         <article class="card glass">
-          <div class="meta"><span class="region">한국</span><span>에이빙 · 2026-12-02</span></div>
-          <a class="ttl" href="https://kr.aving.net/news/articleView.html?idxno=1817635" target="_blank" rel="noopener">코솔러스, CES 2027서 사용 후 배터리 재활용 '고순도 정제흑연' 선보인다</a>
-          <p class="sum">코솔러스가 오는 2027년 개최되는 CES 2027에서 사용 후 배터리 재활용을 통해 추출한 고순도 정제흑연을 전격 공개할 예정이다. 전기차 배터리 음극재 핵심 소재인 흑연의 탈중국 공급망 다변화 및 리사이클링 기술 상용화가 가속화될 전망이다.</p>
+          <div class="meta"><span class="region">중국</span><span>SMM Metal · 2026-12-02</span></div>
+          <a class="ttl" href="https://news.metal.com/en/newscontent/YWPK24QVYUYIYYUZPTS2YRG5TQHHWVRSLNRMWBY-solid-state-battery-pilot-lines-accelerate-in-november-effective-supply-still-awaits-validation" target="_blank" rel="noopener">Solid-state Battery Pilot Lines Accelerate in November; Effective Supply Still Awaits Validation</a>
+          <p class="sum">11월 한 달간 전고체 배터리 파일럿 라인 가동이 집중된 가운데, 리튬 황화물은 높은 프리미엄을 유지한 반면 탄산리튬 가격은 하락세를 보였다. 하이브리드 고액 배터리는 자동차 모델 지정을 획득했으나, 전고체 배터리는 여전히 시제품 생산 및 실증 단계에 머물러 있다. 본격적인 유효 공급은 2027년 차량 장착 검증 이후에나 가능할 전망이다.</p>
         </article>
         <article class="card glass">
-          <div class="meta"><span class="region">미국</span><span>IndyStar · 2026-12-01</span></div>
-          <a class="ttl" href="https://www.indystar.com/press-release/story/157750/practical-direct-recycling-of-lithium-ion-batteries-via-the-state-of-recoverability/" target="_blank" rel="noopener">Practical direct recycling of lithium-ion batteries via the state of recoverability</a>
-          <p class="sum">연구진들은 리튬이온배터리의 회복 가능성 상태를 기반으로 양극재의 직접 재활용 적합성을 판단하는 실용적 프레임워크를 제안했다. 입자 균열 및 오염도를 사전 평가함으로써 자원 낭비를 줄이고 효율적인 리튬 보충 및 구조 복원 공정을 적용할 수 있게 된다.</p>
+          <div class="meta"><span class="region">한국</span><span>에이빙 · 2026-12-02</span></div>
+          <a class="ttl" href="https://kr.aving.net/news/articleView.html?idxno=1817635" target="_blank" rel="noopener">코솔러스, CES 2027서 사용 후 배터리 재활용 '고순도 정제흑연' 선보인다</a>
+          <p class="sum">코솔러스가 오는 CES 2027에서 사용 후 배터리 재활용을 통해 추출한 고순도 정제흑연을 공개할 예정이다. 배터리 음극재 핵심 원료인 흑연의 자원 순환 기술력을 입증하는 무대가 될 것으로 보인다. 고부가가치 리사이클링 포트폴리오 다변화에 기여할 전망이다.</p>
         </article>
   </section>
 
@@ -453,22 +470,22 @@ function dlCsv() {
     <h2 class="sec-h bare">오늘의 산업 흐름</h2>
     
         <div class="trend panel">
-          <h3>인도네시아의 강력한 니켈 감산 정책과 가격 방어</h3>
-          <p>인도네시아 정부가 2027년 니켈 광산 생산 쿼터를 2억 5000만 톤 수준으로 대폭 축소하며 톤당 1만 9000달러 가격 방어에 나섰다. LME 니켈(3M $16,185) 및 현물 시장은 공급 조절 기대감과 맞물려 완만한 상승 압력을 받고 있으나, 단기적으로는 재고 수준과 우천기 가동률 변동이 주요 변수로 작용하고 있다.</p>
+          <h3>유럽연합의 블랙매스 수출 제한 및 해외 진출 한국 기업 규제 강화</h3>
+          <p>EU가 배터리 재활용 중간재인 블랙매스의 역외 유출 차단을 위해 수출 제한과 수수료 부과 검토에 나섰으며, 헝가리 신정부 역시 현지 배터리 공장에 대한 환경 규제를 강화하고 있다. 이는 유럽에 진출한 국내 배터리 및 리사이클링 업체의 공급망 안정성에 중대한 위협 요소로 작용하고 있다.</p>
         </div>
         <div class="trend panel">
-          <h3>유럽연합(EU)의 블랙매스 수출 통제 움직임과 공급망 리스크</h3>
-          <p>EU가 역내 핵심 재활용 원료인 블랙매스의 역외 유출을 차단하기 위해 수출 제한 및 수출세 부과 검토에 착수했다. 이는 한국 등 해외로 향하는 원료 공급망에 직접적인 병목 현상을 유발할 수 있어, 리사이클링 업계의 현지화 전략 및 조달 다변화 필요성이 커지고 있다.</p>
+          <h3>인도네시아의 2027년 니켈 원광 할당량 감축과 원자재 시황 반등 시도</h3>
+          <p>인도네시아 정부가 내년 니켈 원광 할당량을 2억 5,000만 톤으로 감축한다고 발표한 가운데, SMM 기준 탄산리튬 현물 가격이 톤당 1,500위안 반등하며 저점 다지기에 나섰다. 주요 광물 생산국의 공급 통제와 가격 변동성이 맞물려 제련 및 재활용 업계의 원가 관리가 중요해지고 있다.</p>
         </div>
         <div class="trend panel">
-          <h3>국내 대기업의 신사업 재편 및 투자 효율화 기조</h3>
-          <p>전기차 캐즘과 원자재 가격 하락의 장기화 여파로 GS건설이 폐배터리 자회사 파산을 결정하는 등 업계 내 구조조정이 가시화되고 있다. 반면, 해외 시장에서는 인도 누푸르 리사이클러스의 LFP 재활용 공장 투자 등 권역별 맞춤형 투자가 이어지며 선별적 생존 경쟁이 심화되는 양상이다.</p>
+          <h3>글로벌 셀 제조사의 ESS 및 신규 폼팩터 투자 확대를 통한 스크랩 기반 다변화</h3>
+          <p>SK온이 서진시스템과 1,303억 원 규모의 국내 ESS 부품 계약을 체결하고, LG에너지솔루션이 미국 오하이오 공장에서 혼다용 각형 배터리 장비 입찰에 착수했다. 전기차 중심에서 ESS 및 하이브리드용 각형 배터리로 생산 거점이 다변화됨에 따라 향후 배터리 리사이클링 업계가 확보할 스크랩의 성격과 물량 구조도 변화하고 있다.</p>
         </div>
   </section>
 
   <section class="sec" id="insights">
     <h2 class="sec-h bare">재활용 사업자 관점 시사점</h2>
-    <div class="insights panel"><ul><li>공업용 탄산리튬 현물($11,148/t)과 선물(CNY76,000) 간 스프레드가 콘탱고(-1,841, -2.4%)를 기록 중이며, LME 니켈 Cash($16,030)와 3M($16,185) 역시 콘탱고(-155, -1.0%)를 나타내어 원료 매입 시 단기 현물 조달이 유리하나 중장기 상승 압력에 대비한 헤지 전략이 필요하다.</li><li>인도네시아의 2027년 니켈 쿼터 삭감 방침과 페로니켈 공급 개선 전망이 혼재되어 있으나, 감산 정책이 실현될 경우 니켈 원료 및 블랙매스 제조 원가 상승 압력으로 작용하므로 마진 방어를 위한 선제적 재고 비축이 요구된다.</li><li>EU의 블랙매스 수출 제한 및 수수 부과 검토 움직임은 유럽 내 진출한 국내 재활용 법인(폴란드·헝가리 등)의 현지 자원 순환 체계 구축을 가중시키는 규제 리스크로 작용하므로 현지 파트너십 강화가 시급하다.</li><li>국내 시장에서 GS건설의 폐배터리 사업 철수 및 자회사 파산 사례는 캐즘 장기화에 따른 수익성 악화의 단면을 보여주므로, 무리한 외형 확장보다는 핵심 공정 효율화 및 흑연·LFP 등 고부가가치 기술(코솔러스 사례 등) 중심의 선별적 투자가 필수적이다.</li><li>향후 1~2주간 글로벌 리튬·니켈 가격은 인도네시아의 감산 실행 여부와 EU의 규제 구체화 속도에 연동될 것이며, 연말 재고 조정과 맞물려 보합세 속에서 품목별 차별화 장세가 전개될 전망이다.</li></ul></div>
+    <div class="insights panel"><ul><li>탄산리튬 현물(CNY 74,159)과 선물(CNY 76,442) 시장은 3.0% 수준의 콘탱고를 기록하고 있으며, 니켈 LME Cash($15,650)와 3M($15,850) 역시 콘탱고(-1.3%)를 유지하고 있어 단기 공급 과잉 속 완만한 가격 회복 기대감이 반영되고 있다.</li><li>EU의 블랙매스 역외 유출 차단 및 수출세 부과 움직임은 유럽 내 재활용 공장을 보유한 업체들에게 현지 내재화 비율을 높이도록 강제하는 강력한 규제로 작용할 전망이다.</li><li>인도네시아의 2027년 니켈 원광 쿼터 2억 5,000만 톤 감축 발표는 공급 과잉으로 약세를 보이던 니켈 가격의 하단을 지지하는 핵심 변수로 작용하여 습식제련 원가 구조에 긍정적인 영향을 미칠 것이다.</li><li>헝가리 신정부의 환경·안전 규제 강화로 인해 현지 진출 한국 기업들의 증설 및 운영 차질 우려가 커지고 있어, 해외 법인의 리스크 대응 모니터링이 필수적이다.</li><li>향후 1~2주간 리튬·니켈 현선물 가격은 하류 업체의 소극적 구매 태도와 맞물려 좁은 박스권에서 변동성 장세를 이어갈 것으로 예상되며, 실수요 위주의 보수적인 원료 매입 전략이 요구된다.</li></ul></div>
   </section>
 
   <footer class="foot">
