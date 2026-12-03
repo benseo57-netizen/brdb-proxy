@@ -2652,7 +2652,7 @@ _CHART_JS = """
         + (c.parsed.y == null ? '—' : '$' + c.parsed.y.toLocaleString()) } }
     },
     scales: {
-      y: { grid: { color: 'rgba(128,140,160,.16)' }, border: { display: false },
+      y: { position: 'right', grid: { color: 'rgba(128,140,160,.16)' }, border: { display: false },
            ticks: { font: { size: 11 },
            callback: v => '$' + (v/1000).toFixed(1).replace(/\\.0$/, '') + 'k' } },
       x: { grid: { display: false },
