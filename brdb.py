@@ -1590,7 +1590,7 @@ async def get_real_url(page, cbm_url):
     return final_url if "news.google.com" not in final_url else None
 
 
-TARGET_TOTAL = 80   # 본문 추출 상한 (실제로는 후보 수만큼)
+TARGET_TOTAL = 100  # 본문 추출·Gemini 판정 상한 (2026-12: 80→100, 판정 단계에서 걸러지므로 넉넉히)
 MIN_SCORE    = 10   # 이 점수 미만은 제외
 
 
@@ -1689,7 +1689,7 @@ async def enrich_articles(articles):
     # SMM도 점수 기준을 통과해야 함 (알루미늄·철스크랩 등 유입 차단)
     smm = sorted([a for a in articles
                   if "SMM" in a.get("source", "") and a["score"] >= MIN_SCORE + 6],
-                 key=lambda x: -x["score"])[:4]
+                 key=lambda x: -x["score"])[:8]
 
     sk      = ["성일하이텍", "sungeel", "성일"]
     sungeel = [a for a in articles
@@ -1826,16 +1826,16 @@ _GENAI_CLIENT = None
 GEMINI_MODEL_USED = ""
 
 
-def _gemini_cfg(model: str):
+def _gemini_cfg(model: str, schema: dict = None):
     kw = dict(response_mime_type="application/json",
-              response_json_schema=BRIEF_SCHEMA)
+              response_json_schema=schema or BRIEF_SCHEMA)
     if model.startswith("gemini-2."):
         kw["temperature"] = 0.2     # 2.5는 기존 설정 유지
     # Gemini 3 계열은 temperature 기본값(1.0) 유지가 공식 권장
     return genai_types.GenerateContentConfig(**kw)
 
 
-def _gemini_json(prompt: str) -> dict:
+def _gemini_json(prompt: str, schema: dict = None) -> dict:
     global _GENAI_CLIENT, GEMINI_MODEL_USED
     if _GENAI_CLIENT is None:
         _GENAI_CLIENT = genai.Client(api_key=GEMINI_API_KEY)
@@ -1847,7 +1847,7 @@ def _gemini_json(prompt: str) -> dict:
                     print("  30초 대기 후 재시도...")
                     time.sleep(30)
                 resp = _GENAI_CLIENT.models.generate_content(
-                    model=model, contents=prompt, config=_gemini_cfg(model))
+                    model=model, contents=prompt, config=_gemini_cfg(model, schema))
                 text = (resp.text or "").strip()
                 try:
                     data = json.loads(text)
@@ -1869,120 +1869,258 @@ def _gemini_json(prompt: str) -> dict:
     raise Exception(f"Gemini 전 모델 실패: {last_err}")
 
 
-def analyze(articles, price_data: dict = None, usd_cny: float = 7.25):
+# ------------------------------------------------------------
+# 기사 선별 (2단계)
+#   1단계: 후보 전부를 배치로 나눠 Gemini가 한 건씩 판정·요약한다.
+#          (점수 0~5, 태그, 서플라이체인 단계, 지역, 한국어 제목, 요약)
+#          코드는 점수 1 이하만 버리고 나머지는 모두 웹에 싣는다.
+#          웹은 주제별 상위 3건을 펼치고 나머지는 '나머지 N건 보기'에 넣는다.
+#   2단계: 점수 높은 기사 요약만 모아 트렌드·시사점을 쓴다.
+#   링크·출처·날짜는 Gemini 출력이 아니라 입력 기사에서 가져온다.
+# ------------------------------------------------------------
+TRIAGE_BATCH = 18      # 1회 호출당 기사 수
+TRIAGE_KEEP  = 2       # 이 점수 이상만 싣는다 (0~1은 무관 기사)
+SYNTH_MIN    = 3       # 트렌드·시사점 재료로 쓰는 최소 점수
+
+_STAGES = ["광물·채굴", "제련·중간재", "전구체·양극재·소재", "셀·배터리 제조",
+           "전기차·ESS 수요", "사용후배터리·스크랩", "재활용", "정책·거시"]
+
+TRIAGE_SCHEMA = {
+    "type": "object",
+    "properties": {"items": {"type": "array", "items": {
+        "type": "object",
+        "properties": {
+            "id":       {"type": "integer"},
+            "score":    {"type": "integer", "minimum": 0, "maximum": 5},
+            "tag":      {"type": "string", "enum": _TAGS},
+            "stage":    {"type": "string", "enum": _STAGES},
+            "region":   {"type": "string"},
+            "title_ko": {"type": "string"},
+            "summary":  {"type": "string"},
+            "why":      {"type": "string"},
+        },
+        "required": ["id", "score", "tag", "stage", "region", "title_ko", "summary", "why"],
+    }}},
+    "required": ["items"],
+}
+
+SYNTH_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "trends": {"type": "array", "items": {
+            "type": "object",
+            "properties": {"title": {"type": "string"}, "body": {"type": "string"}},
+            "required": ["title", "body"],
+        }},
+        "insights": {"type": "array", "items": {"type": "string"}},
+    },
+    "required": ["trends", "insights"],
+}
+
+_INDUSTRY_LENS = """[이 브리프의 독자]
+배터리 재활용 업체의 전략·영업·원료 구매 담당자. 특정 회사 한 곳의 관점이 아니라
+재활용 업체라면 알아야 할 서플라이체인 전체를 본다.
+
+[서플라이체인 지도 - 기사를 이 중 어디에 놓을지 먼저 판단]
+1 광물·채굴: 니켈(인도네시아·필리핀), 코발트(콩고DRC), 리튬(호주·칠레·아르헨티나·짐바브웨·중국 이춘),
+  흑연·망간. 광산 생산·인허가·쿼터·광업권.
+2 제련·중간재: NPI·MHP·니켈매트·수산화코발트·리튬 정광/염. 인도네시아 HPAL 제련소, 중국 정련소.
+3 전구체·양극재·소재: 황산니켈·황산코발트·탄산/수산화리튬 수요처. 에코프로·포스코퓨처엠·엘앤에프·
+  중국 전구체 업체. 음극재·전해질 포함.
+4 셀·배터리 제조: LG엔솔·SK온·삼성SDI·CATL·BYD·파나소닉 등. 가동·감산·증설·폐쇄는 공정 스크랩
+  발생량을 바로 바꾼다.
+5 전기차·ESS 수요: 판매량·수주·보조금. 몇 년 뒤 사용후배터리 발생량을 결정한다.
+  ESS(특히 LFP 대형 ESS)는 성장 속도가 빨라 중요. 발전소 EPC·시공·계통연계 공사는 무관.
+6 사용후배터리·스크랩: 폐배터리 수거·회수 체계, 블랙매스 거래·가격·페이어블, 수출입 규제.
+7 재활용: 전처리·습식·건식 업체의 증설·계약·기술·실적. 국내외 경쟁사 동향 전부.
+8 정책·거시: 각국 제도(美 IRA·OBBBA·FEOC, EU 배터리법·배터리여권·CRMA·블랙매스 유해폐기물 분류,
+  中 수출통제·재활용 규범, 韓 사용후배터리법, 인니 RKAB·광물 수출금지, 印 EPR), 환율·관세.
+
+[메탈별로 시장을 움직이는 신호 - 이런 기사는 짧아도 중요]
+- 니켈: 인도네시아 RKAB 쿼터·광석 수급·로열티, NPI/MHP 가격과 할인율, LME 재고, 필리핀 광석 수출,
+  HPAL 신규 가동·사고.
+- 코발트: DRC 수출 중단/쿼터, 수산화코발트 페이어블, 중국 코발트염 가격, 미국·EU 비축.
+- 리튬: 광저우선물거래소(GFEX) 탄산리튬 선물, 이춘 레피돌라이트 광산 인허가, 칠레·아르헨티나
+  염호 정책, 호주 광산 감산/재가동, 짐바브웨 정광 수출 규제.
+- 흑연·망간: 중국 수출통제, 대체 공급원 확보.
+- 블랙매스: 페이어블(%)·가격, 국가 간 이동 규제(바젤협약·EU 분류), 원료 확보 경쟁.
+
+[현지어 기사] 인도네시아어·중국어·일본어·독일어 등 현지 매체 기사는 영어권보다 먼저 나오는
+경우가 많다. 언어 때문에 점수를 깎지 말 것."""
+
+_TRIAGE_RULES = """[점수 기준 0~5 - 독자가 오늘 이걸 몰랐다면 손해인가]
+5 = 시장·원료·규제를 바로 움직이는 사건. 예: 수출금지·쿼터 확정, 주요 셀·재활용 공장 가동/폐쇄,
+    대형 원료 장기계약·M&A, 메탈 가격 급변과 그 원인.
+4 = 서플라이체인 주요 플레이어의 구체적 움직임(금액·물량·일정이 있음), 법령 시행·개정 확정.
+3 = 의미 있는 업계 동향. 수치가 있는 시장 통계, 중견 업체의 증설·계약, 제도 논의 진행.
+2 = 배경 정보. 맥락은 있으나 새 사실이 적음. 계획·검토 단계, 인터뷰, 전망 기사.
+1 = 배터리 밸류체인과 연결이 약함. 단순 신차·충전소·주가·증권 리포트·IR·ETF·홍보성 배포.
+0 = 무관(LNG·석유·태양전지·반도체·디스플레이·스마트폰, 다른 금속만 다룸) 또는
+    본문 기준 발표일이 14일 이상 지난 재탕 기사.
+- "같은 이슈 보도 N건"이 붙은 기사는 여러 매체가 다룬 이슈라는 뜻. 판단에 참고.
+- '재활용'이라는 단어가 없어도 위 지도 1~8단계의 실제 움직임이면 3점 이상이 될 수 있음.
+
+[태그 - 반드시 하나]
+- 원재료 및 시황: 가격·수급·재고·생산량이 기사의 핵심
+- 정책 및 규제: 법령·행정조치·수출입 제한·인허가가 핵심 (가격이 나와도 제도가 주제면 여기)
+- 공급망 및 파트너십: 계약·MOU·JV·공급 개시·수주
+- 투자 및 M&A: 지분 인수·자금 조달·증설 투자 결정
+- 기술 및 공정: 신공법·수율·설비·소재 개발
+  ※ 수주·계약은 공급망. 자금 조달은 투자. 시장 통계는 정책이 아님.
+
+[title_ko] 원문 제목을 자연스러운 한국어 헤드라인으로. 한국어 기사는 원제목 그대로.
+
+[summary - 가장 신경 쓸 부분]
+- 2~3문장. 누가·무엇을·얼마나·언제를 본문에서 찾아 넣을 것. 기관명·기업명·금액·물량·%·날짜.
+- 본문에 없는 숫자를 만들지 말 것. 본문이 짧으면 있는 만큼만 쓰고 추측하지 말 것.
+- 계획≠실행, MOU≠계약, 검토≠확정을 구분해서 쓸 것.
+- 마지막 문장은 가능하면 재활용·원료 관점의 의미(어느 메탈·어느 단계에 영향인지) 한 줄.
+  억지 연결이 되면 쓰지 말 것.
+
+[why] 점수를 그렇게 준 이유 한 줄 (내부 점검용).
+
+[region] 한국|중국|미국|EU|일본|인도네시아|인도|호주|남미|아프리카|동남아|글로벌 중 하나.
+
+모든 id에 대해 빠짐없이 한 건씩 판정할 것. 텍스트는 모두 한국어."""
+
+
+def _fmt_triage(i, a):
+    ic   = a.get("issue_count", 1)
+    line = (f"[id={i}] [{a.get('lang','').upper()}] {a['title']}\n"
+            f"   출처:{a.get('source','불명')} | 날짜:{a.get('pub','')}"
+            + (f" | 같은 이슈 보도 {ic}건" if ic > 1 else ""))
+    body = a.get("body", "") or a.get("snippet", "")
+    if body:
+        line += f"\n   [본문]: {body[:1300]}"
+    return line
+
+
+def _art_date(a) -> str:
+    pd = a.get("pub_date")
+    if pd:
+        return (pd + timedelta(hours=9)).strftime("%Y-%m-%d")
+    return str(a.get("pub", ""))[:10]
+
+
+def _triage(articles: list) -> list:
+    """후보 전부를 배치로 판정. 반환: 입력 기사에 판정 결과를 붙인 목록."""
+    out = []
+    batches = [articles[k:k + TRIAGE_BATCH] for k in range(0, len(articles), TRIAGE_BATCH)]
+    for bi, batch in enumerate(batches):
+        if bi:
+            time.sleep(4)          # 분당 요청 한도 여유
+        listing = "\n\n".join(_fmt_triage(i, a) for i, a in enumerate(batch))
+        prompt  = (f"당신은 배터리 재활용 산업 전문 시니어 애널리스트입니다. JSON만 출력하세요.\n\n"
+                   f"{_INDUSTRY_LENS}\n\n{_TRIAGE_RULES}\n\n"
+                   f"[판정할 기사 {len(batch)}건]\n{listing}")
+        print(f"  판정 배치 {bi+1}/{len(batches)} ({len(batch)}건)")
+        try:
+            res = _gemini_json(prompt, TRIAGE_SCHEMA)
+        except Exception as ex:
+            print(f"  W 배치 {bi+1} 판정 실패: {ex} - 이 배치 기사는 원문 제목으로 싣는다")
+            res = {"items": []}
+        got = {}
+        for it in (res.get("items") or []) if isinstance(res, dict) else []:
+            if isinstance(it, dict) and isinstance(it.get("id"), int):
+                got.setdefault(it["id"], it)
+        for i, a in enumerate(batch):
+            it = got.get(i)
+            if it is None:
+                # 판정이 빠진 기사도 버리지 않는다 (놓치는 기사 없게). 맨 뒤로 간다.
+                a["_t"] = {"score": TRIAGE_KEEP, "tag": "원재료 및 시황", "stage": "정책·거시",
+                           "region": "", "title_ko": a["title"],
+                           "summary": (a.get("snippet") or "")[:300], "why": "판정 누락",
+                           "missing": True}
+                _audit("triage", "missing", a)
+            else:
+                a["_t"] = it
+            out.append(a)
+    return out
+
+
+def _synthesize(kept: list, price_data, usd_cny) -> dict:
     today = now_kst().strftime("%Y년 %m월 %d일")
-
-    # SMM 기사는 우선 검토 칸에 최대 6건, 넘치는 것은 일반 뉴스로 보낸다.
-    # (2026-12 수정: 예전에는 앞 3건만 넣고 나머지 SMM 기사는 Gemini에 아예 전달되지 않았다)
-    smm_all      = [a for a in articles if "SMM" in a.get("source", "")]
-    smm_articles = smm_all[:6]
-    gen_articles = [a for a in articles if "SMM" not in a.get("source", "")] + smm_all[6:]
-
-    def fmt_article(i, a):
-        du   = a.get("real_url") or a["link"]
-        ic   = a.get("issue_count", 1)
-        line = (f"{i+1}. [{a['lang'].upper()}] {a['title']}\n"
-                f"   출처:{a.get('source','불명')} | 날짜:{a.get('pub','')} | {du}"
-                + (f" | 같은 이슈 보도 {ic}건" if ic > 1 else ""))
-        body = a.get("body", "") or a.get("snippet", "")
-        if body:
-            line += f"\n   [본문]: {body[:1500]}"
-        return line
-
-    smm_sec = "\n\n".join(fmt_article(i, a) for i, a in enumerate(smm_articles))
-    gen_sec = "\n\n".join(fmt_article(i, a) for i, a in enumerate(gen_articles))
+    mat   = [a for a in kept if a["_t"]["score"] >= SYNTH_MIN] or kept[:15]
+    mat   = sorted(mat, key=lambda a: -a["_t"]["score"])[:30]
+    lines = "\n".join(
+        f"- ({a['_t']['score']}점|{a['_t']['tag']}|{a['_t']['stage']}|{a['_t'].get('region','')}) "
+        f"{a['_t']['title_ko']} [{a.get('source','')}]\n  {a['_t']['summary']}"
+        for a in mat)
 
     if price_data:
         spreads   = compute_spreads(price_data)
-        price_sec = f"\n[당일 SMM 시세]\n{format_price_for_prompt(price_data, usd_cny, spreads)}\n"
-        price_guide = """
-[시사점 4~6개 — 아래 구성 참고]
-① 시세 종합 (1개, 필수): 탄산리튬·니켈·코발트 스프레드를 묶어
-   원료 매입/제품 판매 전략 시사점. 구체적 수치 인용.
-② 기사 기반 (2~4개, 필수): 오늘 뉴스에서 직접 도출.
-   공급망/M&A/정책·규제/경쟁사/기술 중 실제 움직임이 있었던 것만.
-③ 해외법인 연계 (관련이 실제로 있을 때만): 인디애나/폴란드/헝가리/
-   인도/말레이시아/중국 법인과 오늘 뉴스가 직접 연결될 때만 작성.
-   억지로 연결하지 말 것. 없으면 ②를 하나 더 쓸 것.
+        price_sec = f"[당일 SMM 시세]\n{format_price_for_prompt(price_data, usd_cny, spreads)}\n"
+        guide = """[시사점 4~6개]
+① 시세 종합 (1개, 필수): 탄산리튬·니켈·코발트 스프레드를 묶어 원료 매입/제품 판매 관점. 수치 인용.
+② 기사 기반 (2~4개, 필수): 오늘 기사에서 직접 도출. 서플라이체인 어느 단계의 변화인지 밝힐 것.
+③ 해외 거점 연계 (실제 연결될 때만): 미국·헝가리·폴란드·인도·말레이시아 배터리 산업과
+   오늘 기사가 직접 연결될 때만. 억지 연결 금지. 없으면 ②를 하나 더.
 ④ 단기 모멘텀 (1개, 필수, 마지막): 향후 1~2주 전망 한 문장.
-
-[금지] 시세 관련 2개 이상. 근거 없는 추측. 매일 반복되는 일반론.
-"""
+[금지] 시세 관련 2개 이상. 근거 없는 추측. 매일 반복되는 일반론."""
     else:
-        price_sec = ""
-        price_guide = ""
+        price_sec, guide = "", "[시사점 3~5개] 오늘 기사에서 직접 도출. 근거 없는 추측·일반론 금지."
 
     prompt = f"""당신은 배터리 재활용 산업 전문 시니어 애널리스트입니다. JSON만 출력하세요.
 
 오늘: {today}
+{_INDUSTRY_LENS}
+
 {price_sec}
-[SMM Metal 기사 최우선]
-{smm_sec if smm_sec else "없음"}
+[오늘 판정된 주요 기사 요약]
+{lines}
 
-[일반 뉴스]
-{gen_sec}
+[트렌드 2~3개] 여러 기사에 걸쳐 실제로 흐름이 보인 것만. 억지로 3개 채우지 말 것.
+기사 수치·정책명을 직접 인용. 서플라이체인의 서로 다른 단계가 함께 움직이면 그 연결을 짚을 것.
+발전소 EPC·충전 인프라·신차 출시·수소·태양광은 트렌드로 쓰지 말 것.
+{guide}
+모든 텍스트 한국어. 위 요약에 없는 사실·숫자를 만들지 말 것."""
+    try:
+        return _gemini_json(prompt, SYNTH_SCHEMA)
+    except Exception as ex:
+        print(f"  W 트렌드·시사점 생성 실패: {ex}")
+        return {"trends": [], "insights": []}
 
-[성일하이텍 사업 맥락 — 선별 기준]
-성일하이텍은 한국 최대 리튬이온배터리 재활용 업체로, 블랙매스에서
-황산코발트·황산니켈·탄산리튬을 습식제련으로 생산한다.
-- 업스트림: SK온·LG에너지솔루션·삼성SDI·CATL·BYD → 폐배터리·스크랩 공급처
-- 다운스트림: 에코프로비엠·포스코퓨처엠·엘앤에프 등 양극재·전구체 업체
-- 시장 지표: 이차전지·전기차·ESS 시장 → 미래 폐배터리 발생량 결정.
-  특히 ESS는 최근 전기차를 능가하는 성장세로, LFP 기반 대형 ESS 확대는
-  중장기 원료 발생원이자 셀 공정 스크랩 발생원. 셀 제조사의 ESS 수주·
-  증설은 중요. 단, 발전소 EPC·시공·계통연계 등 전력 인프라 사업은 무관.
-- 해외법인: 인디애나(미국), 헝가리, 폴란드, 인도, 말레이시아, 중국.
-  해당 국가의 배터리·소재 산업 사건은 현지 법인 운영에 직접 영향.
-- ★ "재활용"이라는 단어가 없어도 아래는 핵심 기사로 취급할 것:
-  · 셀 제조사 공장 가동중단·감산·증설 (스크랩 발생량 변동)
-  · 공급망 재편·중국 의존 탈피·소재 내재화 (사업 환경 변화)
-  · 원료 장기공급 계약·offtake·지분 인수
-  · 성일 해외법인 소재국의 배터리 산업 동향
 
-[필수 선별 규칙]
-- 오늘 실제로 중요한 기사만 선택. 8건이면 8건, 40건이면 40건. (최대 40건)
-  분야별 균등 배분을 강제하지 말 것. 정책이 많은 날은 정책이 많아도 됨.
-  건수를 채우기 위해 관련도 낮은 기사를 넣지 말 것.
-- 전문지(Batteries News, Charged EVs, electrive, Energy Storage News,
-  SMM, 디일렉, 더구루) 기사를 우선 검토할 것.
-- 성일하이텍 관련 기사가 있으면 반드시 포함.
-- 배터리 밸류체인과 무관한 기사 제외 (LNG·석유·태양전지·반도체·디스플레이).
-- 태그 판별 (반드시 하나만):
-  · 원재료 및 시황 — 가격·수급·재고·생산량 변동이 기사의 핵심일 때
-  · 정책 및 규제 — 법령·행정조치·수출입 제한·인허가가 핵심.
-                   가격이 언급돼도 제도가 주제면 여기
-  · 공급망 및 파트너십 — 계약·MOU·JV·공급 개시·수주·턴키
-  · 투자 및 M&A — 지분 인수·자금 조달·펀딩·증설 투자 결정
-  · 기술 및 공정 — 신공법·수율·설비·소재 개발
-  ※ 수주·계약은 M&A가 아니라 공급망. 자금 조달은 정책이 아니라 투자.
-  ※ 시장 통계·판매 실적은 정책이 아님. 해당 없으면 선별에서 제외.
-  ※ 어느 태그에도 명확히 속하지 않으면 그 기사는 선택하지 말 것.
-     "정책 및 규제"를 애매한 기사의 기본값으로 쓰지 말 것.
-- 금지: 증권리포트/주가/IR공시/유상증자/ETF/신차리뷰/PR배포/스마트폰
-- 금지: 본문에 언급된 발표일이 14일 이상 지난 기사
+def analyze(articles, price_data: dict = None, usd_cny: float = 7.25):
+    print(f"\n[Gemini 판정] 후보 {len(articles)}건")
+    judged = _triage(list(articles))
 
-★ [유사 기사 통합]
-- 동일 이슈가 2건 이상이면 가장 정보가 풍부한 1건만.
-  summary에 "○○·△△ 등 복수 보도"로 통합 언급.
-- 한국어판과 영어판은 관점이 다르면 각 1건 허용.
+    sk = ("성일하이텍", "sungeel")
+    kept = []
+    for a in judged:
+        t = a["_t"]
+        if any(k in a["title"].lower() for k in sk):
+            t["score"] = max(t["score"], 4)          # 성일 관련은 항상 싣는다
+        _audit("triage", f"score{t['score']}", a, tag=t.get("tag"), chain=t.get("stage"),
+               why=t.get("why", ""))
+        if t["score"] >= TRIAGE_KEEP:
+            kept.append(a)
 
-[요약기준] 3문장 이내. 기관명·기업명·금액·수치·날짜 필수. 추상적 요약 금지.
-계획≠실행, MOU≠계약, 검토≠확정.
+    tag_rank = {t: i for i, t in enumerate(TAG_ORDER)}
+    kept.sort(key=lambda a: (tag_rank.get(a["_t"]["tag"], 99),
+                             a["_t"].get("missing", False),
+                             -a["_t"]["score"],
+                             -a.get("issue_count", 1),
+                             -(a.get("pub_date") or datetime.min).timestamp()))
+    print(f"  판정 결과: {len(judged)}건 중 {len(kept)}건 게재 (점수 {TRIAGE_KEEP} 미만 제외)")
 
-[트렌드 2~3개] 오늘 기사에서 실제로 흐름이 보인 것만.
-억지로 3개를 채우지 말 것. 기사 수치·정책명 직접 인용.
-배터리 재활용·원료 공급망과 무관한 주제(발전소 EPC·시공, 충전 인프라,
-신차 출시, 수소, 태양광)는 트렌드로 쓰지 말 것.
-단, ESS·전기차 시장 규모와 셀 수주·증설은 향후 폐배터리 발생량을
-결정하므로 중요한 트렌드로 다룰 것.
-{price_guide}
-JSON:
-{{"articles":[{{"title":"","source":"","date":"","link":"","summary":"3문장이내 수치포함","tag":"원재료 및 시황|투자 및 M&A|정책 및 규제|공급망 및 파트너십|기술 및 공정","region":"한국|중국|미국|EU|일본|인도네시아|글로벌"}}],"trends":[{{"title":"","body":"2~3문장"}}],"insights":[""]}}
+    syn = _synthesize(kept, price_data, usd_cny) if kept else {"trends": [], "insights": []}
 
-articles 최대 40건. trends 2~3개. insights 4~6개. 모든 텍스트 한국어."""
-
-    return _gemini_json(prompt)
-
+    arts = [{
+        "title":   a["_t"].get("title_ko") or a["title"],
+        "source":  a.get("source", ""),
+        "date":    _art_date(a),
+        "link":    a.get("real_url") or a.get("link", ""),
+        "summary": a["_t"].get("summary", ""),
+        "tag":     a["_t"].get("tag", "원재료 및 시황"),
+        "region":  a["_t"].get("region", ""),
+        "stage":   a["_t"].get("stage", ""),
+        "score":   a["_t"].get("score", 0),
+        "orig_title": a["title"],
+    } for a in kept]
+    return {"articles": arts,
+            "trends":   (syn or {}).get("trends", []) if isinstance(syn, dict) else [],
+            "insights": (syn or {}).get("insights", []) if isinstance(syn, dict) else []}
 
 # ============================================================
 # 웹 페이지 생성
