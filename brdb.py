@@ -2186,6 +2186,12 @@ DEDUP_SCHEMA = {
 }
 
 
+_ROUNDUP_RE = re.compile(
+    r"午评|早评|收评|晨报|日报|周报|周评|daily review|weekly review|morning (comment|brief)|"
+    r"market (summary|wrap|review)|metals? (show|mixed|market)|시황 (종합|정리)|주간 (시황|리뷰)",
+    re.I)
+
+
 def _dedup(kept: list, recent: list) -> list:
     """배치를 넘나드는 같은 사건 묶기 + 이전 브리프와 같은 사건 표시.
 
@@ -2211,6 +2217,8 @@ def _dedup(kept: list, recent: list) -> list:
 1) groups: 오늘 기사 중 같은 사건(같은 회사의 같은 발표, 같은 정책 결정, 같은 보고서)을 다룬
    기사끼리 id를 묶을 것. 언어·매체가 달라도 같은 사건이면 묶음. 2건 이상인 묶음만.
    같은 주제라도 사건이 다르면(예: 니켈 쿼터 발표 vs 니켈 기준가 발표) 묶지 말 것.
+   여러 금속·여러 품목을 함께 다루는 시황 종합 기사(일일·주간 리뷰, 午评·早评·收评,
+   Daily/Weekly Review, 금속 시황 정리)는 어떤 묶음에도 넣지 말 것.
 2) repeats: 이미 실린 기사와 같은 사건이고 오늘 기사에 새 사실(새 수치·결정·진행)이 없는 id.
    새 진행이 있으면 넣지 말 것."""
     try:
@@ -2218,9 +2226,12 @@ def _dedup(kept: list, recent: list) -> list:
     except Exception as ex:
         print(f"  W 중복 정리 실패: {ex} - 건너뜀")
         return kept
+    # 시황 종합 기사는 묶지 않는다 (프롬프트 지시를 어겨도 코드에서 한 번 더 막음)
+    roundup = {i for i, a in enumerate(kept) if _ROUNDUP_RE.search(a["title"])}
     drop = set()
     for g in (res.get("groups") or []):
-        ids = sorted({i for i in (g.get("ids") or []) if isinstance(i, int) and 0 <= i < len(kept)} - drop)
+        ids = sorted({i for i in (g.get("ids") or []) if isinstance(i, int) and 0 <= i < len(kept)}
+                     - drop - roundup)
         if len(ids) < 2:
             continue
         # 대표: 점수 → 같은 이슈 보도 수 → 요약 길이
@@ -3120,14 +3131,9 @@ def build_price_section(price_data: dict, usd_cny: float) -> str:
                          r.get("ticker", ""), badges, price_f, ref, pct)
 
     return f"""
+{_email_sec("배터리 소재 시세", "SMM · LME")}
   <tr>
-    <td bgcolor="#1e293b" style="background:#1e293b;color:#ffffff;font-size:13px;
-        font-weight:700;letter-spacing:0.5px;padding:12px 30px;
-        font-family:'Malgun Gothic',Arial,sans-serif;">
-      SMM · LME 배터리 소재 시세</td>
-  </tr>
-  <tr>
-    <td bgcolor="#ffffff" style="background:#ffffff;padding:20px 6px 16px;">
+    <td bgcolor="#ffffff" style="background:#ffffff;padding:0 22px 6px;">
       <p style="margin:0 0 4px;font-size:12px;color:#64748b;padding:0 8px;
                 font-family:'Malgun Gothic',Arial,sans-serif;">
         {today} · SMM 증치세제외 기준 · 품목 옆 태그가 시세 기준 시점</p>
@@ -3158,129 +3164,176 @@ def build_price_section(price_data: dict, usd_cny: float) -> str:
   </tr>"""
 
 
+_EF   = "font-family:'Pretendard','Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;"
+_E_INK, _E_INK2, _E_INK3, _E_ACC, _E_LINE = "#0e1b2e", "#3d4c61", "#6b7a8f", "#1f5fe0", "#e3e9f1"
+_TAG_CHIP = {   # 글자색, 배경색
+    "원재료 및 시황":     ("#92400e", "#fef3c7"),
+    "정책 및 규제":       ("#5b21b6", "#ede9fe"),
+    "공급망 및 파트너십": ("#115e59", "#ccfbf1"),
+    "투자 및 M&A":        ("#1e40af", "#dbeafe"),
+    "기술 및 공정":       ("#9d174d", "#fce7f3"),
+}
+EMAIL_TOP_N = 6
+
+
+def _email_sec(title: str, sub: str = "") -> str:
+    """메일 섹션 제목 (왼쪽 파란 막대 + 제목). 표 기반이라 Outlook에서도 같게 보인다."""
+    sub_html = (f'<span style="font-size:12px;font-weight:400;color:{_E_INK3};">'
+                f'&nbsp;&nbsp;{esc(sub)}</span>' if sub else "")
+    return f"""
+  <tr><td style="padding:30px 30px 12px;">
+    <table cellpadding="0" cellspacing="0" border="0"><tr>
+      <td width="4" bgcolor="{_E_ACC}" style="background-color:{_E_ACC};width:4px;font-size:1px;">&nbsp;</td>
+      <td style="padding-left:10px;font-size:16px;font-weight:700;color:{_E_INK};{_EF}">{esc(title)}{sub_html}</td>
+    </tr></table>
+  </td></tr>"""
+
+
+def _email_top_articles(arts: list) -> list:
+    """메일에 싣는 주요 기사: 점수 4 이상(이전 보도 후속 제외)에서 최대 6건.
+    4점 이상이 3건 미만이면 3점으로 채운다."""
+    pool = [a for a in arts if not a.get("repeat")]
+    pool.sort(key=lambda a: (-int(a.get("score") or 0), -len(a.get("also") or [])))
+    top = [a for a in pool if int(a.get("score") or 0) >= 4][:EMAIL_TOP_N]
+    if len(top) < 3:
+        top += [a for a in pool if a not in top and int(a.get("score") or 0) >= 3][:3 - len(top)]
+    return top
+
+
 def build_email(data, price_data=None, usd_cny=7.25, web_url=""):
     today = now_kst().strftime("%Y년 %m월 %d일")
+    wd    = "월화수목금토일"[now_kst().weekday()]
+    arts  = data.get("articles", [])
+    top   = _email_top_articles(arts)
 
-    insights_html = ""
-    ins_list = data.get("insights", [])
-    for i, ins in enumerate(ins_list):
-        bb      = "border-bottom:1px dashed #fde047;" if i < len(ins_list) - 1 else ""
-        pad_top = "padding-top:16px;" if i > 0 else ""
-        pad_bot = "padding-bottom:16px;" if i < len(ins_list) - 1 else ""
-        insights_html += f"""
-        <tr>
-          <td valign="top" style="width:20px;color:#d97706;font-size:16px;line-height:1.6;
-              {pad_top}font-family:'Malgun Gothic',Arial,sans-serif;">&#9658;</td>
-          <td style="{bb}{pad_top}{pad_bot}font-size:14px;color:#451a03;line-height:1.6;
-              font-family:'Malgun Gothic',Arial,sans-serif;">{esc(ins)}</td>
-        </tr>"""
+    # 받은편지함 미리보기 문구 (본문에는 안 보임)
+    preheader = " · ".join(a.get("title", "") for a in top[:3])[:140]
 
-    n_art      = len(data.get("articles", []))
-    n_trend    = len(data.get("trends", []))
-    price_rows = build_price_section(price_data, usd_cny) if price_data else ""
+    # 1) 주요 기사
+    top_html = ""
+    for i, a in enumerate(top):
+        fg, bg = _TAG_CHIP.get(a.get("tag", ""), (_E_INK2, "#eef2f7"))
+        also   = a.get("also") or []
+        meta   = " · ".join(x for x in [a.get("source", ""), a.get("date", ""),
+                                         a.get("region", "")] if x)
+        if also:
+            meta += f" · 외 {len(also)}개 매체 보도"
+        sep = f"border-top:1px solid {_E_LINE};" if i else ""
+        top_html += f"""
+    <tr><td style="{sep}padding:16px 0;">
+      <span style="display:inline-block;padding:2px 8px;border-radius:4px;background-color:{bg};
+            color:{fg};font-size:11px;font-weight:700;{_EF}">{esc(a.get('tag', ''))}</span>
+      <a href="{esc(a.get('link', ''))}" target="_blank"
+         style="display:block;margin:8px 0 6px;font-size:16px;font-weight:700;line-height:1.45;
+                color:{_E_INK};text-decoration:none;{_EF}">{esc(a.get('title', ''))}</a>
+      <p style="margin:0 0 6px;font-size:14px;line-height:1.65;color:{_E_INK2};{_EF}">{esc(a.get('summary', ''))}</p>
+      <p style="margin:0;font-size:12px;color:{_E_INK3};{_EF}">{esc(meta)}</p>
+    </td></tr>"""
+    top_sec = ""
+    if top_html:
+        top_sec = _email_sec("오늘의 주요 기사", f"{len(top)}건") + f"""
+  <tr><td style="padding:0 30px;">
+    <table width="100%" cellpadding="0" cellspacing="0" border="0">{top_html}</table>
+  </td></tr>"""
 
-    link_row = f"""
-  <tr>
-    <td bgcolor="#f1f5f9" style="background-color:#f1f5f9;padding:32px 30px 36px;
-        text-align:center;border-top:1px solid #e2e8f0;">
-      <p style="margin:0 0 4px;font-size:11px;font-weight:800;color:#2563eb;
-                letter-spacing:1.5px;font-family:'Malgun Gothic',Arial,sans-serif;">
-        TODAY'S FULL BRIEF</p>
-      <p style="margin:0 0 18px;font-size:15px;font-weight:700;color:#0f2744;
-                font-family:'Malgun Gothic',Arial,sans-serif;">
-        오늘 선별된 기사 {n_art}건과 산업 흐름 {n_trend}건</p>
+    # 2) 시사점
+    ins_html = ""
+    for i, ins in enumerate(data.get("insights", [])):
+        ins_html += f"""
+      <tr>
+        <td valign="top" width="26" style="padding:9px 0;font-size:13px;font-weight:700;color:{_E_ACC};{_EF}">{i+1:02d}</td>
+        <td style="padding:9px 0;font-size:14px;line-height:1.65;color:{_E_INK};{_EF}">{esc(ins)}</td>
+      </tr>"""
+    ins_sec = ""
+    if ins_html:
+        ins_sec = _email_sec("재활용 사업자 관점 시사점") + f"""
+  <tr><td style="padding:0 30px;">
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f4f7fb"
+           style="background-color:#f4f7fb;border-radius:8px;">
+      <tr><td style="padding:8px 18px;">
+        <table width="100%" cellpadding="0" cellspacing="0" border="0">{ins_html}</table>
+      </td></tr>
+    </table>
+  </td></tr>"""
 
-      <table cellpadding="0" cellspacing="0" border="0" align="center"
-             style="margin:0 auto;">
-        <tr>
-          <td bgcolor="#bfdbfe" style="background-color:#bfdbfe;border-radius:11px;padding:5px;">
-            <table cellpadding="0" cellspacing="0" border="0">
-              <tr>
-                <td bgcolor="#1d4ed8" style="background-color:#1d4ed8;border-radius:7px;">
-                  <a href="{web_url}" style="display:inline-block;padding:18px 42px;
-                     font-size:16px;font-weight:700;color:#ffffff;text-decoration:none;
-                     letter-spacing:0.3px;font-family:'Malgun Gothic',Arial,sans-serif;">
-                    분야별 기사 · 산업 흐름 · 시세 차트 &nbsp;&rarr;</a>
-                </td>
-              </tr>
-            </table>
-          </td>
-        </tr>
-      </table>
+    # 3) 시세
+    price_sec = build_price_section(price_data, usd_cny) if price_data else ""
 
-      <p style="margin:16px 0 0;font-size:12px;color:#64748b;
-                font-family:'Malgun Gothic',Arial,sans-serif;">
-        분야별 상위 3건 + 펼쳐보기 · 30일 시세 추이 · CSV 내려받기</p>
-    </td>
-  </tr>"""
+    # 4) 전체 보기 (주제별 건수)
+    by_tag = {}
+    for a in arts:
+        by_tag[a.get("tag", "")] = by_tag.get(a.get("tag", ""), 0) + 1
+    tag_line = " &nbsp;·&nbsp; ".join(f"{esc(t)} <b>{by_tag[t]}</b>" for t in TAG_ORDER if by_tag.get(t))
+    n_trend  = len(data.get("trends", []))
+    cta = f"""
+  <tr><td style="padding:34px 30px 10px;text-align:center;">
+    <p style="margin:0 0 6px;font-size:15px;font-weight:700;color:{_E_INK};{_EF}">
+      전체 기사 {len(arts)}건 · 산업 흐름 {n_trend}건은 웹에서</p>
+    <p style="margin:0 0 18px;font-size:12px;line-height:1.7;color:{_E_INK3};{_EF}">{tag_line}</p>
+    <table cellpadding="0" cellspacing="0" border="0" align="center"><tr>
+      <td bgcolor="{_E_ACC}" style="background-color:{_E_ACC};border-radius:8px;">
+        <a href="{web_url}" target="_blank"
+           style="display:inline-block;padding:15px 34px;font-size:15px;font-weight:700;
+                  color:#ffffff;text-decoration:none;{_EF}">전체 브리프 열기 &rarr;</a>
+      </td></tr></table>
+    <p style="margin:14px 0 0;font-size:12px;color:{_E_INK3};{_EF}">
+      주제별 상위 3건 + 나머지 펼쳐보기 · 30일 시세 추이 · CSV 내려받기</p>
+  </td></tr>"""
 
     return f"""<!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="color-scheme" content="light only">
 <!--[if mso]>
 <xml><o:OfficeDocumentSettings><o:AllowPNG/>
 <o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml>
 <![endif]-->
 <style type="text/css">
-  body {{ margin:0; padding:0; background-color:#f8fafc;
+  body {{ margin:0; padding:0; background-color:#e9eff6;
           -webkit-text-size-adjust:100%; -ms-text-size-adjust:100%; }}
   table {{ border-collapse:collapse; mso-table-lspace:0pt; mso-table-rspace:0pt; }}
   a {{ text-decoration:none; }}
+  @media only screen and (max-width:620px) {{
+    .wrap {{ padding:0 !important; }}
+  }}
 </style>
 </head>
-<body style="margin:0;padding:20px;background-color:#f8fafc;">
+<body style="margin:0;padding:0;background-color:#e9eff6;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;">{esc(preheader)}</div>
+<table width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#e9eff6" style="background-color:#e9eff6;">
+<tr><td class="wrap" align="center" style="padding:24px 12px;">
 <!--[if mso]><table align="center" width="680" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
-<table align="center" width="100%" cellpadding="0" cellspacing="0" border="0"
-       style="max-width:680px;margin:0 auto;background-color:#ffffff;
-              border:1px solid #e2e8f0;border-collapse:collapse;">
+<table align="center" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff"
+       style="max-width:680px;margin:0 auto;background-color:#ffffff;border-radius:12px;">
 
   <tr>
-    <td bgcolor="#0f2744" style="background-color:#0f2744;padding:36px 30px;">
-      <h1 style="color:#ffffff;font-size:23px;font-weight:700;margin:0 0 10px 0;
-                 letter-spacing:0.5px;font-family:'Malgun Gothic',Arial,sans-serif;">
-        BATTERY RECYCLING DAILY BRIEF</h1>
-      <p style="color:#94a3b8;font-size:14px;margin:0;
-                font-family:'Malgun Gothic',Arial,sans-serif;">{today}</p>
+    <td bgcolor="{_E_INK}" style="background-color:{_E_INK};padding:30px 30px 26px;border-radius:12px 12px 0 0;">
+      <p style="margin:0 0 8px;font-size:11px;font-weight:700;letter-spacing:2px;color:#8fb3ff;{_EF}">
+        BATTERY RECYCLING DAILY BRIEF</p>
+      <p style="margin:0;font-size:24px;font-weight:700;color:#ffffff;{_EF}">{today} ({wd})</p>
+      <p style="margin:10px 0 0;font-size:13px;color:#a9b6c8;{_EF}">
+        기사 {len(arts)}건 중 주요 {len(top)}건 · 시사점 {len(data.get('insights', []))}개</p>
     </td>
   </tr>
 
-  {price_rows}
+  {top_sec}
+  {ins_sec}
+  {price_sec}
+  {cta}
 
   <tr>
-    <td bgcolor="#1e293b" style="background:#1e293b;color:#ffffff;font-size:13px;
-        font-weight:700;letter-spacing:0.5px;padding:12px 30px;
-        font-family:'Malgun Gothic',Arial,sans-serif;">
-      재활용 사업자 관점 시사점</td>
-  </tr>
-  <tr>
-    <td bgcolor="#ffffff" style="background:#ffffff;padding:26px 30px 26px;">
-      <table width="100%" cellpadding="22" cellspacing="0" border="0" bgcolor="#fefce8"
-             style="background-color:#fefce8;border:1px solid #fde047;
-                    border-radius:8px;border-collapse:collapse;">
-        <tr><td>
-          <table width="100%" cellpadding="0" cellspacing="0" border="0"
-                 style="border-collapse:collapse;">{insights_html}</table>
-        </td></tr>
-      </table>
-    </td>
-  </tr>
-
-  {link_row}
-
-  <tr>
-    <td bgcolor="#0f2744" style="background-color:#0f2744;padding:26px 30px;text-align:center;">
-      <p style="color:#94a3b8;font-size:13px;margin:0 0 8px 0;
-                font-family:'Malgun Gothic',Arial,sans-serif;">
+    <td style="padding:26px 30px 28px;text-align:center;border-top:1px solid {_E_LINE};">
+      <p style="margin:0 0 4px;font-size:12px;color:{_E_INK3};{_EF}">
         Battery Recycling Daily Brief &nbsp;|&nbsp; {today}</p>
-      <p style="color:#64748b;font-size:12px;margin:0;
-                font-family:'Malgun Gothic',Arial,sans-serif;">
+      <p style="margin:0;font-size:11px;color:#94a3b8;{_EF}">
         &copy; Ben Seo, Sales &amp; Marketing Division / SungEel HiTech</p>
     </td>
   </tr>
 </table>
 <!--[if mso]></td></tr></table><![endif]-->
+</td></tr></table>
 </body></html>"""
 
 
