@@ -1533,6 +1533,65 @@ TARGET_TOTAL = 80   # 본문 추출 상한 (실제로는 후보 수만큼)
 MIN_SCORE    = 10   # 이 점수 미만은 제외
 
 
+_KO_PARTICLE = re.compile(r"(으로|에서|에게|까지|부터|이다|이며|하는|한다|했다|은|는|이|가|을|를|에|의|도|로|과|와|만)$")
+
+
+def _issue_tokens(title: str) -> set:
+    out = set()
+    for w in _sig_words(title):
+        if re.search(r"[가-힣]", w):
+            w = _KO_PARTICLE.sub("", w)
+        if len(w) >= 2:
+            out.add(w)
+    return out
+
+
+def _cluster_issues(arts: list, max_per_issue: int = 2) -> list:
+    """같은 이슈를 다른 제목으로 쓴 기사들을 묶어 이슈당 상위 max_per_issue건만 남긴다.
+
+    2026-12 추가: 한국 매체는 같은 보도자료도 제목을 제각각 쓴다(경기연구원 보고서 6건이
+    본문 추출 자리 6개를 차지한 사례). 후보 묶음 안에서 드문 단어(8건 이하 등장)를
+    3개 이상, 또는 숫자 포함 드문 단어를 2개 이상 공유하면 같은 이슈로 본다.
+    남는 기사에는 issue_count(같은 이슈 보도 수)를 붙여 Gemini가 중요도 판단에 쓰게 한다.
+    """
+    if not arts:
+        return arts
+    toks = [_issue_tokens(a["title"]) for a in arts]
+    df = {}
+    for t in toks:
+        for w in t:
+            df[w] = df.get(w, 0) + 1
+    rare = [{w for w in t if df[w] <= 8} for t in toks]
+    parent = list(range(len(arts)))
+
+    def find(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    for i in range(len(arts)):
+        for j in range(i + 1, len(arts)):
+            sh = rare[i] & rare[j]
+            if len(sh) >= 3 or (len(sh) >= 2 and any(re.search(r"\d", w) for w in sh)):
+                parent[find(i)] = find(j)
+    groups = {}
+    for i in range(len(arts)):
+        groups.setdefault(find(i), []).append(i)
+    keep = set()
+    for idx in groups.values():
+        idx.sort(key=lambda i: -arts[i].get("score", 0))
+        for i in idx[:max_per_issue]:
+            keep.add(i)
+            arts[i]["issue_count"] = len(idx)
+        for i in idx[max_per_issue:]:
+            _audit("score", "issue_dup", arts[i], rep=arts[idx[0]]["title"][:60])
+    dropped = len(arts) - len(keep)
+    if dropped:
+        print(f"  이슈 묶기: {dropped}건 제외 (이슈당 최대 {max_per_issue}건)")
+    return [a for i, a in enumerate(arts) if i in keep]
+
+
 async def _page_body(page, url: str) -> str:
     """Playwright로 기사 페이지를 직접 열어 본문을 읽는다 (SMM은 로그인 없이 본문 공개)."""
     try:
@@ -1561,6 +1620,7 @@ async def enrich_articles(articles):
 
     pool = [a for a in articles if a not in smm and a not in sungeel]
     pool = [a for a in pool if a["score"] >= MIN_SCORE]
+    pool = _cluster_issues(pool)
     pool.sort(key=lambda x: (-x["score"],
                              -(x.get("pub_date") or datetime.min).timestamp()))
 
@@ -1729,8 +1789,10 @@ def analyze(articles, price_data: dict = None, usd_cny: float = 7.25):
 
     def fmt_article(i, a):
         du   = a.get("real_url") or a["link"]
+        ic   = a.get("issue_count", 1)
         line = (f"{i+1}. [{a['lang'].upper()}] {a['title']}\n"
-                f"   출처:{a.get('source','불명')} | 날짜:{a.get('pub','')} | {du}")
+                f"   출처:{a.get('source','불명')} | 날짜:{a.get('pub','')} | {du}"
+                + (f" | 같은 이슈 보도 {ic}건" if ic > 1 else ""))
         body = a.get("body", "") or a.get("snippet", "")
         if body:
             line += f"\n   [본문]: {body[:1500]}"
