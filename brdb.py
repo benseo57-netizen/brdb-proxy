@@ -454,6 +454,22 @@ RUN_STARTED_UTC = datetime.utcnow()
 #   · 실행 기록(last_run.json)을 남기지 않음 → 정기 실행 수집 범위에 영향 없음
 TEST_MODE = os.environ.get("BRIEF_TEST", "").lower() == "true"
 
+# 테스트 모드 전용 감사 기록: 수집된 기사 전부와 각 단계에서 빠진 이유를
+# docs/test/audit.json 으로 남긴다 (필터·검색어 점검용). 정기 실행에선 기록 안 함.
+AUDIT = []
+
+
+def _audit(stage: str, reason: str, a: dict = None, **kw):
+    if not TEST_MODE:
+        return
+    rec = {"stage": stage, "reason": reason}
+    if a:
+        rec.update({k: a.get(k) for k in ("title", "source", "link", "score") if a.get(k) is not None})
+        if a.get("pub_date"):
+            rec["pub"] = (a["pub_date"] + timedelta(hours=9)).strftime("%m-%d %H:%M")
+    rec.update(kw)
+    AUDIT.append(rec)
+
 
 def get_cutoff_utc() -> datetime:
     """기사 수집 시작 시각.
@@ -1115,19 +1131,31 @@ def _parse_feed(url: str, source_fixed: str = None, lang: str = "en",
 
             lt, ls, ll = title.lower(), source.lower(), link.lower()
             combined   = (title + " " + snippet).lower()
+            _a = {"title": title, "source": source, "link": link, "pub_date": pub_date}
+            _q = urllib.parse.unquote(re.search(r"q=([^&]+)", url).group(1)) if "news.google.com" in url else (source_fixed or "")
 
-            if any(k in lt for k in NOISE_KEYWORDS):              continue
-            if any(x in lt and y in lt for x, y in NOISE_PAIRS):  continue
-            if is_stock_noise(title):                             continue
+            hit = [k for k in NOISE_KEYWORDS if k in lt]
+            if hit:
+                _audit("filter", "noise_kw", _a, hit=hit, feed=_q); continue
+            hit = [f"{x}+{y}" for x, y in NOISE_PAIRS if x in lt and y in lt]
+            if hit:
+                _audit("filter", "noise_pair", _a, hit=hit, feed=_q); continue
+            if is_stock_noise(title):
+                _audit("filter", "stock_regex", _a, feed=_q); continue
 
             if not is_special:
-                if any(s in ls or s in ll for s in NOISE_SOURCES): continue
-                if any(p in ll for p in NOISE_URL_PATHS):          continue
+                hit = [x for x in NOISE_SOURCES if x in ls or x in ll]
+                if hit:
+                    _audit("filter", "noise_source", _a, hit=hit, feed=_q); continue
+                if any(p in ll for p in NOISE_URL_PATHS):
+                    _audit("filter", "noise_url", _a, feed=_q); continue
 
             # electrive=EV충전, Energy Storage News=ESS 전문지라
             # 전문지도 화이트리스트를 통과해야 함
             if not any(w in combined for w in WHITELIST):
-                continue
+                _audit("filter", "not_whitelist", _a, feed=_q); continue
+            _audit("filter", "pass", _a, feed=_q,
+                   wl=[w for w in WHITELIST if w in combined][:5])
 
             if seen is not None:
                 seen.add(link)
@@ -1397,7 +1425,7 @@ def collect_rss(smm_web: list = None):
     for a in raw:
         words = _sig_words(a["title"])
         if any(len(words & _sig_words(b["title"])) >= 5 for b in deduped):
-            continue
+            _audit("dedup", "similar_title", a); continue
 
         tl      = a["title"].lower()
         pub_day = a["pub_date"].strftime("%Y-%m-%d") if a.get("pub_date") else "unknown"
@@ -1408,6 +1436,7 @@ def collect_rss(smm_web: list = None):
                 company_day_count[k] = company_day_count.get(k, 0) + 1
                 if company_day_count[k] > 3:
                     is_dup = True
+                    _audit("dedup", f"company_cap:{co}", a)
                 break
         if not is_dup:
             deduped.append(a)
@@ -1503,6 +1532,9 @@ async def enrich_articles(articles):
     remain  = max(0, TARGET_TOTAL - len(smm) - len(sungeel))
     general = pool[:remain]
     targets = smm + sungeel + general
+    for a in articles:
+        _audit("score", "body_target" if a in targets else
+               ("below_min" if a["score"] < MIN_SCORE else "over_target"), a)
 
     print(f"\n본문추출: SMM{len(smm)}+성일{len(sungeel)}+선별{len(general)}"
           f"={len(targets)}건 ({MIN_SCORE}점 이상 후보 {len(pool)}건)")
@@ -1572,7 +1604,9 @@ async def enrich_articles(articles):
 # 무료 등급 한도(AI Studio Rate Limit 화면, 2026-12-03 확인):
 #   3.8 Flash 5 RPM·250K TPM·20 RPD / 3.5 Flash-Lite 15 RPM·250K TPM·500 RPD
 #   한도는 프로젝트 단위 - BRDB·TRDB가 같이 쓴다(하루 2~4회).
-GEMINI_MODELS = ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-2.5-flash"]
+# 2026-12-03 결정: 3.8 Flash는 무료 등급에서 503(서버 혼잡)이 잦아(당일 4회 중 3회)
+# 3.5 Flash-Lite를 기본으로 쓴다. 실패 시 3.8 → 2.5 순으로 전환.
+GEMINI_MODELS = ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-2.5-flash"]
 
 _TAGS = ["원재료 및 시황", "투자 및 M&A", "정책 및 규제",
          "공급망 및 파트너십", "기술 및 공정"]
@@ -2888,6 +2922,14 @@ async def main():
     stamp = now_kst().strftime("%Y-%m-%d")
     if TEST_MODE:
         os.makedirs("docs/test", exist_ok=True)
+        for a in data.get("articles", []):
+            _audit("final", "selected", a)
+        with open("docs/test/audit.json", "w", encoding="utf-8") as f:
+            json.dump({"run_kst": now_kst().strftime("%Y-%m-%d %H:%M"),
+                       "cutoff_kst": (get_cutoff_utc() + timedelta(hours=9)).strftime("%Y-%m-%d %H:%M"),
+                       "model": GEMINI_MODEL_USED, "records": AUDIT},
+                      f, ensure_ascii=False, indent=0)
+        print(f"감사 기록(TEST): docs/test/audit.json ({len(AUDIT)}건)")
         with open("docs/test/index.html", "w", encoding="utf-8") as f:
             f.write(build_web(data, price_data, usd_cny, hist, in_archive=True))
         print("웹 저장(TEST): docs/test/index.html")
