@@ -1143,16 +1143,133 @@ def _parse_feed(url: str, source_fixed: str = None, lang: str = "en",
     return out
 
 
+SMM_KEYWORDS = {
+    "nickel", "cobalt", "lithium", "battery", "recycl", "black mass",
+    "cathode", "precursor", "sulfate", "hydroxide", "carbonate",
+    "mhp", "npi", "lfp", "ncm", "nca", "battery scrap",
+}
+
+# ------------------------------------------------------------
+# SMM 뉴스 목록 페이지 (RSS 대체)
+# ------------------------------------------------------------
+# 2026-12-03부터 SMM RSS(the_latest.xml)가 기사 0건인 빈 목록을 준다.
+# 같은 시기 기사 주소가 숫자 ID → 코드 ID로 바뀌어 사이트 개편 영향으로 추정.
+# RSS가 비면 품목별 목록 페이지를 Playwright로 읽는다(스크립트로 그려지는 페이지).
+# 페이지 상단에는 품목과 무관한 추천 기사가 고정돼 있으므로
+# 날짜·키워드 필터를 RSS와 똑같이 거친다.
+SMM_WEB_PAGES = [
+    "https://news.metal.com/nickel",
+    "https://news.metal.com/new-energy",
+]
+_SMM_WEB_JS = r"""() => {
+  const DATE=/([A-Z][a-z]{2} \d{2}, \d{4} \d{2}:\d{2}) \(GMT\+8\)|(\d+)\s*(mins?|minutes?|hrs?|hours?|days?)\s+ago/;
+  const seen=new Set(), out=[];
+  for (const a of document.querySelectorAll('a[href*="/newscontent/"]')) {
+    const href=new URL(a.getAttribute('href'), location.href).href.split('?')[0];
+    if (seen.has(href)) continue;
+    let el=a, txt='', m=null;
+    for (let i=0;i<6 && el;i++){
+      // 다른 기사 링크까지 품는 상위 요소로는 올라가지 않는다 (옆 기사 시각 오인 방지)
+      const hs=new Set([...el.querySelectorAll('a[href*="/newscontent/"]')].map(x=>x.getAttribute('href').split('?')[0]));
+      if (hs.size>1) break;
+      txt=el.innerText||''; m=txt.match(DATE); if (m) break; el=el.parentElement;
+    }
+    if (!m) continue;                       // 시각 없는 사이드바(인기기사) 제외
+    const title=(a.innerText||a.getAttribute('title')||'').trim().split('\n')[0].trim();
+    if (!title) continue;
+    seen.add(href);
+    out.push({href, title, date:m[0], text:txt.slice(0,600)});
+  }
+  return out;
+}"""
+
+
+def _parse_smm_web_date(s: str, now_utc: datetime):
+    """'Dec 01, 2026 16:17 (GMT+8)' 또는 '21 hours ago' → naive UTC."""
+    m = re.match(r"([A-Z][a-z]{2} \d{2}, \d{4} \d{2}:\d{2}) \(GMT\+8\)", s)
+    if m:
+        return datetime.strptime(m.group(1), "%b %d, %Y %H:%M") - timedelta(hours=8)
+    m = re.match(r"(\d+)\s*(min|minute|hr|hour|day)s?\s+ago", s)
+    if m:
+        n, unit = int(m.group(1)), m.group(2)
+        return now_utc - {"min": timedelta(minutes=n), "minute": timedelta(minutes=n),
+                          "hr": timedelta(hours=n), "hour": timedelta(hours=n),
+                          "day": timedelta(days=n)}[unit]
+    return None
+
+
+async def fetch_smm_web(cutoff: datetime) -> list:
+    """SMM 품목별 목록 페이지에서 기사 후보(필터 전)를 모은다. 실패해도 [] 반환."""
+    now = datetime.utcnow()
+    found, seen = [], set()
+    try:
+        async with async_playwright() as p:
+            browser = await p.chromium.launch(
+                headless=True, args=["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu"])
+            try:
+                page = await browser.new_page(user_agent=(
+                    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                    "(KHTML, like Gecko) Chrome/131.0 Safari/537.36"))
+                for url in SMM_WEB_PAGES:
+                    try:
+                        await page.goto(url, wait_until="domcontentloaded", timeout=40000)
+                        await page.wait_for_selector('a[href*="/newscontent/"]', timeout=20000)
+                        await page.wait_for_timeout(2500)
+                        items = await page.evaluate(_SMM_WEB_JS)
+                    except Exception as e:
+                        print(f"  SMM 목록 {url.rsplit('/', 1)[-1]}: 실패({str(e)[:80]})")
+                        continue
+                    n = 0
+                    for it in items:
+                        if it["href"] in seen:
+                            continue
+                        seen.add(it["href"])
+                        pub = _parse_smm_web_date(it["date"], now)
+                        if pub is None:
+                            continue
+                        snippet = it["text"].replace(it["title"], "").replace(it["date"], "")
+                        snippet = re.sub(r"\s+", " ", snippet).strip()[:400]
+                        found.append({"title": it["title"], "link": it["href"],
+                                      "snippet": snippet, "pub_date": pub})
+                        n += 1
+                    print(f"  SMM 목록 {url.rsplit('/', 1)[-1]}: {n}건")
+            finally:
+                await browser.close()
+    except Exception as e:
+        print(f"  SMM 목록 오류: {e}")
+    return found
+
+
+def _filter_smm_web(cands: list, cutoff: datetime, existing_titles: list,
+                    max_fetch: int = 5) -> list:
+    """RSS와 같은 기준: 날짜 → 키워드 → 제목 중복 → 최신순 상위 max_fetch."""
+    out, sk_kw, sk_date, sk_dup = [], 0, 0, 0
+    titles = list(existing_titles)
+    smm_cutoff = (cutoff - timedelta(hours=8)) if cutoff else None   # RSS와 같은 여유
+    for c in sorted(cands, key=lambda x: x["pub_date"], reverse=True):
+        if smm_cutoff and c["pub_date"] < smm_cutoff:
+            sk_date += 1; continue
+        if not any(k in (c["title"] + " " + c["snippet"]).lower() for k in SMM_KEYWORDS):
+            sk_kw += 1; continue
+        wn = _sig_words(c["title"])
+        if any(len(wn & _sig_words(t)) >= 4 for t in titles):
+            sk_dup += 1; continue
+        out.append({"title": c["title"], "link": c["link"], "snippet": c["snippet"],
+                    "source": "SMM Metal", "priority": False,
+                    "pub_date": c["pub_date"], "pub": c["pub_date"].strftime("%Y-%m-%d"),
+                    "lang": "en"})
+        titles.append(c["title"])
+        if len(out) >= max_fetch:
+            break
+    print(f"  SMM 목록 선별: {len(out)}건 (제외 키워드{sk_kw}/날짜{sk_date}/중복{sk_dup})")
+    return out
+
+
 def _fetch_smm_rss(max_fetch: int = 5, cutoff: datetime = None,
                    existing_titles: list = None) -> list:
     RSS_URL = "https://rss.metal.com/news/the_latest.xml"
     RELEVANT_METALS = {
         "new energy", "lithium battery", "nickel", "cobalt",
-    }
-    SMM_KEYWORDS = {
-        "nickel", "cobalt", "lithium", "battery", "recycl", "black mass",
-        "cathode", "precursor", "sulfate", "hydroxide", "carbonate",
-        "mhp", "npi", "lfp", "ncm", "nca", "battery scrap",
     }
     existing_titles = existing_titles or []
 
@@ -1237,7 +1354,7 @@ def _fetch_smm_rss(max_fetch: int = 5, cutoff: datetime = None,
         return []
 
 
-def collect_rss():
+def collect_rss(smm_web: list = None):
     now        = datetime.utcnow()
     cutoff     = get_cutoff_utc()
     cutoff_kst = cutoff + timedelta(hours=9)
@@ -1297,6 +1414,9 @@ def collect_rss():
 
     smm_direct = _fetch_smm_rss(cutoff=cutoff,
                                 existing_titles=[a["title"] for a in deduped])
+    if not smm_direct and smm_web:
+        print("  SMM RSS가 비어 목록 페이지로 대체")
+        smm_direct = _filter_smm_web(smm_web, cutoff, [a["title"] for a in deduped])
     for a in smm_direct:
         if not any(a["link"] == x.get("link") for x in deduped):
             deduped.append(a)
@@ -1349,6 +1469,19 @@ TARGET_TOTAL = 80   # 본문 추출 상한 (실제로는 후보 수만큼)
 MIN_SCORE    = 10   # 이 점수 미만은 제외
 
 
+async def _page_body(page, url: str) -> str:
+    """Playwright로 기사 페이지를 직접 열어 본문을 읽는다 (SMM은 로그인 없이 본문 공개)."""
+    try:
+        await page.goto(url, wait_until="domcontentloaded", timeout=40000)
+        await page.wait_for_timeout(2500)
+        txt = await page.evaluate("() => (document.querySelector('main')||document.body).innerText")
+        txt = re.split(r"\n(?:Related News|Register to Continue Reading)\n", txt)[0]
+        return txt.strip()[:3000] if len(txt.strip()) > 200 else ""
+    except Exception as e:
+        print(f"  페이지 직접 읽기 실패: {str(e)[:80]}")
+        return ""
+
+
 async def enrich_articles(articles):
     for a in articles:
         a["score"] = relevance_score(a)
@@ -1394,6 +1527,10 @@ async def enrich_articles(articles):
 
                 if "news.google.com" not in link:
                     body = fetch_body(link)
+                    if not body and "news.metal.com" in link:
+                        body = await _page_body(page, link)   # Jina 실패 시 직접 열기
+                        if body:
+                            print("  (Jina 실패 → 페이지 직접 읽음)")
                     if body:
                         article["body"] = body; ok += 1
                         print(f"  OK ({len(body)}자)")
@@ -2723,7 +2860,9 @@ async def main():
     except Exception as e:
         print(f"W SMM 수집 실패({e}) - 시세없이 계속")
 
-    articles = collect_rss()
+    print("\n[SMM 목록 페이지 수집 (RSS 대체용)]")
+    smm_web  = await fetch_smm_web(get_cutoff_utc())
+    articles = collect_rss(smm_web)
     if not articles:
         print("기사없음 - 종료")
         return
