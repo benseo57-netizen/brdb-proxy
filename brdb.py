@@ -574,7 +574,7 @@ def get_cutoff_utc() -> datetime:
     if REPLAY_MODE:
         try:
             with open(REPLAY_JSON, encoding="utf-8") as f:
-                c = datetime.fromisoformat(json.load(f)["cutoff"])
+                c = datetime.fromisoformat(json.load(f)["cutoff"]).replace(tzinfo=None)  # 코드 전체가 naive UTC
             print(f"  [재현 모드] 수집 시작 {c:%Y-%m-%d %H:%M} UTC 고정")
             return c
         except Exception as ex:
