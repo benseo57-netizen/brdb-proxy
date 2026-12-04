@@ -1973,7 +1973,11 @@ def _gemini_json(prompt: str, schema: dict = None) -> dict:
 #   링크·출처·날짜는 Gemini 출력이 아니라 입력 기사에서 가져온다.
 # ------------------------------------------------------------
 TRIAGE_BATCH = 18      # 1회 호출당 기사 수
-TRIAGE_KEEP  = 2       # 이 점수 이상만 싣는다 (0~1은 무관 기사)
+TRIAGE_KEEP  = 3       # 업계 중요도 이 점수 이상만 싣는다
+REL_KEEP     = 3       # 재활용 사업자 관련도도 이 점수 이상이어야 싣는다
+# 2026-12-04: 2점 이상(약 60건) → 중요도·관련도 모두 3점 이상(약 40건)으로 조정.
+#   같은 후보로 5개 안을 비교해 고름. 메인 3건은 그대로이고 배경·전망·중복 기사가 빠진다.
+#   성일하이텍 직접 언급 기사는 점수와 관계없이 싣는다.
 SYNTH_MIN    = 3       # 트렌드·시사점 재료로 쓰는 최소 점수
 
 _STAGES = ["광물·채굴", "제련·중간재", "전구체·양극재·소재", "셀·배터리 제조",
@@ -2148,7 +2152,8 @@ def _triage(articles: list) -> list:
             it = got.get(i)
             if it is None:
                 # 판정이 빠진 기사도 버리지 않는다 (놓치는 기사 없게). 맨 뒤로 간다.
-                a["_t"] = {"score": TRIAGE_KEEP, "tag": "원재료 및 시황", "stage": "정책·거시",
+                a["_t"] = {"score": TRIAGE_KEEP, "rel": REL_KEEP,
+                           "tag": "원재료 및 시황", "stage": "정책·거시",
                            "region": "", "title_ko": a["title"],
                            "summary": (a.get("snippet") or "")[:300], "why": "판정 누락",
                            "missing": True}
@@ -2281,6 +2286,8 @@ def _dedup(kept: list, recent: list) -> list:
 1) groups: 오늘 기사 중 같은 사건(같은 회사의 같은 발표, 같은 정책 결정, 같은 보고서)을 다룬
    기사끼리 id를 묶을 것. 언어·매체가 달라도 같은 사건이면 묶음. 2건 이상인 묶음만.
    같은 주제라도 사건이 다르면(예: 니켈 쿼터 발표 vs 니켈 기준가 발표) 묶지 말 것.
+   같은 기관의 같은 보고서·발표를 다룬 기사는 제목 각도가 달라도 반드시 한 묶음으로 묶을 것
+   (예: 같은 연구원 보고서를 인용한 기사 6건 → 1묶음).
    여러 금속·여러 품목을 함께 다루는 시황 종합 기사(일일·주간 리뷰, 午评·早评·收评,
    Daily/Weekly Review, 금속 시황 정리)는 어떤 묶음에도 넣지 말 것.
 2) repeats: 이미 실린 기사와 같은 사건을 다룬 오늘 기사의 id. 매체·언어·제목 표현이 달라도
@@ -2350,11 +2357,14 @@ def analyze(articles, price_data: dict = None, usd_cny: float = 7.25, sent: dict
         _audit("triage", f"score{t['score']}", a, tag=t.get("tag"), chain=t.get("stage"),
                why=t.get("why", ""), rel=t.get("rel"), focus=t.get("focus"),
                title_ko=t.get("title_ko"), sungeel=bool(t.get("sungeel")))
-        if t["score"] >= TRIAGE_KEEP:
+        if t.get("sungeel") or (t["score"] >= TRIAGE_KEEP and int(t.get("rel") or 0) >= REL_KEEP):
             kept.append(a)
 
     time.sleep(4)
     kept = _dedup(kept, sent.get("recent", []))
+    # 이전 브리프와 같은 사건(새 사실 없음)은 싣지 않는다. 성일 언급 기사는 예외.
+    n_rep = sum(1 for a in kept if a["_t"].get("repeat") and not a["_t"].get("sungeel"))
+    kept  = [a for a in kept if not a["_t"].get("repeat") or a["_t"].get("sungeel")]
 
     tag_rank = {t: i for i, t in enumerate(TAG_ORDER)}
     # 주제 안 순서: 재활용 사업자 관련도 → 업계 중요도 → 보도 매체 수 → 최신순
@@ -2367,7 +2377,8 @@ def analyze(articles, price_data: dict = None, usd_cny: float = 7.25, sent: dict
                              -(a.get("issue_count", 1) + len(a.get("_also", []))),
                              -(a.get("pub_date") or datetime.min).timestamp()))
     kept = _diversify_heads(kept)
-    print(f"  판정 결과: {len(judged)}건 중 {len(kept)}건 게재 (점수 {TRIAGE_KEEP} 미만 제외)")
+    print(f"  판정 결과: {len(judged)}건 중 {len(kept)}건 게재 "
+          f"(중요도 {TRIAGE_KEEP}·관련도 {REL_KEEP} 미만 제외, 이전 보도 반복 {n_rep}건 제외)")
 
     syn = _synthesize(kept, price_data, usd_cny) if kept else {"trends": [], "insights": []}
 
