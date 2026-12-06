@@ -2317,11 +2317,13 @@ def _flag_repeats_by_title(kept: list, recent: list):
     시황 기사는 매일 같은 단어(탄산리튬·선물 등)를 쓰므로 숫자까지 겹칠 때만 반복으로 본다."""
     if not recent:
         return
+    def _bg(t):
+        t = re.sub(r"[^가-힣a-z0-9%]", "", (t or "").lower())
+        return {t[i:i + 2] for i in range(len(t) - 1)}
     prev = []
     for r in recent[-150:]:
         tk = {t for t in _issue_tokens(r.get("title", "")) if t.lower() not in _ISSUE_COMMON}
-        if tk:
-            prev.append((tk, r.get("title", "")))
+        prev.append((tk, r.get("title", ""), _bg(r.get("title", ""))))
     n = 0
     for a in kept:
         t = a["_t"]
@@ -2330,11 +2332,15 @@ def _flag_repeats_by_title(kept: list, recent: list):
         mine = set()
         for title in (t.get("title_ko") or "", a["title"]):
             mine |= {x for x in _issue_tokens(title) if x.lower() not in _ISSUE_COMMON}
-        for tk, ptitle in prev:
+        mbg = _bg(t.get("title_ko") or "")
+        for tk, ptitle, pbg in prev:
             sh = mine & tk
+            # 한국어 제목 글자 유사도 (띄어쓰기·조사 차이에 강함). 시황 기사는 매일 비슷하므로 제외.
+            sim = len(mbg & pbg) / max(1, len(mbg | pbg))
             # 연도(2027년 등)는 여러 기사에 흔하므로 '숫자 일치'로 치지 않는다
             has_num = any(re.search(r"\d", x) and not re.fullmatch(r"(19|20)\d{2}(년)?", x) for x in sh)
-            if (has_num and len(sh) >= 2) or (t.get("tag") != "원재료 및 시황" and len(sh) >= 3):
+            if (has_num and len(sh) >= 2) or (t.get("tag") != "원재료 및 시황" and
+                                               (len(sh) >= 3 or sim >= 0.35)):
                 t["repeat"] = True; n += 1
                 _audit("dedup2", "repeat_title", a, prev=ptitle[:80], shared=sorted(sh))
                 break
@@ -2374,6 +2380,8 @@ def _dedup(kept: list, recent: list) -> list:
    같은 주제라도 사건이 다르면(예: 니켈 쿼터 발표 vs 니켈 기준가 발표) 묶지 말 것.
    같은 기관의 같은 보고서·발표를 다룬 기사는 제목 각도가 달라도 반드시 한 묶음으로 묶을 것
    (예: 같은 연구원 보고서를 인용한 기사 6건 → 1묶음).
+   같은 조사·통계(같은 % 수치, 같은 물량 추정)를 인용하면 제목 표현이 달라도 같은 사건으로 묶을 것
+   (예: "폐배터리 43% 행방 묘연"과 "폐배터리 670만t 행방불명"이 같은 보고서를 인용하면 1묶음).
    여러 금속·여러 품목을 함께 다루는 시황 종합 기사(일일·주간 리뷰, 午评·早评·收评,
    Daily/Weekly Review, 금속 시황 정리)는 어떤 묶음에도 넣지 말 것.
 2) repeats: 이미 실린 기사와 같은 사건을 다룬 오늘 기사의 id. 매체·언어·제목 표현이 달라도
