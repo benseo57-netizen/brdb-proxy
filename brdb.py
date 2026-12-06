@@ -1686,6 +1686,8 @@ async def get_real_url(page, cbm_url):
 
 TARGET_TOTAL = 100  # 본문 추출·Gemini 판정 상한 (2026-12: 80→100, 판정 단계에서 걸러지므로 넉넉히)
 MIN_SCORE    = 10   # 이 점수 미만은 제외
+MIN_SCORE_THIN = 5  # 후보가 THIN_DAY_POOL건 미만인 날 쓰는 완화 기준
+THIN_DAY_POOL  = 30
 
 
 _KO_PARTICLE = re.compile(r"(으로|에서|에게|까지|부터|이다|이며|하는|한다|했다|은|는|이|가|을|를|에|의|도|로|과|와|만)$")
@@ -1790,7 +1792,13 @@ async def enrich_articles(articles):
                if a not in smm and any(k in a["title"].lower() for k in sk)]
 
     pool = [a for a in articles if a not in smm and a not in sungeel]
-    pool = [a for a in pool if a["score"] >= MIN_SCORE]
+    # 기사가 적은 날(주말 등)은 키워드 기준을 낮춰 Gemini가 더 많이 보게 한다.
+    # 판정은 Gemini가 하므로, 여기서 과하게 거르면 볼 만한 기사가 빠진다 (2026-12-06 토: 64건 중 10건만 통과)
+    min_sc = MIN_SCORE
+    if sum(1 for a in pool if a["score"] >= MIN_SCORE) < THIN_DAY_POOL:
+        min_sc = MIN_SCORE_THIN
+        print(f"  후보가 적어 키워드 기준 완화: {MIN_SCORE}점 → {MIN_SCORE_THIN}점")
+    pool = [a for a in pool if a["score"] >= min_sc]
     pool = _cluster_issues(pool)
     # 같은 매체가 본문 추출 자리를 독점하지 않게 매체당 상한 (현지어 검색 추가 후
     # 'Media Nikel Indonesia' 한 곳이 18자리를 차지한 사례). 전문 매체 피드는 제외.
@@ -2256,6 +2264,84 @@ def _diversify_heads(kept: list) -> list:
     return out
 
 
+STALE_DAYS = 5   # 기사 작성일이 실행 시점보다 이만큼 이전이면 싣지 않는다
+
+_NON_ARTICLE_URL = re.compile(r"image_popup|/photo(view|s)?/|/gallery/|/slideshow/|/video/|/tools/", re.I)
+_JINA_PUB = re.compile(r"^Published Time:\s*(\S+)", re.M)
+_URL_DATE = [re.compile(r"/(20\d{2})[/-](0[1-9]|1[0-2])[/-](0[1-9]|[12]\d|3[01])(?:/|$)"),
+             re.compile(r"/(20\d{2})(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])\d{0,9}(?:[/?.]|$)")]
+
+
+def _written_date(a) -> datetime | None:
+    """기사 실제 작성일 추정. 구글 뉴스 날짜는 '구글이 다시 잡은 날'이라 오래된 기사가 새것처럼 들어온다.
+    1) 본문 추출(Jina)의 Published Time  2) 기사 주소에 든 날짜. 못 찾으면 None."""
+    m = _JINA_PUB.search(a.get("body") or "")
+    if m:
+        try:
+            return datetime.fromisoformat(m.group(1).replace("Z", "+00:00")).replace(tzinfo=None)
+        except Exception:
+            pass
+    url = a.get("real_url") or a.get("link") or ""
+    if "news.google.com" not in url:
+        for rx in _URL_DATE:
+            m = rx.search(url)
+            if m:
+                try:
+                    return datetime(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+                except ValueError:
+                    pass
+    return None
+
+
+def drop_stale(articles: list) -> list:
+    """작성일이 오래된 기사, 기사가 아닌 페이지(사진 팝업 등)를 판정 전에 뺀다. 성일 언급은 예외."""
+    lim = RUN_STARTED_UTC - timedelta(days=STALE_DAYS)
+    out, n_old, n_page = [], 0, 0
+    for a in articles:
+        if any(k in a["title"].lower() for k in ("성일하이텍", "sungeel")) and not \
+           _NON_ARTICLE_URL.search(a.get("real_url") or a.get("link") or ""):
+            out.append(a); continue
+        if _NON_ARTICLE_URL.search(a.get("real_url") or a.get("link") or ""):
+            n_page += 1; _audit("stale", "not_article", a); continue
+        wd = _written_date(a)
+        if wd and wd < lim:
+            n_old += 1; _audit("stale", "old", a, written=wd.strftime("%Y-%m-%d")); continue
+        out.append(a)
+    if n_old or n_page:
+        print(f"  오래된 기사 {n_old}건, 기사 아닌 페이지 {n_page}건 제외 (작성일 {STALE_DAYS}일 초과)")
+    return out
+
+
+def _flag_repeats_by_title(kept: list, recent: list):
+    """최근 브리프 제목과 핵심 단어가 겹치면 이전 보도 반복으로 표시 (Gemini 판정 보완).
+    시황 기사는 매일 같은 단어(탄산리튬·선물 등)를 쓰므로 숫자까지 겹칠 때만 반복으로 본다."""
+    if not recent:
+        return
+    prev = []
+    for r in recent[-150:]:
+        tk = {t for t in _issue_tokens(r.get("title", "")) if t.lower() not in _ISSUE_COMMON}
+        if tk:
+            prev.append((tk, r.get("title", "")))
+    n = 0
+    for a in kept:
+        t = a["_t"]
+        if t.get("repeat") or t.get("sungeel"):
+            continue
+        mine = set()
+        for title in (t.get("title_ko") or "", a["title"]):
+            mine |= {x for x in _issue_tokens(title) if x.lower() not in _ISSUE_COMMON}
+        for tk, ptitle in prev:
+            sh = mine & tk
+            # 연도(2027년 등)는 여러 기사에 흔하므로 '숫자 일치'로 치지 않는다
+            has_num = any(re.search(r"\d", x) and not re.fullmatch(r"(19|20)\d{2}(년)?", x) for x in sh)
+            if (has_num and len(sh) >= 2) or (t.get("tag") != "원재료 및 시황" and len(sh) >= 3):
+                t["repeat"] = True; n += 1
+                _audit("dedup2", "repeat_title", a, prev=ptitle[:80], shared=sorted(sh))
+                break
+    if n:
+        print(f"  제목 비교로 이전 보도 반복 {n}건 추가 확인")
+
+
 def _region_ok(a: str, b: str) -> bool:
     a, b = (a or "").strip(), (b or "").strip()
     return not a or not b or a == b or "글로벌" in (a, b)
@@ -2343,6 +2429,7 @@ def _dedup(kept: list, recent: list) -> list:
 def analyze(articles, price_data: dict = None, usd_cny: float = 7.25, sent: dict = None):
     sent = sent or {"links": {}, "titles": {}, "recent": []}
     articles = drop_already_sent(list(articles), sent)
+    articles = drop_stale(articles)
     print(f"\n[Gemini 판정] 후보 {len(articles)}건")
     judged = _triage(articles)
 
@@ -2362,6 +2449,7 @@ def analyze(articles, price_data: dict = None, usd_cny: float = 7.25, sent: dict
 
     time.sleep(4)
     kept = _dedup(kept, sent.get("recent", []))
+    _flag_repeats_by_title(kept, sent.get("recent", []))
     # 이전 브리프와 같은 사건(새 사실 없음)은 싣지 않는다. 성일 언급 기사는 예외.
     n_rep = sum(1 for a in kept if a["_t"].get("repeat") and not a["_t"].get("sungeel"))
     kept  = [a for a in kept if not a["_t"].get("repeat") or a["_t"].get("sungeel")]
