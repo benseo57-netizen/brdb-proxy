@@ -2461,7 +2461,9 @@ def analyze(articles, price_data: dict = None, usd_cny: float = 7.25, sent: dict
             t["sungeel"] = True
         _audit("triage", f"score{t['score']}", a, tag=t.get("tag"), chain=t.get("stage"),
                why=t.get("why", ""), rel=t.get("rel"), focus=t.get("focus"),
-               title_ko=t.get("title_ko"), sungeel=bool(t.get("sungeel")))
+               title_ko=t.get("title_ko"), sungeel=bool(t.get("sungeel")),
+               written=(lambda d: d.strftime("%Y-%m-%d") if d else "")(_written_date(a)),
+               url=a.get("real_url") or a.get("link", ""))
         if t.get("sungeel") or (t["score"] >= TRIAGE_KEEP and int(t.get("rel") or 0) >= REL_KEEP):
             kept.append(a)
 
