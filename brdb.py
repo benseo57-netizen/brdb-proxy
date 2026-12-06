@@ -566,7 +566,7 @@ def _audit(stage: str, reason: str, a: dict = None, **kw):
 def get_cutoff_utc() -> datetime:
     """기사 수집 시작 시각.
 
-    = min(실행 시각 - 24시간, 직전 성공 실행 - 2시간), 최대 4일 전까지.
+    = min(실행 시각 - 24시간, 직전 성공 실행 - CUTOFF_OVERLAP(12시간)), 최대 4일 전까지.
       · 언제 돌려도 최소 하루치는 모은다 (임시 실행·테스트 포함).
       · 실패·누락으로 24시간 넘게 비었으면 직전 성공 시점까지 넓힌다.
     2026-12 변경 전에는 '어제 00:00 KST(월요일은 3일 전)'였다. GitHub 예약
@@ -2274,6 +2274,9 @@ _NON_ARTICLE_URL = re.compile(
     r"image_?popup|view_?photo|photo_?view|photo_?news|photonews|/photos?/|photo\.(php|html?)|"
     r"/gallery/|gallery\.(php|html?)|/slideshow/|/video/|/vod/|/tools/", re.I)
 _JINA_PUB = re.compile(r"^Published Time:\s*(\S+)", re.M)
+# 한국 언론사 본문의 입력·등록일 표기 (예: "입력 2026.11.05 10:21", "기사입력 2026-11-05", "등록 2026년 11월 5일")
+_KO_STAMP = re.compile(r"(?:기사)?(?:입력|등록|승인|작성|게재|발행)(?:일|시간)?\s*[:：]?\s*"
+                       r"(20\d{2})\s*[.\-/년]\s*(\d{1,2})\s*[.\-/월]\s*(\d{1,2})")
 _URL_DATE = [re.compile(r"/(20\d{2})[/-](0[1-9]|1[0-2])[/-](0[1-9]|[12]\d|3[01])(?:/|$)"),
              re.compile(r"/(20\d{2})(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])\d{0,9}(?:[/?.]|$)")]
 
@@ -2286,6 +2289,12 @@ def _written_date(a) -> datetime | None:
         try:
             return datetime.fromisoformat(m.group(1).replace("Z", "+00:00")).replace(tzinfo=None)
         except Exception:
+            pass
+    m = _KO_STAMP.search(a.get("body") or "")
+    if m:
+        try:
+            return datetime(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+        except ValueError:
             pass
     url = a.get("real_url") or a.get("link") or ""
     if "news.google.com" not in url:
