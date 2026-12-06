@@ -214,6 +214,8 @@ NOISE_SOURCES = [
     "benzinga", "seekingalpha", "motleyfool", "investopedia", "indexbox",
     "msn", "msn.com", "aol.com", "simplywall.st", "futunn.com", "judal.co.kr",
     "investingnews.com", "thebull.com.au", "marketsmojo.com",
+    # 2026-12-07: 호주 주식 정보 사이트. 봇·해외 접속 차단(Cloudflare)으로 링크가 열리지 않음
+    "kalkine",
     "switzer.com.au", "nai500.com", "kalkinemedia.com",
     "chartmill", "vozpopuli", "mixvale", "vietnam.vn",
     "ad-hoc-news", "stocktitan",
@@ -2266,7 +2268,11 @@ def _diversify_heads(kept: list) -> list:
 
 STALE_DAYS = 5   # 기사 작성일이 실행 시점보다 이만큼 이전이면 싣지 않는다
 
-_NON_ARTICLE_URL = re.compile(r"image_popup|/photo(view|s)?/|/gallery/|/slideshow/|/video/|/tools/", re.I)
+# 기사가 아닌 사진·영상 페이지. 언론사마다 주소 형태가 달라 넓게 잡는다
+# (전자신문 tools/image_popup, 이투데이 view_photo.php 등 - 2026-12 실제 유입 사례)
+_NON_ARTICLE_URL = re.compile(
+    r"image_?popup|view_?photo|photo_?view|photo_?news|photonews|/photos?/|photo\.(php|html?)|"
+    r"/gallery/|gallery\.(php|html?)|/slideshow/|/video/|/vod/|/tools/", re.I)
 _JINA_PUB = re.compile(r"^Published Time:\s*(\S+)", re.M)
 _URL_DATE = [re.compile(r"/(20\d{2})[/-](0[1-9]|1[0-2])[/-](0[1-9]|[12]\d|3[01])(?:/|$)"),
              re.compile(r"/(20\d{2})(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])\d{0,9}(?:[/?.]|$)")]
@@ -2301,7 +2307,11 @@ def drop_stale(articles: list) -> list:
         if any(k in a["title"].lower() for k in ("성일하이텍", "sungeel")) and not \
            _NON_ARTICLE_URL.search(a.get("real_url") or a.get("link") or ""):
             out.append(a); continue
-        if _NON_ARTICLE_URL.search(a.get("real_url") or a.get("link") or ""):
+        u = a.get("real_url") or a.get("link") or ""
+        m = re.search(r"etoday\.co\.kr/view_photo\.php\?idxno=(\d+)", u)
+        if m:   # 이투데이 사진 페이지는 같은 번호의 기사 주소로 바꿔 살린다
+            a["real_url"] = f"https://www.etoday.co.kr/news/view/{m.group(1)}"
+        elif _NON_ARTICLE_URL.search(u):
             n_page += 1; _audit("stale", "not_article", a); continue
         wd = _written_date(a)
         if wd and wd < lim:
