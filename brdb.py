@@ -530,7 +530,7 @@ def _sig_words(title: str) -> set:
 
 
 LAST_RUN_JSON   = "docs/data/last_run.json"   # 직전 성공 실행 시각 (커밋됨)
-CUTOFF_OVERLAP  = timedelta(hours=2)          # 늦게 색인되는 기사용 겹침
+CUTOFF_OVERLAP    = timedelta(hours=12)   # 2026-12-07: 2h→12h. 구글 뉴스가 주말 기사를 늦게 반영해 06시 피드에 빠진 기사를 다음 날 잡기 위함 (이미 보낸 기사는 발송 기록, 5일 넘은 기사는 작성일 필터로 빠짐)
 CUTOFF_MAX_BACK = timedelta(days=4)           # 오래 쉬었어도 이보다 멀리 가지 않음
 CUTOFF_MIN_WINDOW = timedelta(hours=24)       # 최소 수집 범위
 
