@@ -1673,13 +1673,13 @@ def fetch_body(real_url):
     return ""
 
 
-async def get_real_url(page, cbm_url):
+async def get_real_url(page, cbm_url, wait_ms: int = 10000):
     try:
         await page.goto(cbm_url, wait_until="commit", timeout=15000)
     except Exception:
         pass
     try:
-        await page.wait_for_url(lambda url: "news.google.com" not in url, timeout=10000)
+        await page.wait_for_url(lambda url: "news.google.com" not in url, timeout=wait_ms)
     except Exception:
         pass
     final_url = page.url
@@ -1861,6 +1861,11 @@ async def enrich_articles(articles):
                     continue
 
                 real_url = await get_real_url(page, link)
+                if not real_url:
+                    # 구글 리다이렉트가 늦는 경우가 잦다 (12/7 테스트 24건 중 6건). 한 번 더, 더 길게 기다린다.
+                    real_url = await get_real_url(page, link, wait_ms=20000)
+                    if real_url:
+                        print("  (재시도로 주소 확인)")
                 if real_url:
                     article["real_url"] = real_url
                     body = fetch_body(real_url)
@@ -2272,7 +2277,9 @@ STALE_DAYS = 5   # 기사 작성일이 실행 시점보다 이만큼 이전이�
 # (전자신문 tools/image_popup, 이투데이 view_photo.php 등 - 2026-12 실제 유입 사례)
 _NON_ARTICLE_URL = re.compile(
     r"image_?popup|view_?photo|photo_?view|photo_?news|photonews|/photos?/|photo\.(php|html?)|"
-    r"/gallery/|gallery\.(php|html?)|/slideshow/|/video/|/vod/|/tools/", re.I)
+    r"/gallery/|gallery\.(php|html?)|/slideshow/|/video/|/vod/|/tools/|"
+    # 리다이렉트가 오류 페이지나 엉뚱한 사이트로 끝난 경우 (12/7 netfu.co.kr/error/403.html, imdb.com)
+    r"/error/|/40[34](\.html?)?$|imdb\.com", re.I)
 _JINA_PUB = re.compile(r"^Published Time:\s*(\S+)", re.M)
 # 한국 언론사 본문의 입력·등록일 표기 (예: "입력 2026.11.05 10:21", "기사입력 2026-11-05", "등록 2026년 11월 5일")
 _KO_STAMP = re.compile(r"(?:기사)?(?:입력|등록|승인|작성|게재|발행)(?:일|시간)?\s*[:：]?\s*"
