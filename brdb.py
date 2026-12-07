@@ -1765,23 +1765,57 @@ def _cluster_issues(arts: list, max_per_issue: int = 2) -> list:
     return [a for i, a in enumerate(arts) if i in keep]
 
 
-async def _page_body(page, url: str) -> str:
-    """Playwright로 기사 페이지를 직접 열어 본문을 읽는다 (SMM은 로그인 없이 본문 공개)."""
+_PAGE_JS = r"""() => {
+    // 게시일 후보: 메타 태그 → JSON-LD datePublished → <time datetime> 순
+    const sel = ['meta[property="article:published_time"]','meta[name="article:published_time"]',
+                 'meta[itemprop="datePublished"]','meta[property="og:article:published_time"]',
+                 'meta[name="pubdate"]','meta[name="publishdate"]','meta[name="date"]',
+                 'meta[name="DC.date.issued"]','meta[name="parsely-pub-date"]','meta[name="sailthru.date"]'];
+    let d = '';
+    for (const q of sel) { const m = document.querySelector(q); if (m && m.content) { d = m.content; break; } }
+    if (!d) {
+        for (const s of document.querySelectorAll('script[type="application/ld+json"]')) {
+            const mm = (s.textContent || '').match(/"datePublished"\s*:\s*"([^"]+)"/);
+            if (mm) { d = mm[1]; break; }
+        }
+    }
+    if (!d) { const t = document.querySelector('article time[datetime], time[datetime]'); if (t) d = t.getAttribute('datetime'); }
+    const el = document.querySelector('article') || document.querySelector('main') || document.body;
+    return {date: d || '', text: el.innerText || '', full: (document.body.innerText || '').slice(0, 6000)};
+}"""
+
+
+async def _page_read(page, url: str, goto: bool = True) -> dict:
+    """브라우저로 기사 페이지를 열어 본문과 게시일을 읽는다.
+    2026-12-07: Jina(본문 추출 서비스)가 GitHub 서버 IP를 'IP 평판 불량'으로 익명 차단(401)해
+    본문을 못 읽는 날이 생겼다. 직접 읽기를 기본으로 하고 Jina는 보조로만 쓴다."""
     try:
-        await page.goto(url, wait_until="domcontentloaded", timeout=40000)
-        await page.wait_for_timeout(2500)
-        txt = await page.evaluate("""() => {
-            const el = document.querySelector('article') || document.querySelector('main') || document.body;
-            const m = document.querySelector('meta[property="article:published_time"],meta[name="pubdate"],'
-                    + 'meta[itemprop="datePublished"],meta[name="date"],meta[property="og:published_time"]');
-            const d = m ? (m.getAttribute('content') || '') : '';
-            return (d ? 'Published Time: ' + d + '\\n\\n' : '') + el.innerText;
-        }""")
-        txt = re.split(r"\n(?:Related News|Register to Continue Reading)\n", txt)[0]
-        return txt.strip()[:3000] if len(txt.strip()) > 100 else ""
+        if goto:
+            await page.goto(url, wait_until="domcontentloaded", timeout=40000)
+        else:
+            try:
+                await page.wait_for_load_state("domcontentloaded", timeout=20000)
+            except Exception:
+                pass
+        await page.wait_for_timeout(1500)
+        r = await page.evaluate(_PAGE_JS)
+        txt = re.split(r"\n(?:Related News|Register to Continue Reading)\n", r.get("text") or "")[0].strip()
+        date = (r.get("date") or "").strip()
+        if not date:   # 메타 정보가 없으면 화면 글자에서 "입력 2026.11.05" 같은 표기를 찾는다
+            m = _KO_STAMP.search(r.get("full") or "")
+            if m:
+                date = f"{m.group(1)}-{int(m.group(2)):02d}-{int(m.group(3)):02d}"
+        body = txt[:3000] if len(txt) > 100 else ""
+        if body and date:
+            body = f"Published Time: {date}\n\n" + body
+        return {"body": body, "date": date}
     except Exception as e:
         print(f"  페이지 직접 읽기 실패: {str(e)[:80]}")
-        return ""
+        return {"body": "", "date": ""}
+
+
+async def _page_body(page, url: str) -> str:
+    return (await _page_read(page, url))["body"]
 
 
 MAX_PER_SOURCE = 4
@@ -1855,11 +1889,10 @@ async def enrich_articles(articles):
                 link = article["link"]
 
                 if "news.google.com" not in link:
-                    body = fetch_body(link)
-                    if not body:
-                        body = await _page_body(page, link)   # Jina 실패 시 직접 열기
-                        if body:
-                            print("  (Jina 실패 → 페이지 직접 읽음)")
+                    pr   = await _page_read(page, link)
+                    body = pr["body"] or fetch_body(link)        # 직접 읽기 실패 시 Jina
+                    if pr["date"]:
+                        article["page_date"] = pr["date"]
                     if body:
                         article["body"] = body; ok += 1
                         print(f"  OK ({len(body)}자)")
@@ -1875,11 +1908,13 @@ async def enrich_articles(articles):
                         print("  (재시도로 주소 확인)")
                 if real_url:
                     article["real_url"] = real_url
-                    body = fetch_body(real_url)
-                    if not body:   # Jina 실패(429 등) 시 페이지를 직접 열어 읽는다
-                        body = await _page_body(page, real_url)
-                        if body:
-                            print("  (Jina 실패 → 페이지 직접 읽음)")
+                    # 리다이렉트로 이미 기사 페이지에 와 있으므로 그 자리에서 읽는다
+                    pr   = await _page_read(page, real_url, goto=False)
+                    if not pr["body"]:
+                        pr = await _page_read(page, real_url)
+                    body = pr["body"] or fetch_body(real_url)    # 직접 읽기 실패 시 Jina
+                    if pr["date"]:
+                        article["page_date"] = pr["date"]
                     article["body"] = body
                     if body:
                         ok += 1; print(f"  OK {real_url[:55]}")
@@ -2302,6 +2337,14 @@ _URL_DATE = [re.compile(r"/(20\d{2})[/-](0[1-9]|1[0-2])[/-](0[1-9]|[12]\d|3[01])
 def _written_date(a) -> datetime | None:
     """기사 실제 작성일 추정. 구글 뉴스 날짜는 '구글이 다시 잡은 날'이라 오래된 기사가 새것처럼 들어온다.
     1) 본문 추출(Jina)의 Published Time  2) 기사 주소에 든 날짜. 못 찾으면 None."""
+    pdte = a.get("page_date") or ""
+    if pdte:
+        mm = re.search(r"(20\d{2})[-./](\d{1,2})[-./](\d{1,2})", pdte)
+        if mm:
+            try:
+                return datetime(int(mm.group(1)), int(mm.group(2)), int(mm.group(3)))
+            except ValueError:
+                pass
     m = _JINA_PUB.search(a.get("body") or "")
     if m:
         try:
