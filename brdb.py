@@ -1684,7 +1684,12 @@ async def get_real_url(page, cbm_url, wait_ms: int = 10000):
     except Exception:
         pass
     final_url = page.url
-    return final_url if "news.google.com" not in final_url else None
+    if "news.google.com" in final_url:
+        return None
+    # 기사 대신 언론사 첫 화면으로 끝난 경우(12/7 edaily.co.kr/)는 실패로 본다
+    if re.fullmatch(r"https?://[^/]+/?(index\.\w+)?/?", final_url):
+        return None
+    return final_url
 
 
 TARGET_TOTAL = 100  # 본문 추출·Gemini 판정 상한 (2026-12: 80→100, 판정 단계에서 걸러지므로 넉넉히)
