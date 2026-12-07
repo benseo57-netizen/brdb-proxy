@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light dark"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<title>Battery Recycling Daily Brief — 2026년 12월 08일</title>
+<style>
+  :root{
+    --font:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;
+    --ink:#0e1b2e; --ink-2:#3d4c61; --ink-3:#6b7a8f;
+    --bg:#e9eff6;
+    --glass:rgba(255,255,255,.28); --glass-strong:rgba(255,255,255,.50);
+    --edge:rgba(255,255,255,.85); --line:rgba(15,39,68,.08);
+    --shadow:0 1px 0 rgba(255,255,255,.95) inset,0 -1px 0 rgba(255,255,255,.4) inset,0 0 0 1px rgba(255,255,255,.22) inset,0 0 28px rgba(255,255,255,.28) inset,0 18px 44px -16px rgba(16,42,84,.34);
+    --sheen:rgba(255,255,255,.55);
+    --accent:#1f5fe0; --accent-ink:#fff; --accent-soft:rgba(31,95,224,.11);
+    --up:#cf322a; --up-soft:rgba(207,50,42,.11);
+    --down:#2260d8; --down-soft:rgba(34,96,216,.11);
+    --ok:#0c7a5c; --ok-soft:rgba(12,122,92,.12);
+    --warn:#9a5a00; --warn-soft:rgba(217,150,20,.17);
+    --chip-bg:rgba(110,125,150,.10); --sticky:rgba(255,255,255,.02);
+    --field-a:rgba(40,110,255,.72); --field-b:rgba(30,208,184,.62); --field-c:rgba(255,160,100,.58); --field-d:rgba(120,170,255,.55);
+    --r-lg:22px; --r-md:16px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --ink:#e8eef7; --ink-2:#b4c1d3; --ink-3:#8494a9;
+      --bg:#070d18;
+      --glass:rgba(255,255,255,.08); --glass-strong:rgba(20,30,50,.50);
+      --edge:rgba(255,255,255,.22); --line:rgba(255,255,255,.08);
+      --shadow:0 1px 0 rgba(255,255,255,.22) inset,0 0 0 1px rgba(255,255,255,.05) inset,0 0 28px rgba(255,255,255,.05) inset,0 20px 50px -18px rgba(0,0,0,.75);
+      --sheen:rgba(255,255,255,.14);
+      --accent:#6ea0ff; --accent-ink:#071226; --accent-soft:rgba(110,160,255,.17);
+      --up:#ff8279; --up-soft:rgba(255,130,121,.16);
+      --down:#80b2ff; --down-soft:rgba(128,178,255,.16);
+      --ok:#4fd1a5; --ok-soft:rgba(79,209,165,.15);
+      --warn:#f0b34a; --warn-soft:rgba(240,179,74,.16);
+      --chip-bg:rgba(255,255,255,.06); --sticky:rgba(255,255,255,.02);
+      --field-a:rgba(50,100,255,.62); --field-b:rgba(20,190,170,.46); --field-c:rgba(230,120,70,.36); --field-d:rgba(70,120,255,.40);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);
+       font-family:var(--font);font-size:15px;line-height:1.6;letter-spacing:-.01em;
+       -webkit-font-smoothing:antialiased;overflow-x:hidden;
+       word-break:keep-all;overflow-wrap:break-word;text-wrap:pretty}
+  body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+       background:radial-gradient(30vmax 30vmax at 10% 14%,var(--field-a),transparent 68%),
+                  radial-gradient(28vmax 28vmax at 90% 34%,var(--field-b),transparent 68%),
+                  radial-gradient(30vmax 30vmax at 22% 88%,var(--field-c),transparent 68%),
+                  radial-gradient(24vmax 24vmax at 74% 82%,var(--field-d),transparent 68%)}
+  a{color:inherit;text-decoration:none}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px 72px}
+  .wrap.narrow{max-width:560px}
+
+  /* ---- 유리 표면 ---- */
+  .glass{position:relative;background:var(--glass);
+         -webkit-backdrop-filter:blur(34px) saturate(220%) brightness(1.06);backdrop-filter:blur(34px) saturate(220%) brightness(1.06);
+         border:1px solid var(--edge);box-shadow:var(--shadow)}
+  .glass::before,.panel::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
+         background:linear-gradient(152deg,var(--sheen),transparent 34%,transparent 70%,var(--sheen))}
+  .panel{position:relative;background:var(--glass-strong);
+         -webkit-backdrop-filter:blur(28px) saturate(200%) brightness(1.05);backdrop-filter:blur(28px) saturate(200%) brightness(1.05);
+         border:1px solid var(--edge);box-shadow:var(--shadow);border-radius:var(--r-lg)}
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+    .glass{background:var(--glass-strong)}
+  }
+  @media (prefers-reduced-transparency:reduce){
+    .glass,.panel{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--glass-strong)}
+    .glass::before,.panel::before{display:none}
+  }
+
+  /* ---- 상단 바 ---- */
+  .top{position:sticky;top:12px;z-index:20;max-width:880px;width:calc(100% - 24px);
+       margin:12px auto 0;display:flex;align-items:center;gap:10px;
+       padding:7px 8px 7px 20px;border-radius:999px}
+  .brand{font-weight:800;font-size:15px;letter-spacing:.03em;flex:none}
+  .jump{display:flex;flex:1;min-width:0;justify-content:flex-end;gap:2px;
+        overflow-x:auto;scrollbar-width:none}
+  .jump::-webkit-scrollbar{display:none}
+  .jump a,.arch{padding:8px 14px;border-radius:999px;font-size:13px;font-weight:650;
+        color:var(--ink-2);white-space:nowrap;transition:background .2s,color .2s}
+  .jump a:hover{background:var(--accent-soft);color:var(--accent)}
+  .arch{flex:none;background:var(--accent);color:var(--accent-ink)}
+  .arch:hover{filter:brightness(1.1)}
+
+  /* ---- 머리말 ---- */
+  .hero{max-width:880px;margin:0 auto;padding:52px 20px 4px}
+  .hero h1{margin:0;font-size:clamp(34px,7.4vw,60px);line-height:1.04;
+           font-weight:800;letter-spacing:-.045em}
+  .hero .date{margin:16px 0 0;color:var(--ink-3);font-size:14px;font-weight:500}
+  .wx{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .chip{display:inline-flex;align-items:baseline;gap:8px;padding:8px 15px;
+        border-radius:999px;font-size:13px;color:var(--ink-2)}
+  .chip b{color:var(--ink);font-weight:700}
+  .chip i{font-style:normal;color:var(--ink-3)}
+  .chip .t{font-weight:650;color:var(--ink);font-variant-numeric:tabular-nums}
+
+  /* ---- 섹션 ---- */
+  .sec{margin:60px 0 0;scroll-margin-top:84px}
+  .sec-h{margin:0;font-size:24px;font-weight:750;letter-spacing:-.03em;line-height:1.25}
+  .sec-h.bare{margin-bottom:18px}
+  .sec-s{margin:6px 0 18px;color:var(--ink-3);font-size:13px;line-height:1.55}
+  .sub-h{margin:34px 0 2px;font-size:17px;font-weight:700;letter-spacing:-.02em}
+  .row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;
+       flex-wrap:wrap;margin-bottom:14px}
+  .btn{font:inherit;font-size:13px;font-weight:650;padding:9px 18px;border-radius:999px;
+       color:var(--ink);cursor:pointer;transition:transform .15s,background .2s}
+  .btn:hover{background:var(--glass-strong)}
+  .btn:active{transform:scale(.97)}
+
+  .pill{display:inline-flex;align-items:center;padding:6px 13px;border-radius:999px;
+        font-size:12.5px;font-weight:700;margin:0 6px 6px 0;line-height:1.35}
+  .pill.up{background:var(--up-soft);color:var(--up)}
+  .pill.down{background:var(--down-soft);color:var(--down)}
+  .pill.ok{background:var(--ok-soft);color:var(--ok)}
+  .pill.flat{background:var(--chip-bg);color:var(--ink-2)}
+
+  /* ---- 시세표 ---- */
+  .tbl{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table.px{width:100%;border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums}
+  table.px.wide{min-width:560px}
+  table.px th{padding:13px 18px;font-size:12px;font-weight:650;color:var(--ink-3);
+              text-align:left;white-space:nowrap;vertical-align:bottom}
+  table.px td{padding:14px 18px;border-top:1px solid var(--line);vertical-align:middle}
+  table.px .r{text-align:right}
+  table.px th.r{text-align:right}
+  table.px tr.grp td{background:var(--chip-bg);color:var(--ink-3);font-size:12px;
+                     font-weight:700;padding:9px 18px}
+  .nm{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-weight:650;font-size:14px}
+  .sub{margin-top:2px;font-size:12px;color:var(--ink-3);font-weight:400}
+  .num{font-size:15px;font-weight:700}
+  .tag{font-size:10.5px;font-weight:650;padding:2px 8px;border-radius:999px;
+       background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+  .tag.stale{background:var(--warn-soft);color:var(--warn)}
+  .tag.fail{background:var(--up-soft);color:var(--up)}
+  .chg{font-size:13.5px;font-weight:700;white-space:nowrap}
+  .chg.up{color:var(--up)} .chg.down{color:var(--down)} .chg.flat{color:var(--ink-3)}
+  .good{color:var(--ok)} .bad{color:var(--up)}
+  .note{margin:10px 4px 0;font-size:11.5px;color:var(--ink-3);line-height:1.7;max-width:78ch}
+  .note b{color:var(--ink-2)}
+  .stack{margin-top:16px}
+  .mx-title{padding:14px 18px 4px;font-size:14px;font-weight:700}
+  .mx-title span{display:block;margin-top:2px;font-size:12px;color:var(--ink-3);font-weight:400}
+  .kv td{padding:15px 18px}
+  .kv .big{font-size:22px;font-weight:750;letter-spacing:-.03em;text-align:right;white-space:nowrap}
+
+  /* ---- 접기 ---- */
+  details summary{list-style:none;cursor:pointer}
+  details summary::-webkit-details-marker{display:none}
+  .more{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;margin-top:2px;
+        border-radius:999px;font-size:13px;font-weight:650;color:var(--accent);
+        transition:background .2s}
+  .more:hover{background:var(--accent-soft)}
+  .more::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;
+        border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);
+        transition:transform .25s}
+  details[open]>.more::after{transform:rotate(-135deg) translate(-2px,0)}
+  details[open]>.more{color:var(--ink-3)}
+  .fold{margin-top:12px}
+
+  /* ---- 차트 ---- */
+  .chart{padding:20px 22px 14px;margin-bottom:14px}
+  .chart h3{margin:0;font-size:15px;font-weight:700;letter-spacing:-.02em}
+  .chart .sec-s{margin:3px 0 12px;font-size:12px}
+  .cv{position:relative;height:240px}
+
+
+  /* ---- 그래프 가로 배치: 넓은 화면은 3열(본문보다 넓게), 좁은 화면은 1열 ---- */
+  .charts{display:grid;grid-template-columns:1fr;gap:14px}
+  .charts>*{min-width:0}
+  .charts .chart{margin-bottom:0}
+  @media (min-width:900px){
+    .charts{grid-template-columns:repeat(3,minmax(0,1fr));
+            width:min(1240px,calc(100vw - 48px));
+            margin-left:calc(50% - min(620px,50vw - 24px))}
+    .charts .chart{padding:18px 18px 12px}
+    .charts .cv{height:260px}
+  }
+
+  /* ---- 기사 ---- */
+  .grp-h{display:flex;align-items:center;gap:10px;margin:36px 0 14px;
+         font-size:17px;font-weight:700;letter-spacing:-.02em}
+  .grp-h:first-of-type{margin-top:4px}
+  .grp-h em{font-style:normal;font-size:12px;font-weight:650;color:var(--ink-3);
+            background:var(--chip-bg);padding:2px 10px;border-radius:999px}
+  .card{display:block;padding:20px 22px;margin-bottom:12px;border-radius:var(--r-lg);
+        transition:transform .2s,background .2s}
+  .card:hover{transform:translateY(-2px);background:var(--glass-strong)}
+  .card.compact{padding:17px 20px}
+  .meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:9px;
+        font-size:12px;color:var(--ink-3)}
+  .region{padding:2px 10px;border-radius:999px;background:var(--accent-soft);
+          color:var(--accent);font-weight:700}
+  .ttl{font-size:16.5px;font-weight:700;line-height:1.45;letter-spacing:-.02em;color:var(--ink)}
+  .card.compact .ttl{font-size:15.5px}
+  .ttl:hover{color:var(--accent)}
+  .sum{margin:9px 0 0;font-size:14.5px;line-height:1.72;color:var(--ink-2)}
+  .also{margin:6px 0 0;font-size:12.5px;color:var(--ink-3)}
+  .also a{color:var(--ink-3);text-decoration:underline}
+  .region.rep{background:rgba(15,39,68,.06);color:var(--ink-3);margin-right:6px}
+  .empty{color:var(--ink-3);font-size:14px}
+
+  /* ---- 흐름 · 시사점 ---- */
+  .trend{padding:22px 24px;margin-bottom:12px}
+  .trend h3{margin:0 0 8px;font-size:16.5px;font-weight:700;line-height:1.45;letter-spacing:-.02em}
+  .trend p{margin:0;font-size:14.5px;line-height:1.75;color:var(--ink-2)}
+  .insights{padding:10px 26px;background:linear-gradient(180deg,var(--accent-soft),transparent 140%),var(--glass-strong)}
+  .insights ul{margin:0;padding:0;list-style:none}
+  .insights li{position:relative;padding:16px 0 16px 22px;font-size:15px;line-height:1.75;
+               color:var(--ink)}
+  .insights li+li{border-top:1px solid var(--line)}
+  .insights li::before{content:"";position:absolute;left:2px;top:27px;width:7px;height:7px;
+               border-radius:50%;background:var(--accent)}
+  .foot{margin-top:64px;font-size:12px;color:var(--ink-3);line-height:1.75}
+
+  @media (max-width:600px){
+    .wrap{padding:0 16px 56px}
+    .hero{padding:38px 16px 0}
+    .top{padding-left:16px}
+    .jump a{padding:8px 10px}
+    .chip{padding:7px 12px;font-size:12.5px}
+    .sec{margin-top:48px}
+    .sec-h{font-size:21px}
+    .card,.trend{padding:17px 18px}
+    .chart{padding:16px 16px 10px}
+    .cv{height:210px}
+    table.px th,table.px td{padding-left:14px;padding-right:14px}
+    .insights{padding:6px 18px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none !important}
+  }
+</style></head><body>
+
+<header class="top glass">
+  <a class="brand" href="#top">BRDB</a>
+  <nav class="jump" aria-label="섹션 이동"><a href="#price">시세</a><a href="#news">기사</a><a href="#trends">흐름</a><a href="#insights">시사점</a></nav>
+  <a class="arch" href="index.html">아카이브</a>
+</header>
+
+<div class="hero" id="top">
+  <h1>Battery Recycling<br>Daily Brief</h1>
+  <p class="date">2026년 12월 08일</p>
+  <div id="wx" class="wx"><span class="chip glass">날씨 불러오는 중…</span></div>
+</div>
+
+<main class="wrap">
+  
+  <section class="sec" id="price">
+    <h2 class="sec-h">SMM · LME 배터리 소재 시세</h2>
+    <p class="sec-s">2026.12.08 · SMM 증치세 제외 · 품목 옆 태그가 시세 기준 시점</p>
+    <div class="row">
+      <div><span class="pill down">LC 콘탱고 -1.7%</span><span class="pill down">Ni 콘탱고 -1.2%</span></div>
+      <button class="btn glass" onclick="dlCsv()">CSV 받기</button>
+    </div>
+    <div class="tbl panel">
+      <table class="px">
+        <thead><tr>
+          <th>품목</th><th class="r">USD/t · CNY/t</th><th class="r">등락</th>
+        </tr></thead>
+        <tbody>
+        <tr>
+          <td><div class="nm">황산코발트<span class="tag">12.07 고시</span></div>
+              <div class="sub">Cobalt Sulphate · Co 환산 $50,280</div></td>
+          <td class="r"><div class="num">$10,308</div>
+              <div class="sub">CNY 68,584</div></td>
+          <td class="r"><span class="chg flat">—</span></td>
+        </tr>
+        <tr>
+          <td><div class="nm">니켈<span class="tag stale">12.04 종가</span></div>
+              <div class="sub">LME Nickel</div></td>
+          <td class="r"><div class="num">$15,430</div>
+              <div class="sub">CNY 102,852</div></td>
+          <td class="r"><span class="chg down">▼ 1.25%</span></td>
+        </tr>
+        <tr>
+          <td><div class="nm">TG 탄산리튬<span class="tag">12.07 고시</span></div>
+              <div class="sub">Industrial Li2CO3</div></td>
+          <td class="r"><div class="num">$11,106</div>
+              <div class="sub">CNY 73,894</div></td>
+          <td class="r"><span class="chg down">▼ 0.83%</span></td>
+        </tr>
+        <tr>
+          <td><div class="nm">BG 탄산리튬<span class="tag">12.07 고시</span></div>
+              <div class="sub">Battery Li2CO3</div></td>
+          <td class="r"><div class="num">$11,504</div>
+              <div class="sub">CNY 76,549</div></td>
+          <td class="r"><span class="chg down">▼ 0.80%</span></td>
+        </tr><tr class="grp"><td colspan="3">선물 · USD/CNY 6.67</td></tr>
+        <tr>
+          <td><div class="nm">탄산리튬<span class="tag stale">12.07 08:34 KST 전일</span></div>
+              <div class="sub">LC 주력연속</div></td>
+          <td class="r"><div class="num">$11,282</div>
+              <div class="sub">CNY 75,204</div></td>
+          <td class="r"><span class="chg down">▼ 1.42%</span></td>
+        </tr>
+        <tr>
+          <td><div class="nm">니켈<span class="tag stale">12.04 종가</span></div>
+              <div class="sub">LME·3M</div></td>
+          <td class="r"><div class="num">$15,620</div>
+              <div class="sub">CNY 104,118</div></td>
+          <td class="r"><span class="chg down">▼ 1.45%</span></td>
+        </tr></tbody>
+      </table>
+    </div>
+    
+      <h3 class="sub-h">시세 추이</h3>
+      <p class="sec-s">최근 30일 · 현물 기준 (니켈만 3M 선물 병기)</p>
+      <div class="charts">
+      
+      <div class="chart panel">
+        <h3>니켈</h3>
+        <p class="sec-s">LME Cash · 3M 선물</p>
+        <div class="cv"><canvas id="ch_ni"></canvas></div>
+      </div>
+      
+      <div class="chart panel">
+        <h3>코발트</h3>
+        <p class="sec-s">SMM 황산코발트 · Co 금속환산</p>
+        <div class="cv"><canvas id="ch_co"></canvas></div>
+      </div>
+      
+      <div class="chart panel">
+        <h3>리튬</h3>
+        <p class="sec-s">SMM 공업용(TG) · 배터리용(BG) 현물</p>
+        <div class="cv"><canvas id="ch_li"></canvas></div>
+      </div>
+      </div>
+      <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+      <script>
+(function() {
+  const D = {"labels": ["11-08", "11-09", "11-10", "11-11", "11-12", "11-13", "11-14", "11-15", "11-16", "11-17", "11-18", "11-19", "11-20", "11-21", "11-22", "11-23", "11-24", "11-25", "11-26", "11-27", "11-28", "11-29", "11-30", "12-02", "12-03", "12-04", "12-05", "12-06", "12-07", "12-08"], "ni": [16095.0, 16095.0, 16190.0, 15875.0, 15930.0, 16010.0, 16025.0, 16025.0, 16025.0, 15805.0, 15790.0, 15800.0, 15800.0, 15310.0, 15310.0, 15310.0, 15215.0, 15060.0, 15035.0, 15665.0, 15745.0, 15745.0, 15745.0, 15720.0, 16030.0, 15650.0, 15625.0, 15430.0, 15430.0, 15430.0], "ni_3m": [16280, 16280, 16400, 16075, 16140, 16215, 16230, 16230, 16230, 16000, 15990, 15985, 15985, 15490, 15490, 15490, 15380, 15295, 15210, 15770, 15845, 15845, 15845, 15850, 16185, 15850, 15850, 15620, 15620, 15620], "co": [5837.58, 6016.42, 6350.31, 6542.21, 6547.78, 6841.48, 6841.48, 6841.48, 6842.0, 6983.45, 6981.77, 6980.09, 6955.33, 6955.33, 6955.33, 6974.85, 7780.39, 8180.24, 8968.47, 9382.14, 9382.14, 9382.14, 9856.37, 9861.12, 10143.54, 10314.17, 10312.77, 10312.77, 10312.77, 10307.5], "co_metal": [28476, 29348, 30977, 31913, 31940, 33373, 33373, 33373, 33376, 34066, 34057, 34049, 33928, 33928, 33928, 34024, 37953, 39904, 43749, 45767, 45767, 45767, 48080, 48103, 49481, 50313, 50306, 50306, 50306, 50280], "li_ind": [11953.14, 11794.83, 11635.63, 11518.25, 11554.52, 11843.07, 11843.07, 11843.07, 11471.97, 11432.9, 11809.16, 11739.85, 11718.07, 11718.07, 11718.07, 11624.75, 11610.73, 11026.7, 11041.19, 10826.06, 10826.06, 10826.06, 10955.22, 10967.17, 11147.92, 11358.89, 11204.33, 11204.33, 11204.33, 11105.51], "li_bat": [12389.96, 12231.18, 12072.21, 11954.4, 11991.04, 12268.17, 12268.17, 12268.17, 11897.1, 11845.26, 12208.12, 12138.71, 12115.51, 12115.51, 12115.51, 12023.31, 12009.72, 11425.73, 11439.79, 11225.3, 11225.3, 11225.3, 11354.81, 11366.94, 11547.01, 11758.15, 11603.53, 11603.53, 11603.53, 11504.5]};
+  const css = getComputedStyle(document.documentElement);
+  Chart.defaults.font.family = css.getPropertyValue('--font').trim();
+  Chart.defaults.color = css.getPropertyValue('--ink-3').trim();
+  const solid = D.labels.length > 20 ? 0 : 3;
+
+  const ds = (label, data, color, dash) => ({
+    label, data, borderColor: color, backgroundColor: color,
+    borderDash: dash ? [5, 4] : [],
+    tension: .3, borderWidth: 2.25, pointRadius: solid,
+    pointHoverRadius: 5, spanGaps: false
+  });
+
+  const opts = () => ({
+    responsive: true, maintainAspectRatio: false,
+    interaction: { mode: 'index', intersect: false },
+    plugins: {
+      legend: { labels: { usePointStyle: true, boxWidth: 8, boxHeight: 8,
+                          font: { size: 12 } } },
+      tooltip: { padding: 10, cornerRadius: 10,
+        callbacks: { label: c => c.dataset.label + ': '
+        + (c.parsed.y == null ? '—' : '$' + c.parsed.y.toLocaleString()) } }
+    },
+    scales: {
+      y: { position: 'right', grid: { color: 'rgba(128,140,160,.16)' }, border: { display: false },
+           ticks: { font: { size: 11 },
+           callback: v => '$' + (v/1000).toFixed(1).replace(/\.0$/, '') + 'k' } },
+      x: { grid: { display: false },
+           ticks: { maxRotation: 0, autoSkipPadding: 20, font: { size: 11 } } }
+    }
+  });
+
+  const draw = (id, sets) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    new Chart(el, { type:'line', data:{ labels: D.labels, datasets: sets }, options: opts() });
+  };
+
+  draw('ch_ni', [
+    ds('현물 (Cash)', D.ni,    '#2f6bff', false),
+    ds('선물 (3M)',   D.ni_3m, '#9dbcff', true)
+  ]);
+  draw('ch_co', [
+    ds('황산코발트',  D.co,       '#c2610c', false),
+    ds('Co 금속환산', D.co_metal, '#f2b45b', true)
+  ]);
+  draw('ch_li', [
+    ds('현물 BG', D.li_bat, '#0f9d76', false),
+    ds('현물 TG', D.li_ind, '#7fdcc0', false)
+  ]);
+})();
+</script>
+  </section>
+  <script>
+function dlCsv() {
+  const H = ['날짜','LME니켈현물','LME니켈3M','황산코발트','Co금속환산',
+             'TG탄산리튬','BG탄산리튬','GFEX선물','USD/CNY'];
+  const K = ['date','ni','ni_3m','co','co_metal','li_ind','li_bat','lc_fut','usd_cny'];
+  fetch('../data/prices.json').then(r => r.json()).then(rows => {
+    const csv = '\uFEFF' + [H.join(',')]
+      .concat(rows.map(r => K.map(k => (r[k] == null ? '' : r[k])).join(','))).join('\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8'}));
+    a.download = 'brdb_prices.csv';
+    a.click();
+  }).catch(() => alert('시세 데이터를 불러오지 못했습니다.'));
+}
+</script>
+
+  <section class="sec" id="news">
+    <h2 class="sec-h">분야별 기사</h2>
+    <p class="sec-s">분야별 상위 3건 표시 · 4번째부터는 펼쳐서 확인</p>
+    
+        <h3 class="grp-h">원재료 및 시황<em>6</em></h3>
+        
+        <article class="card glass">
+          <div class="meta"><span class="region">남미</span><span>SMM Metal · 2026-12-07</span></div>
+          <a class="ttl" href="https://news.metal.com/en/newscontent/36QAUY2LAPXEF7TE5KFBY6WPDUPRMPFQVXMVV2Q-chiles-lithium-carbonate-exports-in-november-2026-29800-mt-lithium-sulfate-exports-14700-mt" target="_blank" rel="noopener">칠레, 2026년 11월 리튬 탄산염 2만9800톤 및 황산리튬 1만4700톤 수출</a>
+          <p class="sum">칠레 세관 데이터에 따르면 2026년 11월 탄산리튬 수출량은 2만9779톤으로 전월 대비 33.64% 증가했으며, 황산리튬 수출량은 1만4657톤으로 35.17% 늘었다. 한국으로의 탄산리튬 수출은 1만187톤으로 전월 대비 89.12% 급증했다. 주요 리튬 원산지의 수출 물량 증가로 글로벌 리튬 공급 흐름을 보여준다.</p>
+        </article>
+        <article class="card glass">
+          <div class="meta"><span class="region">글로벌</span><span>뉴스토마토 · 2026-12-07</span></div>
+          <a class="ttl" href="https://www.newstomato.com/ReadNews.aspx?no=1323225" target="_blank" rel="noopener">2030년 글로벌 폐배터리 2200만톤 전망 속 재활용업계 '원료난' 직면</a>
+          <p class="sum">UN 기구 보고서에 따르면 2030년 전 세계 폐배터리 발생량이 연간 2200만톤을 넘어설 것으로 예상되나, 현재 재활용 설비 처리 능력이 가용 원료 물량을 크게 웃돌아 업계가 원료난을 겪고 있다. 또한 LFP 배터리 확산에 따라 기존 3원계 중심의 재활용 경제성 모델에 변화가 요구되고 있다. 대규모 설비 투자 대비 원료 수급 불균형이 주요 리스크로 지적된다.</p>
+        </article>
+        <article class="card glass">
+          <div class="meta"><span class="region">글로벌</span><span>Benchmark Source · 2026-12-07</span></div>
+          <a class="ttl" href="https://source.benchmarkminerals.com/article/lme-nickel-warrant-cancellations-indicate-metal-drawdown-as-indonesian-quotas-tighten-market-balance" target="_blank" rel="noopener">인도네시아 광석 공급 긴등으로 LME 니켈 재고의 4분의 1 출고 예약</a>
+          <p class="sum">런던금속거래소(LME) 창고의 니켈 워런트 취소(출고 예정 등록) 비율이 11월 마지막 주에 24%에 도달했다. 이는 2027년 예상되는 인도네시아의 광석 생산 쿼터 감축에 대비해 시장 수급이 선제적으로 타이트해지고 있음을 보여준다.</p>
+        </article>
+            <details>
+              <summary class="more">나머지 3건 보기</summary>
+              <div class="fold">
+        <article class="card glass compact">
+          <div class="meta"><span class="region">중국</span><span>SMM Metal · 2026-12-07</span></div>
+          <a class="ttl" href="https://news.metal.com/newscontent/JLUKARXPHFWT44DAYYGHNCESRHGPVVIOQITKRHI-december-7-scrap-battery-market-transaction-summary-smm-daily-review" target="_blank" rel="noopener">폐배터리 시장 거래 동향: 스크랩 가격 횡보 및 제련소 가격 보증 도입</a>
+          <p class="sum">국내(중국) 스크랩 배터리 주류 호가가 대체로 안정세를 보인 가운데 일부 제련소는 가격 하락에 대비해 가격 보증 기간을 도입했다. 공급사들의 출하 회피와 제련소의 재고 조정으로 거래는 부진한 양상을 보이고 있다. 단기적으로 스크랩 원료 가격은 약세가 지속될 전망이다.</p>
+        </article>
+        <article class="card glass compact">
+          <div class="meta"><span class="region">중국</span><span>SMM Metal · 2026-12-07</span></div>
+          <a class="ttl" href="https://news.metal.com/newscontent/JODOMGONK6UHPKPBVL5CV6MFGQC4F6MLV7D6HAA-smm-nickel-sulphate-daily-review-on-december-7-downstream-price-acceptance-remained-low-and-nickel-sulphate-prices-edged-down" target="_blank" rel="noopener">SMM 황산니켈 일일 시황: 수요처 가격 수용도 저조로 소폭 하락</a>
+          <p class="sum">12월 7일 SMM 기준 배터리용 황산니켈 평균 가격이 하락세를 보였다. 전방 수요 회복 지연으로 다운스트림 기업들의 니켈염 가격 수용도가 낮고 구매 심리가 위축된 상태다. 단기적으로 원료 공급 압박은 완화되었으나 가격은 약보합세를 나타내고 있다.</p>
+        </article>
+        <article class="card glass compact">
+          <div class="meta"><span class="region">한국</span><span>더구루 · 2026-12-07</span></div>
+          <a class="ttl" href="https://www.theguru.co.kr/news/article.html?no=110694" target="_blank" rel="noopener">한국 배터리 3사, 1~10월 비중국 글로벌 시장 점유율 25.5%로 하락</a>
+          <p class="sum">SNE리서치에 따르면 올 1~10월 중국을 제외한 글로벌 시장에서 LG에너지솔루션·SK온·삼성SDI 등 한국 배터리 3사의 합산 점유율이 25.5%로 전년 동기 대비 11.8%포인트 하락했다. 북미 수요 위축과 저가 LFP 배터리 확산이 주요 원인으로 꼽힌다. 국내 셀 업체의 가동률 및 생산 전략 변화는 향후 공정 스크랩 발생량에 직접적인 영향을 미친다.</p>
+        </article></div>
+            </details>
+        <h3 class="grp-h">공급망 및 파트너십<em>3</em></h3>
+        
+        <article class="card glass">
+          <div class="meta"><span class="region">글로벌</span><span>한겨레 · 2026-12-07</span></div>
+          <a class="ttl" href="https://www.hani.co.kr/arti/economy/marketing/1290867.html" target="_blank" rel="noopener">배터리 세계 3위 LG엔솔, 사이버 공격으로 전 세계 15개 생산라인 초유의 셧다운</a>
+          <p class="sum">국가핵심기술을 보유한 LG에너지솔루션이 외부 사이버 공격(랜섬웨어 추정)을 받아 추가 피해 확산을 막기 위해 한국, 미국, 중국, 유럽 등 전 세계 15개 생산시설 가동을 선제적으로 중단했다. 회사는 안전성 점검을 거쳐 순차적으로 생산을 재개할 예정이며, 이는 글로벌 셀 생산 및 공정 스크랩 발생량에 단기적인 차질을 초래한다.</p><p class="also">같은 소식: <a href="https://www.dailycar.co.kr/content/news.html?type=view&amp;autoId=63384" target="_blank" rel="noopener">데일리카</a>, <a href="https://www.wolyo.co.kr/news/articleView.html?idxno=321681" target="_blank" rel="noopener">월요신문</a>, <a href="https://www.electrive.net/2026/12/07/cyberangriff-auf-lg-energy-solution-batterieproduktion-steht-still/" target="_blank" rel="noopener">electrive</a></p>
+        </article>
+        <article class="card glass">
+          <div class="meta"><span class="region">한국</span><span>디일렉 · 2026-12-08</span></div>
+          <a class="ttl" href="https://www.thelec.kr/news/articleView.html?idxno=66460" target="_blank" rel="noopener">디알티, 폐배터리 블랙매스 첫 양산 출하</a>
+          <p class="sum">디알티가 폐배터리 재활용을 통해 생산한 블랙매스를 처음으로 양산 출하하며 소재 사업을 본격 확대한다. 이번 출하는 국내 재활용 업체의 상업 생산 능력을 입증하는 사례다. 향후 이차전지 재활용 원료 공급망의 실질적 물량 증가로 이어질 전망이다.</p>
+        </article>
+        <article class="card glass">
+          <div class="meta"><span class="region">한국</span><span>https://www.2news.co.kr/ · 2026-12-07</span></div>
+          <a class="ttl" href="https://www.2news.co.kr/news/articleView.html?idxno=34928" target="_blank" rel="noopener">LG에너지솔루션·SK온, 2027년 국산 LFP 배터리 양산…국내 ESS 시장 판도 변화</a>
+          <p class="sum">LG에너지솔루션과 SK온이 2027년 국내에서 LFP 배터리 양산을 본격화할 예정이다. 이는 국내 에너지저장장치(ESS) 시장의 판도를 바꾸고 향후 관련 배터리 스크랩 및 폐배터리 공급 구조에도 변화를 줄 것으로 보인다.</p>
+        </article>
+        <h3 class="grp-h">투자 및 M&amp;A<em>5</em></h3>
+        
+        <article class="card glass">
+          <div class="meta"><span class="region">중국</span><span>더구루 · 2026-12-07</span></div>
+          <a class="ttl" href="https://www.theguru.co.kr/news/article.html?no=110668" target="_blank" rel="noopener">SK온, 중국 배터리팩 합작사 베이징BESK 지분 매각…옌청 단독 거점으로 효율성 제고</a>
+          <p class="sum">SK온이 중국 베이징자동차그룹 등과 맺은 배터리팩 합작법인 베이징BESK의 지분 49% 전량을 약 690억 원에 매각하는 계약을 체결했다. 현지 경쟁 격화에 따라 합작 관계를 정리하고 옌청 공장을 중심으로 독자 경영 체제를 구축해 중국 내 생산 운영 효율성을 높일 계획이다.</p>
+        </article>
+        <article class="card glass">
+          <div class="meta"><span class="region">EU</span><span>Dealroom · 2026-12-07</span></div>
+          <a class="ttl" href="https://app.dealroom.co/news/note/recyclus-wins-1-48m-grant-for-uk-first-lithium-metal-battery-recycling" target="_blank" rel="noopener">영국 레시클루스, 영국 최초 리튬금속 배터리 재활용 위해 148만 파운드 지원금 수주</a>
+          <p class="sum">영국 레시클루스가 영국 내 최초 리튬금속 배터리 재활용 기술 개발 및 상용화를 위해 148만 파운드의 정부 지원금을 획득했다. 이번 자금 확보로 차세대 배터리 재활용 공정 기술 선점에 속도를 낼 전망이다. 이는 신기술 도입을 통한 재활용 업계의 경쟁력 강화를 보여준다.</p>
+        </article>
+        <article class="card glass">
+          <div class="meta"><span class="region">한국</span><span>글로벌이코노믹 · 2026-12-07</span></div>
+          <a class="ttl" href="https://www.g-enews.com/article/Economy/2026/12/20261207084417364444093b5d4e_1" target="_blank" rel="noopener">NH투자증권 &quot;에코프로비엠, 니켈 제련이 새 성장동력&quot;</a>
+          <p class="sum">NH투자증권은 에코프로비엠의 목표주가를 하향 조정하면서도 인도네시아 니켈 제련소 BNSI가 내년 3월 가동에 들어가며 2028년 전체 이익의 절반 이상을 견인할 것으로 전망했다. 저렴한 니켈 조달을 통한 원가 경쟁력 확보가 기대된다.</p>
+        </article>
+            <details>
+              <summary class="more">나머지 2건 보기</summary>
+              <div class="fold">
+        <article class="card glass compact">
+          <div class="meta"><span class="region">한국</span><span>CNews · 2026-12-07</span></div>
+          <a class="ttl" href="https://www.thecommoditiesnews.com/news/articleView.html?idxno=12283" target="_blank" rel="noopener">에코프로비엠, 인도네시아 니켈 제련 사업 본격화…2028년 이익 비중 절반 전망</a>
+          <p class="sum">에코프로비엠은 인도네시아 니켈 제련소 BNSI 프로젝트에 대주주로 참여해 2027년 3월 가동을 앞두고 있으며 총 2조 3000억 원을 투입해 연간 6만 5000t의 니켈 수급권을 확보할 계획이다. 증권가는 니켈 제련 사업이 본격화되는 2028년 전체 영업이익의 50% 이상을 차지하며 펀더멘털을 변화시킬 것으로 분석했다. 이는 삼원계 양극재 핵심 원료인 니켈의 원가 경쟁력과 자체 공급망 안정성에 직접적인 영향을 준다.</p>
+        </article>
+        <article class="card glass compact">
+          <div class="meta"><span class="region">EU</span><span>한국신용신문 · 2026-12-08</span></div>
+          <a class="ttl" href="https://www.creditnews.kr/news/articleView.html?idxno=33441" target="_blank" rel="noopener">에코프로비엠, 헝가리 '4만톤 NCM' 환경허가 승인…유럽 정조준</a>
+          <p class="sum">에코프로비엠이 헝가리 공장에서 연간 4만 톤 규모의 NCM 양극재 생산을 위한 환경허가를 승인받았다. 유럽 지역의 배터리 소재 공급망 구축을 본격화하면서 향후 공정 스크랩 발생 등 유럽 내 밸류체인에 영향을 줄 전망이다.</p>
+        </article></div>
+            </details>
+        <h3 class="grp-h">정책 및 규제<em>8</em></h3>
+        
+        <article class="card glass">
+          <div class="meta"><span class="region">한국</span><span>이데일리 · 2026-12-07</span></div>
+          <a class="ttl" href="https://www.edaily.co.kr/News/Read?newsId=02610886645676224&amp;mediaCodeNo=257" target="_blank" rel="noopener">폐배터리 산단 입주 길 열렸다…경북, 950억원 투자수요 후속 지원</a>
+          <p class="sum">경상북도가 현장 애로 규제를 개선하여 구미와 포항 국가산단 내 폐배터리 재자원화 업체의 입주를 허용했다. 이를 통해 950억 원 상당의 후속 투자 수요가 실현될 수 있는 제도적 발판이 마련됐다.</p><p class="also">같은 소식: <a href="https://www.hidomin.com/news/articleView.html?idxno=732709" target="_blank" rel="noopener">경북도민일보</a></p>
+        </article>
+        <article class="card glass">
+          <div class="meta"><span class="region">인도</span><span>Urban Acres · 2026-12-07</span></div>
+          <a class="ttl" href="https://urbanacres.in/indias-black-mass-export-cur-uad0f0c061517f0bcd/" target="_blank" rel="noopener">인도 블랙매스 수출 규제에 따른 투명한 가격 산정 메커니즘 필요성 대두</a>
+          <p class="sum">인도가 2026년 11월 10일 자로 배터리 블랙매스 수출을 제한한 가운데, 나모 이웨이스트 매니지먼트의 비나이 K 샤마 부사장은 재활용 업계 보호를 위해 화학물질 가치 기반의 투명한 가격 산정 체계가 필요하다고 주장했다. 이번 수출 규제로 인해 인도 내 제련의 중요성이 커지면서 가치 배분을 둘러싼 논의가 가속화되고 있다.</p>
+        </article>
+        <article class="card glass">
+          <div class="meta"><span class="region">아프리카</span><span>SMM Metal · 2026-12-07</span></div>
+          <a class="ttl" href="https://news.metal.com/en/newscontent/AIHHVRUZJFOQB3MHTPJJ5CUT5XA37H24KAVVOMQ-glencore-expects-congo-cobalt-quota-system-will-be-restored-early-in-2027" target="_blank" rel="noopener">글렌코어, 2027년 초 콩고민주공화국 코발트 쿼터제 부활 전망</a>
+          <p class="sum">글렌코어는 콩고민주공화국(DRC)의 코발트 쿼터 시스템이 2027년 초에 복원될 것으로 예상했다. 이는 세계 최대 코발트 산원인 DRC의 공급 통제 체제 재개 가능성을 시사한다. 코발트 원료 수급과 가격 변동에 잠재적 영향을 미칠 수 있다.</p>
+        </article>
+            <details>
+              <summary class="more">나머지 5건 보기</summary>
+              <div class="fold">
+        <article class="card glass compact">
+          <div class="meta"><span class="region">중국</span><span>网通社 · 2026-12-07</span></div>
+          <a class="ttl" href="http://auto.news18a.com/news/storys_321850.html" target="_blank" rel="noopener">중국 언론 조사: 퇴역 동력배터리 불법 해체 및 리퍼브 제품의 수리 시장 유입 적발</a>
+          <p class="sum">중국 현지 매체 조사에 따르면, 은퇴한 동력 배터리가 규정을 위반하여 불법적으로 해체 및 리퍼브(재가공)된 후 차량 수리 시장으로 유입되는 실태가 적발됐다. 이는 폐배터리 유통 및 관리 규제 강화의 필요성을 시사한다.</p>
+        </article>
+        <article class="card glass compact">
+          <div class="meta"><span class="region">중국</span><span>时代财经 · 2026-12-07</span></div>
+          <a class="ttl" href="https://www.tfcaijing.com/article/page/3835462b7179644b6e54586d683136725961424433513d3d" target="_blank" rel="noopener">중국 배터리 회수 시장 심층 조사: 무허가 차체 분리 및 차·전기 분리 만연</a>
+          <p class="sum">상하이와 화이안 등지에서 무허가 업체들이 보조금 및 마진 확보를 위해 정식 절차를 우회하여 전기차에서 배터리팩만 선별 탈거하는 '차전 분리' 관행이 만연한 것으로 드러났다. 배터리가 빠진 빈 차체는 원거리 정식 해체장으로 보내져 말소 등록된다. 이는 정부의 배터리 이력 추적 및 통합 관리 제도의 실효성에 도전을 제기한다.</p>
+        </article>
+        <article class="card glass compact">
+          <div class="meta"><span class="region">글로벌</span><span>한국경제 · 2026-12-07</span></div>
+          <a class="ttl" href="https://www.hankyung.com/article/2026120749331" target="_blank" rel="noopener">전기차 폐배터리 급증 대비…미·중 대형 기업 중심으로 회수망 구축 사활</a>
+          <p class="sum">2020년 전후 판매된 전기차의 교체 주기가 도래함에 따라 미국과 중국에서 폐배터리 회수망 구축 경쟁이 치열해지고 있다. CATL 등 대형 기업은 글로벌 거점을 확대하고 있으며, 시장은 안정적 회수망과 기술력을 갖춘 중심으로 재편될 전망이다.</p>
+        </article>
+        <article class="card glass compact">
+          <div class="meta"><span class="region">한국</span><span>남도일보 · 2026-12-07</span></div>
+          <a class="ttl" href="https://www.namdonews.com/news/articleViewAmp.html?idxno=931522" target="_blank" rel="noopener">광주기후에너지진흥원, 전남광주 지역 맞춤형 폐배터리 순환이용 체계 구축 제언</a>
+          <p class="sum">광주기후에너지진흥원이 전남광주 지역의 급증하는 전기차 사용후 배터리 관리를 위해 5대 정책 과제를 제시했다. 2035년 연간 배터리 발생량이 최대 2만대분에 이를 것으로 전망됨에 따라, 광주의 미래차, 나주의 에너지, 광양의 소재산업을 연계한 순환이용 체계 구축이 강조되었다. 지역 단위의 폐배터리 인프라 정비 필요성을 시사한다.</p>
+        </article>
+        <article class="card glass compact">
+          <div class="meta"><span class="region">미국</span><span>더구루 · 2026-12-07</span></div>
+          <a class="ttl" href="https://www.theguru.co.kr/news/article.html?no=110671" target="_blank" rel="noopener">미 국방부, 트럼프 행정부의 중국산 핵심광물 금지 조치에 긴급 예외 허용</a>
+          <p class="sum">미국 국방부가 내년 1월부터 시행되는 강화된 중국산 핵심광물 사용 금지 조치와 관련해, 방산 무기 체계 생산을 위한 긴급한 경우 실사를 거쳐 예외를 허용할 방침을 방산업체들에 전달했다. 대체 공급망 확보가 여의치 않은 상황에서 미국의 탈중국 정책 집행에 일부 유연성이 부여됐다. 희토류 및 핵심광물 글로벌 공급망의 현실적 제약을 보여준다.</p>
+        </article></div>
+            </details>
+        <h3 class="grp-h">기술 및 공정<em>4</em></h3>
+        
+        <article class="card glass">
+          <div class="meta"><span class="region">한국</span><span>경북일보 · 2026-12-07</span></div>
+          <a class="ttl" href="https://www.kyongbuk.co.kr/news/articleView.html?idxno=4093424" target="_blank" rel="noopener">폐배터리 금속 추출 용매 재사용…코발트·망간 침출률 유지</a>
+          <p class="sum">폐배터리 재활용 공정에서 금속 추출용 용매를 재사용하여 코발트와 망간의 침출률을 안정적으로 유지하는 기술이 소개되었다. 이는 폐배터리 습식 재활용 공정의 원가 절감과 공정 효율성에 기여할 것으로 기대된다.</p>
+        </article>
+        <article class="card glass">
+          <div class="meta"><span class="region">미국</span><span>더구루 · 2026-12-08</span></div>
+          <a class="ttl" href="https://www.theguru.co.kr/news/article.html?no=110650" target="_blank" rel="noopener">미 웨스트워터, ESS용 저팽창 천연 흑연 음극재 평가 돌입</a>
+          <p class="sum">미국 흑연 전문기업 웨스트워터 리소시스가 복수의 ESS 관련 기업에 저팽창 천연흑연 음극재 샘플을 공급하고 성능 평가를 시작했다. 이 소재는 LFP 배터리의 전극 팽창을 억제하고 수명을 개선하여 중국산 인조흑연 대체 수요를 공략할 계획이다.</p>
+        </article>
+        <article class="card glass">
+          <div class="meta"><span class="region">인도네시아</span><span>Indonesia Business Post · 2026-12-07</span></div>
+          <a class="ttl" href="https://indonesiabusinesspost.com/8007/energy-and-resources/indonesia-explores-iron-recovery-from-nickel-waste-to-supply-steel-industry" target="_blank" rel="noopener">인도네시아, 니켈 제련 폐기물에서 철 회수하는 파일럿 프로젝트 추진</a>
+          <p class="sum">인도네시아 니켈산업포럼(FINI)에 따르면, 니켈 습식제련 등 가공 폐기물에 35%~40% 포함된 철을 회수하기 위한 기업들의 파일럿 프로젝트가 시작됐다. 이는 제련 부산물을 활용해 국내 철강 산업의 대체 원료를 공급하기 위한 이차 자원 활용 시도이다.</p>
+        </article>
+            <details>
+              <summary class="more">나머지 1건 보기</summary>
+              <div class="fold">
+        <article class="card glass compact">
+          <div class="meta"><span class="region">중국</span><span>SMM Metal · 2026-12-07</span></div>
+          <a class="ttl" href="https://news.metal.com/newscontent/7FDE5RDA2WBIJSTFQGGHKF6V7BLDVAHKJIJ5OHA-battery-byd-sodium-bess-first-in-world-to-pass-ul-9540a-2026-fire-test" target="_blank" rel="noopener">BYD 나트륨 ESS, 세계 최초 UL 9540A-2026 대형 화재 안전 테스트 통과</a>
+          <p class="sum">BYD의 나트륨이온 배터리 에너지저장장치(ESS)가 세계 최초로 UL 9540A-2026 대형 화재 테스트를 통과했다. 100% 충전 상태에서 강제 점화된 테스트에서 화재가 인접 유닛으로 확산되지 않아, 폴리음이온계 나트륨이온 ESS의 상용화 확산에 중요한 안전성 검증을 확보했다.</p>
+        </article></div>
+            </details>
+  </section>
+
+  <section class="sec" id="trends">
+    <h2 class="sec-h bare">오늘의 산업 흐름</h2>
+    
+        <div class="trend panel">
+          <h3>글로벌 셀 생산 차질과 원료 수급 불균형 병존</h3>
+          <p>LG에너지솔루션이 사이버 공격으로 전 세계 15개 생산라인의 가동을 선제적으로 중단하면서 단기적인 공정 스크랩 발생량에 차질이 예상된다. 한편, 2030년 전 세계 폐배터리 발생량이 2200만톤을 넘어설 것으로 전망되는 가운데 현재 재활용 설비 처리 능력이 가용 원료 물량을 크게 웃돌아 업계가 원료난을 겪고 있으며 LFP 배터리 확산에 따른 재활용 경제성 변화가 주요 리스크로 지적되고 있다.</p>
+        </div>
+        <div class="trend panel">
+          <h3>인도네시아 니켈 제련 사업 본격화와 공급망 긴등</h3>
+          <p>에코프로비엠의 인도네시아 니켈 제련소 BNSI 프로젝트가 2027년 3월 가동을 앞두고 총 2조 3천억 원을 투입해 연간 6만 5천톤의 니켈 수급권을 확보할 계획이며, 2028년 전체 영업이익의 50% 이상을 차지할 것으로 전망된다. 이와 함께 인도네시아의 광석 공급 긴등으로 LME 창고의 니켈 워런트 취소 비율이 11월 마지막 주에 24%에 도달하며 선제적인 수급 타이트함을 보여주고 있다.</p>
+        </div>
+  </section>
+
+  <section class="sec" id="insights">
+    <h2 class="sec-h bare">재활용 사업자 관점 시사점</h2>
+    <div class="insights panel"><ul><li>시세 종합: 배터리용 탄산리튬 현물은 $11,504/t(CNY 76,549, -0.80%), 선물은 $11,282/t(CNY 75,204, -1.42%)로 현선물 스프레드는 콘탱고(-1,310, -1.7%)를 나타냈으며, 니켈은 현물 $15,430/t(CNY 102,852, -1.25%) 대비 3M 선물 $15,620/t(CNY 104,118, -1.45%)로 콘탱고(-190, -1.2%)를 기록하여 원료 매입 시 단기 가격 하락 압력과 선물 가격 간 괴리를 고려한 보수적 접근이 필요하다.</li><li>셀·배터리 제조 단계: LG에너지솔루션의 전 세계 15개 생산라인 셧다운은 공정 스크랩 발생량에 직접적인 단기 타격을 줄 수 있으며, 한국 배터리 3사의 1~10월 비중국 글로벌 시장 점유율이 25.5%로 하락한 점과 맞물려 셀 업체의 생산 전략 변화가 요구된다.</li><li>광물·채굴 및 제련·중간재 단계: 칠레의 2026년 11월 탄산리튬 수출량이 전월 대비 33.64% 증가하고 한국으로의 수출이 89.12% 급증한 한편, LME 니켈 워런트 취소 비율이 24%에 달해 인도네시아 광석 쿼터 감축에 대비한 수급 긴등 양상이 공존하고 있다.</li><li>정책 및 규제 단계: 인도정부가 2026년 11월 10일 자로 블랙매스 수출을 제한한 데 이어 중국에서 퇴역 동력배터리의 불법 해체 및 수리 시장 유입이 적발되면서, 글로벌 전역에서 폐배터리 및 블랙매스 유통 관리에 대한 투명성과 규제가 강화되고 있다.</li><li>단기 모멘텀: 향후 1~2주 동안은 LG엔솔의 생산 재개 시점과 중국 제련소의 가격 보증 도입에 따른 스크랩 거래 추이를 주시해야 한다.</li></ul></div>
+  </section>
+
+  <footer class="foot">
+    Battery Recycling Daily Brief · 2026년 12월 08일<br>
+    &copy; Ben Seo · Sales &amp; Marketing Division / SungEel HiTech
+  </footer>
+</main>
+
+<script>
+const spots = [{"name": "새만금", "lat": 35.9494, "lon": 126.6083}, {"name": "전주시", "lat": 35.7983, "lon": 127.115}, {"name": "서울", "lat": 37.5665, "lon": 126.978}];
+// 날씨 코드 -> [심각도, 문구]. 시간 구간 안에서 가장 심한 날씨를 대표로 쓴다.
+const KIND = c => c === 0 ? [0, "맑음"]
+  : c <= 2 ? [1, "구름 조금"]
+  : c === 3 ? [2, "흐림"]
+  : (c === 45 || c === 48) ? [3, "안개"]
+  : ((c >= 71 && c <= 77) || c === 85 || c === 86) ? [6, "눈"]
+  : c >= 95 ? [7, "뇌우"]
+  : [5, "비"];
+const pick = (codes, a, b) => {
+  let best = [-1, "—"];
+  for (let h = a; h < b; h++) {
+    if (codes[h] == null) continue;
+    const k = KIND(codes[h]);
+    if (k[0] > best[0]) best = k;
+  }
+  return best[1];
+};
+
+Promise.all(spots.map(s =>
+  fetch("https://api.open-meteo.com/v1/forecast?latitude=" + s.lat
+      + "&longitude=" + s.lon
+      + "&hourly=weather_code"
+      + "&daily=temperature_2m_max,temperature_2m_min"
+      + "&timezone=Asia%2FSeoul&forecast_days=1")
+    .then(r => r.json())
+    .then(d => {
+      const w = d.hourly.weather_code, dy = d.daily;
+      const am = pick(w, 6, 12), pm = pick(w, 12, 18);
+      const sky = am === pm ? "종일 " + am : "오전 " + am + " · 오후 " + pm;
+      return '<span class="chip glass"><b>' + s.name + '</b><span class="t">'
+           + Math.round(dy.temperature_2m_min[0]) + "\u00B0 / "
+           + Math.round(dy.temperature_2m_max[0]) + "\u00B0</span><i>"
+           + sky + "</i></span>";
+    })
+    .catch(() => '<span class="chip glass"><b>' + s.name + '</b><i>—</i></span>')
+)).then(h => { document.getElementById('wx').innerHTML = h.join(''); });
+</script>
+</body></html>
