@@ -1,0 +1,11 @@
+name: diag
+on: workflow_dispatch
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for U in "https://www.2news.co.kr/news/articleView.html?idxno=349000" "https://www.bbc.com/news/articles/c574279w44wno" "https://recyclinginternational.com/"; do
+            echo "== $U"
+            curl -s -w "\nHTTP %{http_code}\n" --max-time 40 -A "Mozilla/5.0" "https://r.jina.ai/$U" | head -c 500; echo
+          done
