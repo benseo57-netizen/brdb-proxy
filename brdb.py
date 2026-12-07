@@ -1668,6 +1668,7 @@ def fetch_body(real_url):
                             timeout=(10, 45), headers={"User-Agent": "Mozilla/5.0"})
         if resp.status_code == 200:
             return resp.text[:3000]
+        print(f"  Jina {resp.status_code}")
     except Exception as e:
         print(f"Jina 오류: {e}")
     return ""
@@ -1769,7 +1770,13 @@ async def _page_body(page, url: str) -> str:
     try:
         await page.goto(url, wait_until="domcontentloaded", timeout=40000)
         await page.wait_for_timeout(2500)
-        txt = await page.evaluate("() => (document.querySelector('main')||document.body).innerText")
+        txt = await page.evaluate("""() => {
+            const el = document.querySelector('article') || document.querySelector('main') || document.body;
+            const m = document.querySelector('meta[property="article:published_time"],meta[name="pubdate"],'
+                    + 'meta[itemprop="datePublished"],meta[name="date"],meta[property="og:published_time"]');
+            const d = m ? (m.getAttribute('content') || '') : '';
+            return (d ? 'Published Time: ' + d + '\\n\\n' : '') + el.innerText;
+        }""")
         txt = re.split(r"\n(?:Related News|Register to Continue Reading)\n", txt)[0]
         return txt.strip()[:3000] if len(txt.strip()) > 100 else ""
     except Exception as e:
@@ -1849,7 +1856,7 @@ async def enrich_articles(articles):
 
                 if "news.google.com" not in link:
                     body = fetch_body(link)
-                    if not body and "news.metal.com" in link:
+                    if not body:
                         body = await _page_body(page, link)   # Jina 실패 시 직접 열기
                         if body:
                             print("  (Jina 실패 → 페이지 직접 읽음)")
@@ -1869,6 +1876,10 @@ async def enrich_articles(articles):
                 if real_url:
                     article["real_url"] = real_url
                     body = fetch_body(real_url)
+                    if not body:   # Jina 실패(429 등) 시 페이지를 직접 열어 읽는다
+                        body = await _page_body(page, real_url)
+                        if body:
+                            print("  (Jina 실패 → 페이지 직접 읽음)")
                     article["body"] = body
                     if body:
                         ok += 1; print(f"  OK {real_url[:55]}")
