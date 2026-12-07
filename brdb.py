@@ -1674,6 +1674,20 @@ def fetch_body(real_url):
     return ""
 
 
+def _decode_gnews(link: str) -> str | None:
+    """구글 뉴스 링크에 담긴 실제 기사 주소를 구글에 물어 풀어낸다 (브라우저 리다이렉트 2회 실패 시 보조).
+    googlenewsdecoder 라이브러리 사용. 구글이 방식을 바꾸면 실패할 수 있어 보조로만 쓴다."""
+    try:
+        from googlenewsdecoder import gnewsdecoder
+        r = gnewsdecoder(link, timeout=10)
+        u = r.get("decoded_url") if isinstance(r, dict) and r.get("success") else None
+        if u and not re.fullmatch(r"https?://[^/]+/?(index\.\w+)?/?", u):
+            return u
+    except Exception as e:
+        print(f"  구글 주소 풀기 실패: {str(e)[:60]}")
+    return None
+
+
 async def get_real_url(page, cbm_url, wait_ms: int = 10000):
     try:
         await page.goto(cbm_url, wait_until="commit", timeout=15000)
@@ -1911,10 +1925,15 @@ async def enrich_articles(articles):
                     real_url = await get_real_url(page, link, wait_ms=20000)
                     if real_url:
                         print("  (재시도로 주소 확인)")
+                if not real_url:
+                    real_url = _decode_gnews(link)
+                    if real_url:
+                        print("  (구글 주소 직접 풀기로 확인)")
+                        article["_need_goto"] = True
                 if real_url:
                     article["real_url"] = real_url
                     # 리다이렉트로 이미 기사 페이지에 와 있으므로 그 자리에서 읽는다
-                    pr   = await _page_read(page, real_url, goto=False)
+                    pr   = await _page_read(page, real_url, goto=article.pop("_need_goto", False))
                     if not pr["body"]:
                         pr = await _page_read(page, real_url)
                     body = pr["body"] or fetch_body(real_url)    # 직접 읽기 실패 시 Jina
@@ -2397,6 +2416,21 @@ def drop_stale(articles: list) -> list:
     return out
 
 
+def drop_no_body(articles: list) -> list:
+    """본문을 못 읽은 기사는 싣지 않는다 (2026-12-07 결정).
+    구글 뉴스 요약 칸에는 제목·매체명만 있어, 본문 없이는 제목만 보고 판정·요약하게 되고
+    작성일도 확인할 수 없다. 성일 언급 기사는 예외. 빠진 제목은 점검 기록에 남긴다."""
+    out, n = [], 0
+    for a in articles:
+        if (a.get("body") or "").strip() or any(k in a["title"].lower() for k in ("성일하이텍", "sungeel")):
+            out.append(a)
+        else:
+            n += 1; _audit("stale", "no_body", a)
+    if n:
+        print(f"  본문을 못 읽은 기사 {n}건 제외")
+    return out
+
+
 def _flag_repeats_by_title(kept: list, recent: list):
     """최근 브리프 제목과 핵심 단어가 겹치면 이전 보도 반복으로 표시 (Gemini 판정 보완).
     시황 기사는 매일 같은 단어(탄산리튬·선물 등)를 쓰므로 숫자까지 겹칠 때만 반복으로 본다."""
@@ -2523,6 +2557,7 @@ def analyze(articles, price_data: dict = None, usd_cny: float = 7.25, sent: dict
     sent = sent or {"links": {}, "titles": {}, "recent": []}
     articles = drop_already_sent(list(articles), sent)
     articles = drop_stale(articles)
+    articles = drop_no_body(articles)
     print(f"\n[Gemini 판정] 후보 {len(articles)}건")
     judged = _triage(articles)
 
