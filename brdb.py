@@ -2930,54 +2930,86 @@ _CHART_JS = """
 (function() {
   const D = __CD__;
   const css = getComputedStyle(document.documentElement);
+  const INK = css.getPropertyValue('--ink').trim() || '#0e1b2e';
   Chart.defaults.font.family = css.getPropertyValue('--font').trim();
   Chart.defaults.color = css.getPropertyValue('--ink-3').trim();
   const solid = D.labels.length > 20 ? 0 : 3;
 
-  const ds = (label, data, color, dash) => ({
-    label, data, borderColor: color, backgroundColor: color,
+  // short: 선 끝 라벨에 쓰는 짧은 이름 (툴팁은 label 전체)
+  const ds = (label, short, data, color, dash) => ({
+    label, short, data, borderColor: color, backgroundColor: color,
     borderDash: dash ? [5, 4] : [],
     tension: .3, borderWidth: 2.25, pointRadius: solid,
     pointHoverRadius: 5, spanGaps: false
   });
 
-  const opts = () => ({
+  const full = v => '$' + Math.round(v).toLocaleString('en-US');
+
+  // 선 오른쪽 끝에 이름과 최신 수치를 적는다 (겹치면 위아래로 벌림). TRDB와 같은 방식.
+  const endLabels = { id: 'endLabels', afterDatasetsDraw(ch) {
+    const g = ch.ctx, A = ch.chartArea, L = [];
+    ch.data.datasets.forEach((d, i) => {
+      let k = d.data.length - 1;
+      while (k >= 0 && d.data[k] == null) k--;
+      if (k < 0) return;
+      const p = ch.getDatasetMeta(i).data[k];
+      L.push({ x: p.x, y0: p.y, y: p.y, c: d.borderColor,
+               t: (d.short || d.label) + ' ' + full(d.data[k]) });
+    });
+    L.sort((a, b) => a.y - b.y);
+    const H = 15, lo = A.top + 4, hi = A.bottom - 2;
+    L.forEach((l, i) => { l.y = Math.max(l.y, i ? L[i-1].y + H : lo); });
+    for (let i = L.length - 1; i >= 0; i--)
+      L[i].y = Math.min(L[i].y, i === L.length - 1 ? hi : L[i+1].y - H);
+    g.save();
+    g.font = '700 12px ' + Chart.defaults.font.family; g.textBaseline = 'middle';
+    L.forEach(l => {
+      g.fillStyle = g.strokeStyle = l.c;
+      g.beginPath(); g.arc(l.x, l.y0, 3.5, 0, 7); g.fill();
+      g.beginPath(); g.moveTo(l.x + 4, l.y0); g.lineTo(A.right + 9, l.y); g.stroke();
+      g.fillStyle = INK; g.fillText(l.t, A.right + 12, l.y);
+    });
+    g.restore();
+  }};
+
+  const opts = pad => ({
     responsive: true, maintainAspectRatio: false,
+    layout: { padding: { right: pad, top: 6 } },
     interaction: { mode: 'index', intersect: false },
     plugins: {
-      legend: { labels: { usePointStyle: true, boxWidth: 8, boxHeight: 8,
-                          font: { size: 12 } } },
+      legend: { display: false },          // 선 끝에 이름과 수치가 있다
       tooltip: { padding: 10, cornerRadius: 10,
         callbacks: { label: c => c.dataset.label + ': '
-        + (c.parsed.y == null ? '—' : '$' + c.parsed.y.toLocaleString()) } }
+        + (c.parsed.y == null ? '—' : full(c.parsed.y)) } }
     },
     scales: {
-      y: { position: 'right', grid: { color: 'rgba(128,140,160,.16)' }, border: { display: false },
-           ticks: { font: { size: 11 },
+      y: { grid: { color: 'rgba(128,140,160,.16)' }, border: { display: false },
+           ticks: { maxTicksLimit: 5, font: { size: 11 },
            callback: v => '$' + (v/1000).toFixed(1).replace(/\\.0$/, '') + 'k' } },
       x: { grid: { display: false },
            ticks: { maxRotation: 0, autoSkipPadding: 20, font: { size: 11 } } }
     }
   });
 
-  const draw = (id, sets) => {
+  const draw = (id, sets, pad) => {
     const el = document.getElementById(id);
     if (!el) return;
-    new Chart(el, { type:'line', data:{ labels: D.labels, datasets: sets }, options: opts() });
+    new Chart(el, { type:'line', data:{ labels: D.labels, datasets: sets },
+                    options: opts(pad), plugins: [endLabels] });
   };
 
   draw('ch_ni', [
-    ds('현물 (Cash)', D.ni,    '#2f6bff', false),
-    ds('선물 (3M)',   D.ni_3m, '#9dbcff', true)
-  ]);
+    ds('현물 (Cash)', '현물', D.ni,    '#2f6bff', false),
+    ds('선물 (3M)',   '3M',   D.ni_3m, '#9dbcff', true)
+  ], 112);
   draw('ch_co', [
-    ds('황산코발트',  D.co,       '#c2610c', false),
-    ds('Co 금속환산', D.co_metal, '#f2b45b', true)
-  ]);
+    ds('황산코발트',  '황산Co', D.co,       '#c2610c', false),
+    ds('Co 금속환산', 'Co환산', D.co_metal, '#f2b45b', true)
+  ], 120);
   draw('ch_li', [
-    ds('현물 BG', D.li_bat, '#0f9d76', false),
-    ds('현물 TG', D.li_ind, '#7fdcc0', false)
-  ]);
+    ds('현물 BG', 'BG', D.li_bat, '#0f9d76', false),
+    ds('현물 TG', 'TG', D.li_ind, '#7fdcc0', false)
+  ], 100);
 })();
 """
 
