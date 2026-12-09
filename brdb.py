@@ -791,9 +791,14 @@ async def _scrape_spot(page, target: dict) -> dict:
         cny_list = re.findall(
             r"([\d]{1,3}(?:,\d{3})*(?:\.\d+)?)\s*\n\s*yuan/t(?:onne)?", text)
 
-        all_pcts   = re.findall(r"[+\-][\d,]+\.?\d*\s*\(([+\-]?\d+\.?\d*%)\)", text)
-        change_pct = next((p for p in all_pcts if p != "0%"),
-                          ("0.00%" if all_pcts else "N/A"))
+        # 등락 표기: "+120(+0.66%)" 또는 변동 없을 때 "0(0%)".
+        # 2026-12-10: 변동 없는 날의 "0(0%)"를 못 읽어 '—'로 표시되던 문제 수정.
+        # 또 예전엔 첫 '0%가 아닌' 값을 골라, 해당 품목이 보합인 날 페이지 아래
+        # 다른 품목의 등락을 잘못 가져올 수 있었다 → 첫 번째 표기(해당 품목)를 쓴다.
+        all_pcts   = re.findall(r"[+\-\u2212]?[\d,]+\.?\d*\s*\(([+\-\u2212]?\d+\.?\d*%)\)", text)
+        change_pct = all_pcts[0].replace("\u2212", "-") if all_pcts else "N/A"
+        if re.fullmatch(r"[+\-]?0(\.0+)?%", change_pct):
+            change_pct = "0.00%"
 
         _MON_RE   = r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)"
         raw_dates = re.findall(rf"({_MON_RE}\s+\d{{1,2}},\s+\d{{4}})", text)
