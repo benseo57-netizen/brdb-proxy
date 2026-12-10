@@ -1166,6 +1166,38 @@ def format_price_for_prompt(price_data: dict, usd_cny: float, spreads: dict) -> 
     return "\n".join(lines)
 
 
+# SMM 상세 페이지의 등락 표기는 0(0%)로 굳어 있는 경우가 있어(2026-12 확인),
+# 전일 BRDB 기록(USD, VAT 제외)과 비교해 직접 계산한다.
+# SMM 로그인 이력의 Change 열과 같은 기준(USD 환산가 차이)이라 환율 변동도 포함된다.
+_SPOT_HIST_KEY = {"황산코발트": "co", "공업용 탄산리튬": "li_ind", "배터리용 탄산리튬": "li_bat"}
+
+
+def recalc_spot_change(price_data: dict) -> None:
+    if not price_data:
+        return
+    try:
+        with open(PRICE_JSON, encoding="utf-8") as f:
+            hist = json.load(f)
+    except Exception as e:
+        print(f"  W 등락 계산용 이력 읽기 실패({e}) - SMM 표기 유지")
+        return
+    today = now_kst().strftime("%Y-%m-%d")
+    prev  = next((h for h in reversed(hist) if h.get("date", "") < today), None)
+    if not prev:
+        return
+    for r in price_data.get("spot", []):
+        key = _SPOT_HIST_KEY.get(r.get("name"))
+        cur, old = r.get("usd_excl"), (prev.get(key) if key else None)
+        if r.get("status") != "OK" or not cur or not old:
+            continue
+        diff = cur - old
+        pct  = diff / old * 100
+        txt  = "0.00%" if abs(pct) < 0.005 else f"{pct:+.2f}%"
+        print(f"  [등락 재계산] {r['name']}: {old:,.2f} -> {cur:,.2f} "
+              f"({diff:+,.2f}) {txt} (SMM 표기 {r.get('change_pct')}, 전일 기록 {prev['date']})")
+        r["change_pct"], r["change_abs"], r["change_src"] = txt, round(diff, 2), "brdb_hist"
+
+
 def append_price_history(price_data: dict, usd_cny: float) -> list:
     """당일 시세를 JSON에 누적하고 전체 이력 반환"""
     os.makedirs(os.path.dirname(PRICE_JSON), exist_ok=True)
@@ -1196,6 +1228,10 @@ def append_price_history(price_data: dict, usd_cny: float) -> list:
         "co_metal": spot.get("황산코발트", {}).get("usd_metal"),
         "li_ind":   spot.get("공업용 탄산리튬", {}).get("usd_excl"),
         "li_bat":   spot.get("배터리용 탄산리튬", {}).get("usd_excl"),
+        # 위안화 원가(VAT 포함) - 환율 효과와 실제 가격 변동을 나눠 보기 위해 저장
+        "co_cny":     spot.get("황산코발트", {}).get("cny_incl"),
+        "li_ind_cny": spot.get("공업용 탄산리튬", {}).get("cny_incl"),
+        "li_bat_cny": spot.get("배터리용 탄산리튬", {}).get("cny_incl"),
         "lc_fut":   round(lc_ve / usd_cny) if lc_ve else None,
         # 월물 교체 감지용 — 오늘 昨结算 != 어제 结算 이면 주력 월물이 바뀐 날
         "lc_settle": gfex.get("settle"),
@@ -3804,6 +3840,7 @@ async def main():
         price_data = await scrape_smm_prices(usd_cny)
     except Exception as e:
         print(f"W SMM 수집 실패({e}) - 시세없이 계속")
+    recalc_spot_change(price_data)
 
     print("\n[SMM 목록 페이지 수집 (RSS 대체용)]")
     smm_web  = await fetch_smm_web(get_cutoff_utc())
