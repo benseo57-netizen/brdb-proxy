@@ -1,13 +1,5 @@
 {
 "links": {
-"donga.com/news/it/article/all/20261206/135149949/2": "2026-12-07",
-"metroseoul.co.kr/article/20261206500218": "2026-12-07",
-"electriccarsreport.com/2026/12/samsung-sdi-begins-shipping-us-made-lfp-batteries": "2026-12-07",
-"g-enews.com/article/economy/2026/12/202612060705507392bd56fbc3c_1": "2026-12-07",
-"socialnews.xyz/2026/12/05/northeast-could-emerge-a-key-pillar-in-indias-critical-minerals-supply-chain-report": "2026-12-07",
-"g-enews.com/article/world/2026/12/2026120617074459790c8c1c064d_1": "2026-12-07",
-"managerplus.pl/recykling-baterii-ue-nowe-wymagania-21002": "2026-12-07",
-"vegannews.co.kr/news/article.html?no=417717": "2026-12-07",
 "news.metal.com/en/newscontent/36qauy2lapxef7te5kfby6wpduprmpfqvxmvv2q-chiles-lithium-carbonate-exports-in-november-2026-29800-mt-lithium-sulfate-exports-14700-mt": "2026-12-08",
 "newstomato.com/readnews.aspx?no=1323225": "2026-12-08",
 "source.benchmarkminerals.com/article/lme-nickel-warrant-cancellations-indicate-metal-drawdown-as-indonesian-quotas-tighten-market-balance": "2026-12-08",
@@ -140,16 +132,18 @@
 "news.metal.com/newscontent/hl2uim662agd7chuwq4hp4dksm627pz3cxdpjeq-smm-stainless-steel-scrap-flash-bir-calls-on-governments-to-avoid-scrap-trade-restrictions": "2026-12-12",
 "bloombergtechnoz.com/detail-news/130451/esdm-persilakan-smelter-impor-nikel-usai-kuota-rkab-2027-dipotong": "2026-12-12",
 "news.metal.com/newscontent/pb52ymjke7qkc5z2lgmd6cfcymjx2uteh4dgpya-smm-nickel-flash-news-fini-calls-for-seven-regulatory-safeguards-under-indonesias-strategic-commodities-bill": "2026-12-12",
-"vegannews.co.kr/news/article.html?no=420156": "2026-12-12"
+"vegannews.co.kr/news/article.html?no=420156": "2026-12-12",
+"theguru.co.kr/news/article.html?no=110922": "2026-12-13",
+"news.metal.com/newscontent/ug4dqldkrekuqspcta5kqqnupytxyzci2luz6sa-european-copper-producers-expand-recycling-amid-energy-costs-and-demand-growth": "2026-12-13",
+"metal.com/nickel/niarbihlb0015": "2026-12-13",
+"theguru.co.kr/news/article.html?no=110685": "2026-12-13",
+"news.metal.com/newscontent/6qghg4xwicdwvcx6h5hvmkylfqmv2rugh2lnqsq-dingsheng-plans-up-to-rmb-122-bn-placement-for-50-kt-battery-foil-25-kt-coated-foil": "2026-12-13",
+"news.sbs.co.kr/english/article.do?news_id=n1008890088": "2026-12-13",
+"newstomato.com/readnews.aspx?no=1323928": "2026-12-13",
+"montreal.citynews.ca/2026/12/11/court-order-montreal-east-metal-recycling-plant": "2026-12-13",
+"chargedevs.com/newswire/volt-carbon-builds-anode-free-pouch-cell-as-its-lithium-metal-cell-reaches-2000-cycles": "2026-12-13"
 },
 "titles": {
-"전기차시대의그늘세계폐배터리43행방묘연": "2026-12-07",
-"전기차폐배터리ess새공급원급부상k배터리도시장진입채비": "2026-12-07",
-"samsungsdibeginsshippingusmadelfpbatteriesfromstellantisjointventureplant": "2026-12-07",
-"lg에너지솔루션폴란드공장에너지저장장치전환2029년까지원통형생산계획": "2026-12-07",
-"northeastcouldemergeakeypillarinindiascriticalmineralssupplychainreport": "2026-12-07",
-"2030년폐배터리年2200만t경고eu전기차10관세폭탄처방": "2026-12-07",
-"폐배터리재활용전처리에서원료손실가장컸다": "2026-12-07",
 "chileslithiumcarbonateexportsinnovember202629800mtlithiumsulfateexports14700mt": "2026-12-08",
 "2030년폐배터리연2200만톤재활용업계는원료난": "2026-12-08",
 "aquarteroflmenickelstocksearmarkedforexitasindonesiatightensoresupply": "2026-12-08",
@@ -269,37 +263,18 @@
 "smmstainlesssteelscrapflash": "2026-12-12",
 "esdmpersilakansmelterimpornikelusaikuotarkab2027dipotong": "2026-12-12",
 "smmnickelflashnewsfinicallsforsevenregulatorysafeguardsunderindonesiasstrategiccommoditiesbill": "2026-12-12",
-"폐배터리재활용용액서리튬만골라내는전극기술": "2026-12-12"
+"폐배터리재활용용액서리튬만골라내는전극기술": "2026-12-12",
+"리튬강국아르헨티나생산수출급증k배터리공급망기회열린다": "2026-12-13",
+"europeancopperproducersexpandrecyclingamidenergycostsanddemandgrowth": "2026-12-13",
+"shfeni2702lme3mpriceofnickelpertontodaynickelpricescharts": "2026-12-13",
+"lg엔솔중국서배터리혁신대회청년포럼개최현지rd인재확보속도": "2026-12-13",
+"dingshengplansuptormb122bnplacementfor50ktbatteryfoil25ktcoatedfoil": "2026-12-13",
+"globalbattleforcriticalmineralsreachesscrapresources": "2026-12-13",
+"미국수입배터리국가안보조사중국산추가관세겨냥": "2026-12-13",
+"citysecurescourtorderagainstmontrealeastmetalrecyclingplant": "2026-12-13",
+"voltcarbonbuildsanodefreepouchcellasitslithiummetalcellreaches2000cycles": "2026-12-13"
 },
 "recent": [
-{
-"date": "2026-12-07",
-"title": "전기차 시대의 그늘… 세계 폐배터리 43% 행방 묘연"
-},
-{
-"date": "2026-12-07",
-"title": "전기차 폐배터리, ESS 새 공급원으로 급부상… K배터리도 시장 진입 채비"
-},
-{
-"date": "2026-12-07",
-"title": "삼성SDI, 스텔란티스 합작 미국 공장에서 LFP 배터리 출하 개시"
-},
-{
-"date": "2026-12-07",
-"title": "LG에너지솔루션 폴란드 공장, ESS 전환 및 2029년까지 원통형 생산 계획"
-},
-{
-"date": "2026-12-07",
-"title": "인도 동북부, 핵심 광물 공급망의 주요 축으로 부상 전망"
-},
-{
-"date": "2026-12-07",
-"title": "2030년 폐배터리 연 2,200만 톤 경고… EU, 전기차 10% 관세 처방"
-},
-{
-"date": "2026-12-07",
-"title": "폐배터리 재활용, 전처리 공정에서 원료 손실 가장 컸다"
-},
 {
 "date": "2026-12-08",
 "title": "칠레, 2026년 11월 리튬 탄산염 2만9800톤 및 황산리튬 1만4700톤 수출"
@@ -779,6 +754,42 @@
 {
 "date": "2026-12-12",
 "title": "독일 연구진, 폐배터리 재활용 용액서 리튬만 골라내는 전극 기술 개발"
+},
+{
+"date": "2026-12-13",
+"title": "리튬 강국 아르헨티나, 신규 광산 가동으로 생산 및 수출 급증"
+},
+{
+"date": "2026-12-13",
+"title": "유럽 구리 제련업체, 에너지 비용 상승 속 재활용 확대… 스크랩 부족 우려"
+},
+{
+"date": "2026-12-13",
+"title": "상하이금속시장(SMM), 니켈 및 구리 선물·인덱스 데이터 공개"
+},
+{
+"date": "2026-12-13",
+"title": "LG에너지솔루션, 중국 난징서 배터리 혁신 대회 개최… 현지 R&D 인재 확보"
+},
+{
+"date": "2026-12-13",
+"title": "정성신소재, 배터리용 알루미늄박 및 코팅박 증설 위해 12.2억 위안 유상증자 추진"
+},
+{
+"date": "2026-12-13",
+"title": "글로벌 핵심 광물 확보 경쟁, 폐기물 스크랩 자원으로 확산"
+},
+{
+"date": "2026-12-13",
+"title": "미국, 수입 배터리 국가안보 조사…중국산 추가관세 겨냥"
+},
+{
+"date": "2026-12-13",
+"title": "캐나다 몬트리올시, 지역 금속 재활용 업체의 가연성 폐기물 반입 금지 법적 명령 확보"
+},
+{
+"date": "2026-12-13",
+"title": "볼트 카본, 2000사이클 달성한 리튬메탈 셀 기반 무음극 파우치셀 개발"
 }
 ]
 }
