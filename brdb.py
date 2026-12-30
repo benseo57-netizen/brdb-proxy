@@ -44,13 +44,21 @@ PRICE_JSON = "docs/data/prices.json"
 VAT_RATE = 1.13
 
 SPOT_TARGETS = [
+    # 2026-12-31: SMM이 옛 사이트(www-old.metal.com)를 닫음(410). 새 사이트 상세 페이지는
+    # 가격이 로그인 뒤에 가려져 있어, 로그인 없이 보이는 곳에서 가격을 읽는다.
+    #   url       : 상세 페이지 (고시일 확인용, 로그인 없이 날짜는 보임)
+    #   price_url : 로그인 없이 가격이 보이는 페이지, price_label 바로 뒤 "숫자 USD/tonne"
+    # 새 사이트 USD 가격은 증치세(13%) 포함 → VAT_RATE로 나눠 기존 이력(제외 기준)과 맞춘다.
     {"name": "황산코발트",       "name_en": "Cobalt Sulphate",
-     "url": "https://www-old.metal.com/Chemical-Compound/201102250381",
+     "url": "https://www.metal.com/cobalt/201102250381",
+     "price_url": "https://www.metal.com/cobalt", "price_label": "China Cobalt Sulfate",
      "metal_content": 0.205, "metal_label": "Co"},
     {"name": "공업용 탄산리튬",   "name_en": "Industrial Li2CO3",
-     "url": "https://www-old.metal.com/lithium/201905160001"},
+     "url": "https://www.metal.com/lithium/201905160001",
+     "price_url": "https://www.metal.com/", "price_label": "Industrial-Grade Lithium Carbonate"},
     {"name": "배터리용 탄산리튬", "name_en": "Battery Li2CO3",
-     "url": "https://www-old.metal.com/Lithium/201102250059"},
+     "url": "https://www.metal.com/lithium/201102250059",
+     "price_url": "https://www.metal.com/", "price_label": "Battery-Grade Lithium Carbonate"},
 ]
 
 FUTURES_EM = [
@@ -779,49 +787,69 @@ def get_usd_cny_rate() -> float:
         return 7.25
 
 
-async def _scrape_spot(page, target: dict) -> dict:
-    base = {"name": target["name"], "name_en": target["name_en"]}
+async def _page_text(page, url: str) -> str:
+    await page.goto(url, wait_until="domcontentloaded", timeout=30000)
+    await page.wait_for_timeout(3000)
+    return await page.inner_text("body")
+
+
+_NUM = r"([\d]{1,3}(?:,\d{3})*(?:\.\d+)?)"
+
+
+async def _scrape_spot(page, target: dict, cache: dict = None) -> dict:
+    base  = {"name": target["name"], "name_en": target["name_en"]}
+    cache = {} if cache is None else cache
     try:
-        await page.goto(target["url"], wait_until="domcontentloaded", timeout=30000)
-        await page.wait_for_timeout(3000)
-        text = await page.inner_text("body")
-
-        usd_list = re.findall(
-            r"([\d]{1,3}(?:,\d{3})*(?:\.\d+)?)\s*\n\s*USD/t(?:onne)?", text)
-        cny_list = re.findall(
-            r"([\d]{1,3}(?:,\d{3})*(?:\.\d+)?)\s*\n\s*yuan/t(?:onne)?", text)
-
-        # 등락 표기: "+120(+0.66%)" 또는 변동 없을 때 "0(0%)".
-        # 2026-12-10: 변동 없는 날의 "0(0%)"를 못 읽어 '—'로 표시되던 문제 수정.
-        # 또 예전엔 첫 '0%가 아닌' 값을 골라, 해당 품목이 보합인 날 페이지 아래
-        # 다른 품목의 등락을 잘못 가져올 수 있었다 → 첫 번째 표기(해당 품목)를 쓴다.
-        all_pcts   = re.findall(r"[+\-\u2212]?[\d,]+\.?\d*\s*\(([+\-\u2212]?\d+\.?\d*%)\)", text)
-        change_pct = all_pcts[0].replace("\u2212", "-") if all_pcts else "N/A"
-        if re.fullmatch(r"[+\-]?0(\.0+)?%", change_pct):
-            change_pct = "0.00%"
-
-        _MON_RE   = r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)"
-        raw_dates = re.findall(rf"({_MON_RE}\s+\d{{1,2}},\s+\d{{4}})", text)
-        _today    = now_kst().date()
-        _cands    = [d for d in (parse_quote_date(s) for s in raw_dates)
-                     if d and d.date() <= _today]
-        _picked   = max(_cands) if _cands else None
-
-        usd_excl = float(usd_list[0].replace(",", "")) if usd_list else None
-        cny_incl = float(cny_list[0].replace(",", "")) if cny_list else None
-        cny_excl = round(cny_incl / VAT_RATE) if cny_incl else None
+        # 1) 가격: 로그인 없이 보이는 페이지에서 품목명 바로 뒤 "숫자 USD/tonne" (VAT 포함)
+        purl = target["price_url"]
+        if purl not in cache:
+            cache[purl] = await _page_text(page, purl)
+        ptext = cache[purl]
+        m = re.search(re.escape(target["price_label"]) +
+                      r"\s+(?:SMM-[\w-]+\s+)?" + _NUM + r"\s+USD/t", ptext)
+        if not m:
+            return {**base, "status": "ERROR: 가격 없음 (페이지 구조 변경 의심)"}
+        usd_incl = float(m.group(1).replace(",", ""))
+        usd_excl = round(usd_incl / VAT_RATE, 2)
 
         # 범위 검증 — 파싱 오류로 엉뚱한 값이 들어가는 것 방지
-        if usd_excl is not None and not (500 < usd_excl < 200_000):
+        if not (500 < usd_excl < 200_000):
             return {**base, "status": f"ERROR: 범위 이탈 ({usd_excl})"}
 
+        # 2) 고시일·등락: 상세 페이지 (가격은 로그인 필요하지만 날짜·등락 문구는 보임)
+        #    등락은 recalc_spot_change()가 전일 BRDB 기록과 비교해 다시 계산한다.
+        raw_dates, change_pct = [], "N/A"
+        try:
+            text = await _page_text(page, target["url"])
+            _MON_RE   = r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)"
+            raw_dates = re.findall(rf"({_MON_RE}\s+\d{{1,2}},\s+\d{{4}})", text)
+            mc_ = re.search(r"price (rose|fell|dropped|declined|increased|decreased) "
+                            r"(\d+(?:\.\d+)?)%", text)
+            if mc_:
+                sign = "-" if mc_.group(1) in ("fell", "dropped", "declined", "decreased") else "+"
+                change_pct = f"{sign}{float(mc_.group(2)):.2f}%"
+            elif re.search(r"price (was )?(unchanged|flat)", text):
+                change_pct = "0.00%"
+        except Exception as e:
+            print(f"    [{target['name']}] 상세 페이지 읽기 실패({e}) - 날짜 미확인")
+        _today  = now_kst().date()
+        _cands  = [d for d in (parse_quote_date(s) for s in raw_dates)
+                   if d and d.date() <= _today]
+        _picked = max(_cands) if _cands else None
+
+        # 위안화는 새 사이트에서 로그인 없이 안 보여 USD×환율로 환산 (SMM 환율과 0.1~0.2% 차이)
+        usd_cny  = target.get("_usd_cny")
+        cny_incl = round(usd_incl * usd_cny) if usd_cny else None
+        cny_excl = round(cny_incl / VAT_RATE) if cny_incl else None
+
         mc, ml    = target.get("metal_content"), target.get("metal_label")
-        usd_metal = round(usd_excl / mc) if (usd_excl and mc) else None
+        usd_metal = round(usd_excl / mc) if mc else None
         cny_metal = round(cny_excl / mc) if (cny_excl and mc) else None
 
         date_txt     = _picked.strftime("%b %d, %Y") if _picked else "N/A"
         basis, stale = make_basis(date_txt, "고시")
-        print(f"    [{target['name']}] 날짜후보 {raw_dates[:6]} -> 채택 {date_txt}")
+        print(f"    [{target['name']}] USD {usd_incl:,.2f}(VAT포함) -> {usd_excl:,.2f}(제외) | "
+              f"날짜후보 {raw_dates[:3]} -> 채택 {date_txt} | 등락 {change_pct}")
 
         return {
             **base,
@@ -831,6 +859,7 @@ async def _scrape_spot(page, target: dict) -> dict:
             "metal_content": mc, "metal_label": ml,
             "change_pct":    change_pct,
             "basis":         basis, "delayed": stale,
+            "cny_src":       "usd_fx",
             "status":        "OK",
         }
     except Exception as e:
@@ -1034,9 +1063,10 @@ async def scrape_smm_prices(usd_cny: float = 7.25) -> dict:
         ctx     = await browser.new_context(user_agent=BROWSER_UA, locale="en-US")
         page    = await ctx.new_page()
 
+        spot_cache = {}
         for t in SPOT_TARGETS:
             print(f"  현물: {t['name']} ...", end=" ", flush=True)
-            r = await _scrape_spot(page, t)
+            r = await _scrape_spot(page, {**t, "_usd_cny": usd_cny}, spot_cache)
             spot_results.append(r)
             print("OK" if r["status"] == "OK" else f"W {r['status']}")
 
@@ -1135,7 +1165,7 @@ def format_price_for_prompt(price_data: dict, usd_cny: float, spreads: dict) -> 
 
     lines.append("\n[현물 - 증치세제외 기준]")
     for r in price_data["spot"]:
-        if r.get("status") != "OK":
+        if r.get("status") != "OK" or r.get("usd_excl") is None:
             continue
         ms = ""
         if r.get("usd_metal"):
