@@ -818,9 +818,11 @@ async def _scrape_spot(page, target: dict, cache: dict = None) -> dict:
 
         # 2) 고시일·등락: 상세 페이지 (가격은 로그인 필요하지만 날짜·등락 문구는 보임)
         #    등락은 recalc_spot_change()가 전일 BRDB 기록과 비교해 다시 계산한다.
-        raw_dates, change_pct = [], "N/A"
+        raw_dates, change_pct, _asof_txt = [], "N/A", None
         try:
             text = await _page_text(page, target["url"])
+            ma = re.search(r"As of ([A-Z][a-z]+ \d{1,2}, \d{4})", text)
+            _asof_txt = ma.group(1) if ma else None
             _MON_RE   = r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)"
             raw_dates = re.findall(rf"({_MON_RE}\s+\d{{1,2}},\s+\d{{4}})", text)
             mc_ = re.search(r"price (rose|fell|dropped|declined|increased|decreased) "
@@ -832,10 +834,13 @@ async def _scrape_spot(page, target: dict, cache: dict = None) -> dict:
                 change_pct = "0.00%"
         except Exception as e:
             print(f"    [{target['name']}] 상세 페이지 읽기 실패({e}) - 날짜 미확인")
+        # 고시일: 상세 페이지 설명 문구 "As of December 30, 2026"를 우선 쓴다.
+        # (페이지 아래 기간 선택칸 등에 오늘 날짜가 함께 있어 최댓값을 쓰면 하루 앞서 잡힘)
         _today  = now_kst().date()
+        _asof   = parse_quote_date(_asof_txt) if _asof_txt else None
         _cands  = [d for d in (parse_quote_date(s) for s in raw_dates)
                    if d and d.date() <= _today]
-        _picked = max(_cands) if _cands else None
+        _picked = _asof if (_asof and _asof.date() <= _today) else (_cands[0] if _cands else None)
 
         # 위안화는 새 사이트에서 로그인 없이 안 보여 USD×환율로 환산 (SMM 환율과 0.1~0.2% 차이)
         usd_cny  = target.get("_usd_cny")
