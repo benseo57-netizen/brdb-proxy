@@ -1747,5 +1747,22 @@
   "lc_fut": 11443,
   "lc_settle": 86020,
   "lc_prev": 85660
+ },
+ {
+  "date": "2027-01-03",
+  "usd_cny": 6.6665,
+  "ni": null,
+  "ni_3m": null,
+  "ni_basis": null,
+  "co": 9511.65,
+  "co_metal": 46398,
+  "li_ind": 11360.77,
+  "li_bat": 11759.86,
+  "co_cny": 71653,
+  "li_ind_cny": 85582,
+  "li_bat_cny": 88589,
+  "lc_fut": 11443,
+  "lc_settle": 86020,
+  "lc_prev": 85660
  }
 ]
